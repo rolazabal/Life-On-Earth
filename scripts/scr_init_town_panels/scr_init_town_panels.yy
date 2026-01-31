@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_init_town_panels",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_init_town_panels",
+  "parent":{
+    "name":"Controllers",
+    "path":"folders/Objects/Controllers.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

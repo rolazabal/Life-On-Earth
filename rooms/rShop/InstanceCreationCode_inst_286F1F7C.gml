@@ -1,0 +1,1 @@
+dialogue = [["Welcome to my shop!^^ I am Bingbob,^ I repair old crap.", 3, 0]];

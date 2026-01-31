@@ -1,0 +1,1 @@
+draw_sprite(sPillar, height, x, y);

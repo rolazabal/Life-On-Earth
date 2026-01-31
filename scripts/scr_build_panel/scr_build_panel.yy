@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_build_panel",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_build_panel",
+  "parent":{
+    "name":"Controllers",
+    "path":"folders/Objects/Controllers.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

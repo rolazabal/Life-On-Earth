@@ -1,0 +1,45 @@
+{
+  "$GMTileSet":"v1",
+  "%Name":"tTest",
+  "autoTileSets":[
+    {"$GMAutoTileSet":"","%Name":"autotile_1","closed_edge":true,"name":"autotile_1","resourceType":"GMAutoTileSet","resourceVersion":"2.0","tiles":[26,59,56,57,35,51,0,11,32,0,40,10,34,3,2,27,],},
+  ],
+  "macroPageTiles":{
+    "SerialiseHeight":27,
+    "SerialiseWidth":21,
+    "TileCompressedData":[
+      -426,0,8,40,43,0,33,34,0,2,3,-13,0,8,48,51,0,57,58,0,10,11,-34,0,14,40,41,42,43,0,33,34,33,34,0,2,27,
+      27,3,-7,0,10,48,49,50,51,0,41,42,41,42,0,-4,27,-7,0,10,40,41,42,43,0,49,50,49,50,0,-4,27,-7,0,15,48,
+      49,50,51,0,57,58,57,58,0,10,27,27,11,0,
+    ],
+    "TileDataFormat":1,
+  },
+  "name":"tTest",
+  "out_columns":8,
+  "out_tilehborder":2,
+  "out_tilevborder":2,
+  "parent":{
+    "name":"Life On Earth",
+    "path":"Life On Earth.yyp",
+  },
+  "resourceType":"GMTileSet",
+  "resourceVersion":"2.0",
+  "spriteId":{
+    "name":"sTestTile",
+    "path":"sprites/sTestTile/sTestTile.yy",
+  },
+  "spriteNoExport":false,
+  "textureGroupId":{
+    "name":"Default",
+    "path":"texturegroups/Default",
+  },
+  "tileAnimationFrames":[],
+  "tileAnimationSpeed":15.0,
+  "tileHeight":16,
+  "tilehsep":0,
+  "tilevsep":0,
+  "tileWidth":16,
+  "tilexoff":0,
+  "tileyoff":0,
+  "tile_count":64,
+}

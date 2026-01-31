@@ -1,0 +1,43 @@
+draw_set_font(fText);
+
+hud_x1 = 0;
+hud_y1 = 0;
+hud_x2 = display_get_gui_width();
+hud_y2 = 64;
+
+draw_set_color(c_black);
+draw_rectangle(hud_x1, hud_y1, hud_x2, hud_y2, false);
+
+draw_set_color(c_white);
+draw_text(0, 0, oClock.d_hour + ":" + oClock.d_min + " " + oClock.d_days[global.week_day] + ", Day " + string(global.data.Time.days_passed));
+
+hud_hp_x = display_get_gui_width() / 2;
+for (i = 0; i < global.data.Player.max_hp; i ++) {
+	img = 0;
+	if (i >= global.data.Player.hp) {
+		img = 1;
+	}
+	draw_sprite(sHpBar, img, hud_hp_x + 32 * i, 0);
+}
+
+
+draw_set_color(c_red);
+draw_text(0, 126, string((global.data.Cluster.battery.charge/global.data.Cluster.battery.max_charge) * 100));
+//draw_text(0, 126 + 32, string(global.data.Cluster.condition));
+
+if (oClock.net_minute_charge >= 0) {
+	draw_text(0, 200, "discharge time: ???");
+} else {
+	left = round(global.data.Cluster.battery.charge / abs(oClock.net_minute_charge));
+	h_comp = floor(left / 60);
+	m_comp = left - h_comp * 60;
+	d_comp = floor(h_comp / 24);
+	h_comp = h_comp - d_comp * 24;
+	draw_text(0, 158, "discharge time: " + string(d_comp) + " days, " + string(h_comp) + " hours, " + string(m_comp) + " minutes");
+}
+/*
+_len = array_length(global.data.Cluster.bots);
+for (i = 0; i < _len; i ++) {
+	draw_text(0, 126 + 32 + 32 * i + 1, string(global.data.Cluster.bots[i].active));	
+}
+*/

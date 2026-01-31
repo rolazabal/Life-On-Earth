@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_define_bots",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_define_bots",
+  "parent":{
+    "name":"Controllers",
+    "path":"folders/Objects/Controllers.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,1 @@
+scr_init_town_panels();
