@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_build_panel",
   "parent":{
-    "name":"Controllers",
-    "path":"folders/Objects/Controllers.yy",
+    "name":"control",
+    "path":"folders/Scripts/control.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

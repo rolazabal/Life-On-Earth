@@ -1,5 +1,3 @@
-depth = scr_get_depth("Instances");
-
 index = 0;
 max_hp = 3;
 Materials = {

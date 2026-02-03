@@ -7,12 +7,14 @@ switch(seq) {
 		if (alarm[0] == -1) {
 			fade_in(0);
 			menu = instance_create_layer(0, 0, "Persistent", oMenu);
+			instance_deactivate_object(oCamera);
 			instance_deactivate_layer("Instances");
 			seq ++;
 		}
 		break;
 	case 2:
 		if (!instance_exists(menu)) {
+			instance_activate_object(oCamera);
 			instance_activate_layer("Instances");
 			fade_out(0);
 			seq ++;

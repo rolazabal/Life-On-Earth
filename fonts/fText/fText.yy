@@ -110,8 +110,8 @@
   "maintainGms1Font":false,
   "name":"fText",
   "parent":{
-    "name":"Life On Earth",
-    "path":"Life On Earth.yyp",
+    "name":"Fonts",
+    "path":"folders/Fonts.yy",
   },
   "pointRounding":0,
   "ranges":[

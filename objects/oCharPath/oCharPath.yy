@@ -39,5 +39,5 @@
     "path":"sprites/sChar/sChar.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

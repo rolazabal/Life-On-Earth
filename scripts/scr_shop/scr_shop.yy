@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_shop",
   "parent":{
-    "name":"Event scripts",
-    "path":"folders/Event scripts.yy",
+    "name":"events",
+    "path":"folders/Scripts/events.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -1,5 +1,5 @@
-o_len = array_length(overlays);
-for (i = o_len - 1; i >= 0; i --) {
+var o_len = array_length(overlays);
+for (var i = o_len - 1; i >= 0; i --) {
 	o = overlays[i];
 	draw_sprite_ext(o._id, o.s_id, o._x, o._y, 1, 1, 0, c_white, o.alpha);
 }

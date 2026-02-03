@@ -35,5 +35,5 @@
     "path":"sprites/sHouse/sHouse.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

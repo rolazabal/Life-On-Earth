@@ -40,5 +40,5 @@
     "path":"sprites/sRock/sRock.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_text",
   "parent":{
-    "name":"Dialogue",
-    "path":"folders/Objects/Controllers/Dialogue.yy",
+    "name":"dialogue",
+    "path":"folders/Scripts/dialogue.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

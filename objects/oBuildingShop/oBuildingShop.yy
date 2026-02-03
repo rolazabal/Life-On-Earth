@@ -36,5 +36,5 @@
     "path":"sprites/sBuildingShop/sBuildingShop.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

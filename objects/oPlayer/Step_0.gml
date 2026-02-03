@@ -41,6 +41,7 @@ if (control) {
 					inst.dir = point_direction(0, 0, -lengthdir_x(1, dir), -lengthdir_y(1, dir));
 					scr_dialogue(inst.dialogue);
 					break;
+				case oBatterySign:
 				case oSign:
 					inst.talk();
 					break;

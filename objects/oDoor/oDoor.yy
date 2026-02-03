@@ -35,5 +35,5 @@
     "path":"sprites/sDoor/sDoor.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

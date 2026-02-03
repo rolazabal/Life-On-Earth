@@ -13,8 +13,6 @@ y += y_spd;
 // fall gravity
 grav_spd = 2;
 
-depth = -1000;
-
 function collect() {
 	global.data.Resources.rock ++;
 	scr_play_sfx(sfx6th);

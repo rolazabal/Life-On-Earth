@@ -36,5 +36,5 @@
     "path":"sprites/sSolarPanel/sSolarPanel.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

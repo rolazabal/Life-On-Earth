@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_get_depth",
+  "%Name":"scr_define_items",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_get_depth",
+  "name":"scr_define_items",
   "parent":{
-    "name":"Life On Earth",
-    "path":"Life On Earth.yyp",
+    "name":"control",
+    "path":"folders/Scripts/control.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

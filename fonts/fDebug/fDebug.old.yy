@@ -191,8 +191,8 @@
   "maintainGms1Font":false,
   "name":"fDebug",
   "parent":{
-    "name":"Sprites",
-    "path":"folders/Sprites.yy",
+    "name":"Life On Earth",
+    "path":"Life On Earth.yyp",
   },
   "pointRounding":0,
   "ranges":[

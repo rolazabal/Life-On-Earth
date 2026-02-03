@@ -38,5 +38,5 @@
     "path":"sprites/sPillar/sPillar.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

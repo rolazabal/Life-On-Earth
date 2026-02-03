@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Dialogue",
-    "path":"folders/Objects/Controllers/Dialogue.yy",
+    "path":"folders/Objects/Controllers/Cutscenes/Dialogue.yy",
   },
   "parentObjectId":null,
   "persistent":false,

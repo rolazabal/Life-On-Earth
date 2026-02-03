@@ -37,5 +37,5 @@
     "path":"sprites/sBattery/sBattery.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

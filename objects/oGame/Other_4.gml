@@ -8,7 +8,7 @@ switch(room) {
 		break;
 	case rDesert:
 		play_hourly_bgm();
-		diff = global.data.Time.days_passed - global.data.Desert.day;
+		var diff = global.data.Time.days_passed - global.data.Desert.day;
 		if (diff > 6) {
 			oDesert.clear();
 			global.data.Desert.seed = random(10000);

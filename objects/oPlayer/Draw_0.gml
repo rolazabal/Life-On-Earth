@@ -1,5 +1,3 @@
-depth = scr_get_depth("Instances");
-
 if (alarm[0] != -1) {
 	//draw_sprite(sSlash, 0, x, y);
 	if (dir == Directions.E) {

@@ -35,5 +35,5 @@
     "path":"sprites/sImpact/sImpact.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

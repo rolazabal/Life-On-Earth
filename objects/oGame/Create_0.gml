@@ -13,7 +13,7 @@ function init_globals() {
 			days_passed: 0,
 		},
 		Settings: {
-			bgm: false,
+			bgm: true,
 			sfx: true,
 		},
 		Resources: {
@@ -109,8 +109,9 @@ function init_globals() {
 		{song: bgmLoop4, hour: 0},
 		{song: bgmLoop, hour: 5},
 		{song: bgmLoop1, hour: 10},
-		{song: bgmLoop3, hour: 15},
-		{song: bgmLoop2, hour: 20}
+		{song: bgmLoop2, hour: 12},
+		{song: bgmLoop5, hour: 16},
+		{song: bgmLoop3, hour: 21},
 	];
 	
 }

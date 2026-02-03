@@ -1,5 +1,3 @@
-depth = scr_get_depth("Instances");
-
 switch(dir) {
 	case global.Directions.E:
 		draw_sprite(sChar, 0, x, y);

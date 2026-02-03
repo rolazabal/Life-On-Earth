@@ -16,7 +16,7 @@ d_days = [
 ];
 
 // time values
-minute_steps = 1;//60 * 60; // minute length in steps
+minute_steps = 15;//60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
@@ -28,7 +28,7 @@ function update_time_display() {
 
 bot_drain_rate = 0.010;
 panel_wear_rate = 0.006;
-panel_charge_rate = 0.002;
+panel_charge_rate = 0.001;
 net_minute_charge = 0; // for display purpose
 
 function process_energy(minutes) {
