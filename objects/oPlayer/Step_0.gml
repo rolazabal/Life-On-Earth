@@ -1,37 +1,38 @@
 if (active) {
-if (control) {
-	h_input =  global.h_in;
-	v_input = global.v_in;
-	run = global.b;
-	check = global.a_press;
-	action = global.y_press;
-
-	if ((h_input != 0 || v_input != 0)) {
-		spd = (run == 1) ? Speeds.Run : Speeds.Walk;
-		dir = point_direction(0, 0, h_input, v_input);
-		apply_spd(spd, dir);
+	
+	anim_state = AnimStates.IDLE;	
+	
+	if ((global.h_in != 0 || global.v_in != 0)) {
+		spd = (global.b) ? Speeds.Run : Speeds.Walk;
+		dir = point_direction(0, 0, global.h_in, global.v_in);
+		var dist = apply_spd(spd, dir);
+		if (dist > 0) {
+			anim_state = AnimStates.WALK;	
+		} else {
+			anim_state = AnimStates.IDLE;	
+		}
 	}
 
 	// interactions
 	b_x = x + 8 + (16 * sign(lengthdir_x(1, dir)));
 	b_y = y + 16 + (16 * sign(lengthdir_y(1, dir)));
 	
-	if (action && alarm[0] == -1 && alarm[3] == -1) {
+	if (global.y_press && alarm[0] == -1 && alarm[3] == -1) {
 		if (alarm[2] != -1) {
 			alarm[3] = 24;
 			deactivate();
 		} else {
-		scr_play_sfx(sfxSlash);
-		inst = collision_rectangle(b_x, b_y, b_x + 16, b_y + 16, oRockBreakable, false, true);
-		if (inst != noone) {
-			inst.hit();
-		}
-		alarm[0] = attack_steps;
-		deactivate();
+			scr_play_sfx(sfxSlash);
+			inst = collision_rectangle(b_x, b_y, b_x + 16, b_y + 16, oRockBreakable, false, true);
+			if (inst != noone) {
+				inst.hit();
+			}
+			alarm[0] = attack_steps;
+			deactivate();
 		}
 	}
 
-	if (check) {
+	if (global.a_press) {
 		inst = collision_rectangle(b_x, b_y, b_x + 16, b_y + 16, oCollisionBox, false, true);
 		if (inst != noone) {
 			switch (inst.object_index) {
@@ -51,7 +52,6 @@ if (control) {
 			}
 		}
 	}
-	
 	if (global.start_press) {
 		ds_priority_add(global.cutscene_queue, oMenuScene, PRIORITY.HIGH);
 	}
@@ -60,9 +60,15 @@ if (control) {
 		knockback(85, Directions.S);	
 	}
 } else {
+	if (alarm[0] > 0) {
+		anim_state = AnimStates.ATTACK1;
+	} else if (alarm[3] > 0) {
+		anim_state = AnimStates.ATTACK2;
+	}
+	
 	if (alarm[1] > 0) {
 		// apply kb
 		apply_spd(kb_spd, kb_dir);
+		anim_state = AnimStates.HURT;
 	}
-}
 }

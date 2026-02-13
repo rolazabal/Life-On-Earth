@@ -1,1 +1,1 @@
-effect_time = -1;
+fade_reset();

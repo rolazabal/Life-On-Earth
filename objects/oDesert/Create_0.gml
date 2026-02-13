@@ -89,15 +89,32 @@ function generate(seed) {
 }
 
 function clear() {
-	/*
-	instance_activate_layer("Instances");
-	with(all) {
-		wlist = [oWarp, oPlayer, oDesert, oClock, oGame, oCamera, oWarpScene];
-		test = array_get_index(wlist, object_index);
-		if (/*layer_has_instance("Instances", object_index) && test == -1) {
-			instance_destroy();
-		}
-	}
-	*/
 	res_dict = [];
+}
+
+function save() {
+	if (file_exists(DESERT_FILE)) {
+		file_delete(DESERT_FILE);	
+	}
+	ini_open(DESERT_FILE);
+	var len = array_length(res_dict);
+	ini_write_real("Info", "length", len);
+	for (var i = 0; i <	len; i ++) {
+			ini_write_real("Resources", string(i), res_dict[i]);
+	}
+	ini_close();
+}
+
+function load() {
+	if (!file_exists(DESERT_FILE)) {
+		return;	
+	}
+	ini_open(DESERT_FILE);
+	clear();
+	var len = ini_read_real("Info", "length", 0);
+	for (var i = 0; i < len; i ++) {
+		var val = ini_read_real("Resources", string(i), 0);
+		array_push(res_dict, val);
+	}
+	ini_close();
 }

@@ -1,6 +1,8 @@
 function init_globals() {
 	
 	scr_define_bots();
+	scr_define_panels();
+	scr_define_items();
 	
 	global.data = {
 		Player: {
@@ -11,6 +13,10 @@ function init_globals() {
 			i_timestamp: 0,
 			minutes: 0,
 			days_passed: 0,
+			milestones: [
+				{day: 32, script_id: noone},
+				{day: 34, script_id: noone},
+			]
 		},
 		Settings: {
 			bgm: true,
@@ -58,9 +64,9 @@ function init_globals() {
 			battery: {type: 0, charge: 500, max_charge: 1000},
 			next_panel_index: 2,
 			panels: [
-				{index: 0, type: 0, efficiency: 50, _x: 512, _y: 448, _id: noone},
-				{index: 1, type: 0, efficiency: 55, _x: 608, _y: 448, _id: noone},
-			],
+				{index: 0, type: 0, active: true, efficiency: 50, _x: 192, _y: 576 + 16, _id: noone},
+				{index: 1, type: 1, active: true, efficiency: 55, _x: 288, _y: 576 + 16, _id: noone},
+			], // active: whether or not the panel is under construction
 			grave: [
 				global.Bots.Nigel, // fraus sibling
 			],
@@ -69,14 +75,22 @@ function init_globals() {
 		Desert: {
 			day: -7,
 			seed: -1,
-		},
+		}
 	};
 	
 	global.shop_open = false;
 	
+	// music
 	global.bgm_queue = ds_queue_create();
-	
 	global.cur_bgm = -1;
+	global.hourly_songs = [
+		{song: bgmRondo, hour: 0},
+		{song: bgmAnthem, hour: 5},
+		{song: bgmHarpy, hour: 10},
+		{song: bgmSunnyday, hour: 12},
+		{song: bgmNova, hour: 16},
+		{song: bgmFeedback, hour: 21},
+	];
 	
 	global.Directions = {
 		E: point_direction(0, 0, 1, 0),
@@ -89,30 +103,21 @@ function init_globals() {
 		SE: point_direction(0, 0, 1, 1)
 	};
 	
+	// cutscenes
 	global.cutscene_queue = ds_priority_create();
-	
 	global.active_cutscene = noone;
-	
 	enum PRIORITY {
 		LOW = 0,
 		MEDIUM = 1,
 		HIGH = 2
 	}
 	
-	#macro SAVE_FILE "data.ini"
+	#macro SAVE_FILE "save.ini"
+	#macro DESERT_FILE "desert.ini"
 	
 	global.warp = noone;
 	
 	global.dialogue = [];
-	
-	global.hourly_songs = [
-		{song: bgmLoop4, hour: 0},
-		{song: bgmLoop, hour: 5},
-		{song: bgmLoop1, hour: 10},
-		{song: bgmLoop2, hour: 12},
-		{song: bgmLoop5, hour: 16},
-		{song: bgmLoop3, hour: 21},
-	];
 	
 }
 
@@ -125,9 +130,9 @@ instance_create_layer(0, 0, "Persistent", oClock);
 instance_create_layer(0, 0, "Persistent", oDesert);
 
 function handle_bots() {
-	len = array_length(global.data.Cluster.bots);
-	for (i = 0; i < len; i ++) {
-		bot = global.data.Cluster.bots[i];
+	var len = array_length(global.data.Cluster.bots);
+	for (var i = 0; i < len; i ++) {
+		var bot = global.data.Cluster.bots[i];
 		if (bot._id == -1) {
 			inst = instance_create_layer(400 + random_range(-64, 64), 400 + random_range(-32, 32), "Instances", oBot);
 			inst.index = i;
@@ -145,11 +150,11 @@ function handle_bots() {
 
 function play_hourly_bgm() {
 	// change to just calculate index of current hour into 24 length array
-	len = array_length(global.hourly_songs);
-	i = 0;
+	var len = array_length(global.hourly_songs);
+	var i = 0;
 	while (i < len - 1) {
 		i ++;
-		s_min = global.hourly_songs[i].hour * 60;
+		var s_min = global.hourly_songs[i].hour * 60;
 		if (global.data.Time.minutes < s_min) {
 				i --;
 				break;

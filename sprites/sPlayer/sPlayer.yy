@@ -21,8 +21,8 @@
     {"$GMSpriteFrame":"v1","%Name":"92ccb208-d102-4df1-bb37-f7126d7a681f","name":"92ccb208-d102-4df1-bb37-f7126d7a681f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"588fd47f-632e-4d11-815e-1ccef09d436a","name":"588fd47f-632e-4d11-815e-1ccef09d436a","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
-  "gridX":0,
-  "gridY":0,
+  "gridX":8,
+  "gridY":8,
   "height":32,
   "HTile":false,
   "layers":[

@@ -1,6 +1,6 @@
 // dialogue
 dialogue = [
-	["This is my time to shine!", 3, 2],
+	["This is my time to shine!", 2, 2],
 ];
 
 function talk() {

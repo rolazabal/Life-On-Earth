@@ -1,7 +1,7 @@
 despawn_steps = 10 * 60;
 
-// store spawn y
-y_target = y + round(random_range(-5, 5));
+// y target
+y_target = y + round(random_range(-8, 8));
 
 // set intial speeds for animation
 x_spd = round(random_range(-8, 8));

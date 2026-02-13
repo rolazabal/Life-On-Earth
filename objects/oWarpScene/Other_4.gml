@@ -1,4 +1,4 @@
-player = instance_create_layer(global.warp.target_x, global.warp.target_y, "Instances", oPlayer);
+var player = instance_create_layer(global.warp.target_x, global.warp.target_y, "Instances", oPlayer);
 oCamera.x = player.x;
 oCamera.y = player.y;
 player.deactivate();

@@ -33,10 +33,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":true,
-  "spriteId":{
-    "name":"sSolarPanel",
-    "path":"sprites/sSolarPanel/sSolarPanel.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":false,
 }

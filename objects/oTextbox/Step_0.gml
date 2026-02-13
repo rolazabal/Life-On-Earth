@@ -17,19 +17,4 @@ if (draw_i != -1) {
 		default:
 			break;
 	}
-	
-	/*
-	// interaction
-	if (complete) {	
-		next = keyboard_check_pressed(ord("Z"));
-		if (next) {
-			instance_destroy();	
-		}
-	} else {
-		skip = keyboard_check_pressed(ord("X"));
-		if (skip) {
-			draw_i = t_len - 1;	
-		}
-	}
-	*/
 }

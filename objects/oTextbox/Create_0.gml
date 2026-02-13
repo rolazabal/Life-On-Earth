@@ -23,20 +23,20 @@ Effects = {
 effect = Effects.Shake;
 
 function format(text) {
-	input_len = string_length(text);
+	var input_len = string_length(text);
 	pause_spd = base_spd * 6;
 	depth = -1;
 	draw_set_font(font);
-	row_height = string_height("A") * 1.25;
-	cur_color = base_color;
-	cur_word = 0; // keep track of word start index
-	carry = 0; // indicates new word
-	line = 0;
-	line_x = x;
-	line_y = y;
+	var row_height = string_height("A") * 1.25;
+	var cur_color = base_color;
+	var cur_word = 0; // keep track of word start index
+	var carry = 0; // indicates new word
+	var line = 0;
+	var line_x = x;
+	var line_y = y;
 	// iterate through each character of input
-	for (i = 1; i <= input_len; i ++) {
-		c = string_char_at(text, i);
+	for (var i = 1; i <= input_len; i ++) {
+		var c = string_char_at(text, i);
 		if (c != "^" && c != "{" && c != "}" && c != "\n") {
 			// c should be printed
 			if (line_x >= h_lim) {
@@ -55,7 +55,7 @@ function format(text) {
 					line_x += t_arr[j].width;
 				}
 			}
-			w = string_width(c);
+			var w = string_width(c);
 			array_push(t_arr, {char: c, color: cur_color, spd: base_spd, _x: line_x, _y: line_y, x_off: 0, y_off: 0, width: w, line: line});
 			t_len ++;
 			line_x += w;

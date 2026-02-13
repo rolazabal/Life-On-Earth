@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.8808163,
+  "duration":0.26122448,
   "exportDir":"",
   "name":"sfxTalk1",
   "parent":{

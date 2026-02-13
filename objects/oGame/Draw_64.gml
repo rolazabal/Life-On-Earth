@@ -3,7 +3,7 @@ draw_set_font(fText);
 hud_x1 = 0;
 hud_y1 = 0;
 hud_x2 = display_get_gui_width();
-hud_y2 = 64;
+hud_y2 = 52;
 
 draw_set_color(c_black);
 draw_rectangle(hud_x1, hud_y1, hud_x2, hud_y2, false);

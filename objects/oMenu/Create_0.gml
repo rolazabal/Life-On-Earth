@@ -1,15 +1,24 @@
-menu_options = ["Tools", "Items", "Treasure", "Save", "Exit"];
-menu_panels = [noone, noone, oTreasurePanel, oSavePanel, noone];
+options = [
+	"Items",
+	"Treasure",
+	"Settings",
+	"Save",
+	"Exit"
+];
+panels = [
+	noone,
+	oTreasurePanel,
+	noone,
+	oSavePanel,
+	noone
+];
 
 c_x1 = 0;
 c_y1 = 64;
 c_x2 = display_get_gui_width() / 4;
 c_y2 = display_get_gui_height();
 
-c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, menu_options);
-c_box.choices = menu_options;
-
-selection = -1;
+c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, options);
 
 basura = ds_queue_create();
 

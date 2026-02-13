@@ -1,10 +1,10 @@
 switch(room) {
 	case rTown:
-		scr_play_bgm(bgmTown);
+		scr_play_bgm(bgmHouse);
 		handle_bots();
 		break;
-	case rShop:
-		scr_play_bgm(bgmLoop1);
+	case rWorkshop:
+		scr_play_bgm(bgmShop);
 		break;
 	case rDesert:
 		play_hourly_bgm();

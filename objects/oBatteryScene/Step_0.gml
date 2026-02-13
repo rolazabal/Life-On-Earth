@@ -4,8 +4,9 @@ if (global.start_press) {
 		array_push(global.data.Cluster.panels, {type: 0, efficiency: 100, _x: p.x, _y: p.y, _id: p});
 		p.index = global.data.Cluster.next_panel_index ++;
 		instance_activate_layer("Instances");
+		oCamera.set_target(oPlayer);
 		instance_destroy(cursor);
-		instance_activate_object(oPlayer);
+		oCamera.enable_culling();
 		event_inherited();
 	}
 }

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_play_sfx",
   "parent":{
-    "name":"Audio",
-    "path":"folders/Audio.yy",
+    "name":"audio",
+    "path":"folders/Scripts/audio.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

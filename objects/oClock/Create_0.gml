@@ -16,7 +16,7 @@ d_days = [
 ];
 
 // time values
-minute_steps = 15;//60 * 60; // minute length in steps
+minute_steps = 60 * 30;//60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
@@ -26,9 +26,7 @@ function update_time_display() {
 	d_hour = string((global.data.Time.minutes - d_min) / 60);
 }
 
-bot_drain_rate = 0.010;
-panel_wear_rate = 0.006;
-panel_charge_rate = 0.001;
+bot_drain_rate = 1;
 net_minute_charge = 0; // for display purpose
 
 function process_energy(minutes) {
@@ -36,20 +34,22 @@ function process_energy(minutes) {
 	// panels
 	panel_charge = 0;
 	for (j = 0; j < global.data.Cluster.next_panel_index; j ++) {
-		panel = global.data.Cluster.panels[j];
+		var panel = global.data.Cluster.panels[j];
+		var charge_rate = global.panel_types[panel.type].wear_rate;
+		var wear_rate =  global.panel_types[panel.type].charge_rate;
 		if (panel.efficiency <= 0) {
 			continue;	
 		}
 		i_eff = panel.efficiency;
 		time = minutes;
 		// bound time in case that panel reaches 0 within minutes
-		bound = i_eff / panel_wear_rate;
+		bound = i_eff / wear_rate;
 		if (bound < time) {
 			time = bound;
 		}
-		f_eff = panel.efficiency - (panel_wear_rate * time);
+		f_eff = panel.efficiency - (wear_rate * time);
 		area = time * (f_eff + ((i_eff - f_eff) / 2));
-		panel_charge += area * panel_charge_rate;
+		panel_charge += area * charge_rate;
 		global.data.Cluster.panels[j].efficiency = f_eff;
 	}
 	// bots
@@ -89,18 +89,18 @@ TimeBuckets = {
 death_chance = 0.25;
 
 function process_bots() {
-	bot_len = array_length(global.data.Cluster.bots);
+	var bot_len = array_length(global.data.Cluster.bots);
 	if (global.data.Cluster.battery.charge <= 0) {
-		rng = random_range(0, 1);
+		var rng = random_range(0, 1);
 		if (rng < death_chance) {
 			rng = round(random_range(-0.4, bot_len - 0.6));
-			bot = global.data.Cluster.bots[rng]._id;
+			var bot = global.data.Cluster.bots[rng]._id;
 			array_delete(global.data.Cluster.bots, rng, 1);
 			array_push(global.data.Cluster.grave, bot);
 			bot_len --;
 		}
 	}
-	for (i = 0; i < bot_len; i ++) {
+	for (var i = 0; i < bot_len; i ++) {
 		if (global.data.Cluster.bots[i].active == true) {
 			ds_priority_add(global.data.DayQueue, [
 				{
@@ -110,7 +110,7 @@ function process_bots() {
 			], TimeBuckets.late[1]);
 			continue;
 		}
-		b = round(random_range(0, 2));
+		var b = round(random_range(0, 2));
 		if (b == 0) {
 			ds_priority_add(global.data.DayQueue, [
 				{
@@ -169,7 +169,7 @@ function start_time_session() {
 	ts = date_current_datetime();
 	global.data.Time.i_timestamp = ts;
 	global.week_day = date_get_weekday(global.data.Time.i_timestamp);
-	global.data.Time.minutes = get_ts_minutes(global.data.Time.i_timestamp);
+	global.data.Time.minutes = 12 * 60; //get_ts_minutes(global.data.Time.i_timestamp);
 	update_time_display();
 	
 	// load save file

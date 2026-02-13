@@ -10,6 +10,7 @@ overlays = [];
 screen_alpha = 1;
 effect_time = -1;
 seq = 0;
+fade_color = c_white;
 
 function new_overlay(index, sprite_id, x_pos, y_pos, alpha) {
 	overlay._id = index;
@@ -19,6 +20,10 @@ function new_overlay(index, sprite_id, x_pos, y_pos, alpha) {
 	overlay.alpha = alpha;
 	array_push(overlays, overlay);
 	return array_length(overlays) - 1;
+}
+
+function set_fade_color(c) {
+	fade_color = c_white;	
 }
 
 function fade_out(steps) {
@@ -37,6 +42,11 @@ function fade_in(steps) {
 	}
 	effect_time = steps;
 	alarm[1] = effect_time;
+}
+
+function fade_reset() {
+	effect_time = -1;
+	set_fade_color(c_white);
 }
 
 function end_cutscene() {

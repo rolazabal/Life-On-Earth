@@ -1,1 +1,3 @@
-warp = instance_create_layer(x + 32, 32 * 3 + y, "Instances", oCollisionBox);
+warp = noone;
+warp_x = 32;
+warp_y = 64;

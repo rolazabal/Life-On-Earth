@@ -1,3 +1,4 @@
+/*
 if (alarm[0] != -1) {
 	//draw_sprite(sSlash, 0, x, y);
 	if (dir == Directions.E) {
@@ -53,3 +54,52 @@ if (alarm[0] != -1) {
 
 	}
 }
+*/
+
+switch(anim_state) {
+	case AnimStates.WALK:
+		sprite_index = sPlayerWalkHoriz;
+		image_speed = 1;
+		switch(dir) {
+			case global.Directions.E:
+				image_xscale = -1;
+				sprite_set_offset(sPlayerWalkHoriz, 32, 0);
+				break;
+			default:
+				image_xscale = 1;
+				draw_set_halign(fa_left);
+				sprite_set_offset(sPlayerWalkHoriz, 0, 0);
+				break;
+		}
+		break;
+	case AnimStates.ATTACK1:
+	
+		break;
+	case AnimStates.ATTACK2:
+	
+		break;
+	case AnimStates.HURT:
+	
+		break;
+	default:
+		image_xscale = 1;
+		sprite_index = sPlayer;
+		image_speed = 0;
+		switch(dir) {
+			case global.Directions.E:
+				image_index = 0;
+				break;
+			case global.Directions.N:
+				image_index = 2;
+				break;
+			case global.Directions.W:
+				image_index = 4;
+				break;
+			case global.Directions.S:
+				image_index = 6;
+				break;
+		}
+		break;
+}
+
+draw_self();
