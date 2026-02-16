@@ -24,5 +24,6 @@ function hit() {
 	if (-- oDesert.res_dict[index] < 1) {
 		instance_destroy();
 	}
+	scr_play_sfx(sfxHitRock);
 	alarm[0] = shake_time;	
 }

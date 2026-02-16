@@ -15,6 +15,6 @@ grav_spd = 2;
 
 function collect() {
 	global.data.Resources.rock ++;
-	scr_play_sfx(sfx6th);
+	scr_play_sfx(sfxPickup);
 	instance_destroy();	
 }

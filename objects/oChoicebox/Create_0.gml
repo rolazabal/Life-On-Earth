@@ -29,6 +29,7 @@ function configure() {
 }
 
 function select(isDown) {
+	scr_play_sfx(sfxCursor);
 	if (!active) {
 		return;	
 	}

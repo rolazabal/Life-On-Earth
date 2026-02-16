@@ -14,9 +14,9 @@ c_box = noone;
 t_box = noone;
 
 function _delete() {
-	instance_destroy(c_box);
-	instance_destroy(t_box);
-	instance_destroy();	
+	ds_queue_enqueue(oMenu.basura, c_box);
+	ds_queue_enqueue(oMenu.basura, t_box);
+	ds_queue_enqueue(oMenu.basura, self);	
 }
 
 function update_desc() {

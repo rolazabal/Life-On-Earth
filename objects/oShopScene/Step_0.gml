@@ -1,4 +1,4 @@
-if (!instance_exists(menu)) {
+if (!instance_exists(cur_menu)) {
 	oPlayer.activate();
 	event_inherited();
 }

@@ -1,23 +1,50 @@
-text = "Welcome to my workshop.^ What are you here for?";
+States = {
+	Greeting: 0,
+	Farewell: 1,
+	Trade: 2,
+	Build: 3,
+	Upgrade: 4,
+	Repair: 5,
+}
+state = States.Greeting;
 
+text_spd = 2;
+text_effect = 0;
+greetings = [
+	"Welcome to my workshop.^ What are you here for?",
+];
+goodbyes = [
+	"Thanks for stopping by!",
+];
 options = [
-	"Trade items",
-	"Build panel",
-	"Repair panel",
-	"Upgrade panel",
+	"Trade",
+	"Build",
+	"Repair",
+	"Upgrade",
 	"Nevermind"
 ];
 
 t_x1 = 0;
-t_y1 = 0;
-t_x2 = 0;
-t_y2 = 0;
+t_y1 = display_get_gui_height() / 2 + 96;
+t_x2 = display_get_gui_width() - 96 * 4;
+t_y2 = t_y1 * 2;
 
-t_box = scr_text(t_x1, t_y1, t_x2, t_y2, 2, text, 0);
+t_box = scr_text(t_x1, t_y1, t_x2, t_y2, text_spd, greetings[0], text_effect);
 
-c_x1 = 0;
-c_y1 = 0;
-c_x2 = 0;
-c_y2 = 0;
+c_x1 = t_x2;
+c_y1 = t_y1;
+c_x2 = display_get_gui_width();
+c_y2 = t_y2;
 
-c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, options);
+c_box = noone;
+
+basura = ds_queue_create();
+
+p_cur = noone;
+
+function new_panel(_id) {
+	if (p_cur != noone) {
+		p_cur._delete();	
+	}
+	p_cur = instance_create_layer(0, 0, "Persistent", _id);
+}

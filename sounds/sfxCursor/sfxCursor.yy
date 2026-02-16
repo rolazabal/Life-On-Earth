@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"sfxSlash",
+  "%Name":"sfxCursor",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.14904761,
+  "duration":0.15673469,
   "exportDir":"",
-  "name":"sfxSlash",
+  "name":"sfxCursor",
   "parent":{
     "name":"sfx",
     "path":"folders/Audio/sfx.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sfxSlash.wav",
+  "soundFile":"sfxCursor.mp3",
   "volume":1.0,
 }

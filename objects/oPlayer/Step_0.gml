@@ -22,7 +22,7 @@ if (active) {
 			alarm[3] = 24;
 			deactivate();
 		} else {
-			scr_play_sfx(sfxSlash);
+			scr_play_sfx(sfxSwing);
 			inst = collision_rectangle(b_x, b_y, b_x + 16, b_y + 16, oRockBreakable, false, true);
 			if (inst != noone) {
 				inst.hit();

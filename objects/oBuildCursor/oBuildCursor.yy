@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sSolarPanel",
-    "path":"sprites/sSolarPanel/sSolarPanel.yy",
+    "name":"sPanel1",
+    "path":"sprites/sPanel1/sPanel1.yy",
   },
   "spriteMaskId":null,
   "visible":false,

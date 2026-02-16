@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"sfxTalk1",
+  "%Name":"sfxSwing",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.26122448,
+  "duration":0.39183673,
   "exportDir":"",
-  "name":"sfxTalk1",
+  "name":"sfxSwing",
   "parent":{
     "name":"sfx",
     "path":"folders/Audio/sfx.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sfxTalk1.mp3",
+  "soundFile":"sfxSwing.mp3",
   "volume":1.0,
 }
