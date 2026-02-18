@@ -1,11 +1,9 @@
 // Inherit the parent event
 event_inherited();
 
-oCamera.disable_culling();
+b_x1 = 0;
+b_y1 = 0;
+b_x2 = 0;
+b_y2 = 0;
 
-instance_deactivate_object(oPlayer);
-instance_deactivate_object(oBot);
-
-cursor = instance_create_layer(0, 0, "Instances", oBuildCursor);
-
-oCamera.set_target(cursor);
+oPlayer.deactivate();

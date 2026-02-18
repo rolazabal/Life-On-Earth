@@ -1,6 +1,7 @@
 switch(room) {
 	case rTown:
-		scr_play_bgm(bgmTitle);
+		scr_handle_panels();
+		scr_play_bgm(bgmTown2);
 		handle_bots();
 		break;
 	case rWorkshop:

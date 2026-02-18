@@ -9,15 +9,16 @@ function init_globals() {
 			max_hp: 8,
 			hp: 7,
 		},
+		Inventory: [global.Items.batteries],
 		Time: {
 			i_timestamp: 0,
 			minutes: 0,
 			days_passed: 0,
-			milestones: [
-				{day: 32, script_id: noone},
-				{day: 34, script_id: noone},
-			]
 		},
+		Milestones: [
+				{day: 32, id: noone, params: []},
+				{day: 34, id: noone, params: []},
+		],
 		Settings: {
 			bgm: true,
 			sfx: true,

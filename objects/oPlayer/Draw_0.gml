@@ -58,17 +58,20 @@ if (alarm[0] != -1) {
 
 switch(anim_state) {
 	case AnimStates.WALK:
-		sprite_index = sPlayerWalkHoriz;
+		sprite_index = sPlayerWalkWest;
 		image_speed = 1;
 		switch(dir) {
 			case global.Directions.E:
 				image_xscale = -1;
-				sprite_set_offset(sPlayerWalkHoriz, 32, 0);
+				sprite_set_offset(sPlayerWalkWest, 32, 0);
+				break;
+			case global.Directions.S:
+				sprite_index = sPlayerWalkSouth;
 				break;
 			default:
 				image_xscale = 1;
 				draw_set_halign(fa_left);
-				sprite_set_offset(sPlayerWalkHoriz, 0, 0);
+				sprite_set_offset(sPlayerWalkWest, 0, 0);
 				break;
 		}
 		break;

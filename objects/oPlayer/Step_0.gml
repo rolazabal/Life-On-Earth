@@ -57,7 +57,7 @@ if (active) {
 	}
 	
 	if (global.x_press) {
-		knockback(85, Directions.S);	
+		knockback(85, global.Directions.S);	
 	}
 } else {
 	if (alarm[0] > 0) {

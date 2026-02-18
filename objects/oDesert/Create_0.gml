@@ -68,20 +68,21 @@ function generate(seed) {
 			r_y = round(random_range(0, room_height));
 			clob = collision_rectangle(r_x, r_y, r_x + 32 * resources[0].area, r_y + 32 * resources[0].area, oCollisionBox, false, true);
 		}
-		if (attempt < 3) {
-			if (!recreate) {
-				if (res_dict[k] > 0) {
-					res = instance_create_layer(r_x, r_y, "Instances", resources[0].index);
-					res.index = k;
-				}
-				k ++;
-			} else {
-				res = instance_create_layer(r_x, r_y, "Instances", resources[0].index);
-				res.index = k ++;
-				array_push(res_dict, res.max_hp);
-			}
-		}
 		t_area -= resources[0].area;
+		if (attempt >= 3) {
+			continue;
+		}
+		if (!recreate) {
+			if (res_dict[k] > 0) {
+				res = instance_create_layer(r_x, r_y, "Instances", resources[0].index);
+				res.index = k;
+			}
+			k ++;
+		} else {
+			res = instance_create_layer(r_x, r_y, "Instances", resources[0].index);
+			res.index = k ++;
+			array_push(res_dict, res.max_hp);
+		}
 	}
 	
 	// reset RNG
