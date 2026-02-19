@@ -4,10 +4,14 @@ y1 = 64;
 x2 = display_get_gui_width();
 y2 = display_get_gui_height();
 
+trade_text = "Thank you!^ Hope you enjoy it.";
+deny_text = "Looks like you're short on materials.";
+
 stock = [
 	global.Items.batteries,
 	global.Items.dog
 ];
+
 var names = [];
 var len = array_length(stock);
 array_push(names, "back");

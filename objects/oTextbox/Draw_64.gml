@@ -10,7 +10,8 @@ if (draw_i != -1) {
 } else {
 	if (input == "") {
 		instance_destroy();	
+	} else {
+		format(input);
+		alarm[0] = t_arr[++draw_i].spd;
 	}
-	format(input);
-	alarm[0] = t_arr[++draw_i].spd;
 }

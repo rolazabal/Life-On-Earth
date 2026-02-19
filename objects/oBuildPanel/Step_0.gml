@@ -35,7 +35,7 @@ switch(state) {
 				return_to_shop();
 				state = States.End;
 			} else {
-				scr_play_sfx(sfxHitRock);	
+				scr_play_sfx(sfxNegative);	
 			}
 		}
 		break;

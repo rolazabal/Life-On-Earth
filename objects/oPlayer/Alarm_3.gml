@@ -1,1 +1,2 @@
-activate();
+/// knockback alarm
+controllable = true;

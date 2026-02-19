@@ -11,8 +11,8 @@
   "name":"oShopMenu",
   "overriddenProperties":[],
   "parent":{
-    "name":"Menu",
-    "path":"folders/Objects/Controllers/Menu.yy",
+    "name":"Menus",
+    "path":"folders/Objects/Controllers/Menus.yy",
   },
   "parentObjectId":null,
   "persistent":true,

@@ -1,1 +1,2 @@
-control = true;
+/// special attack
+controllable = true;

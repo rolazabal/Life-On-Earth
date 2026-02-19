@@ -1,5 +1,6 @@
 // state
 active = true;
+controllable = true;
 
 // movement directions
 dir = global.Directions.S;
@@ -24,6 +25,39 @@ b_y1 = 16;
 b_x2 = 23;
 b_y2 = 29;
 
+function handle_collision(_num, _list, isHorizontal) {
+	if (_num < 1) {
+		return;	
+	}
+	for (var i = 0; i < _num; i++) {
+		var inst = _list[| i];
+		switch(inst.object_index) {
+			case oWarp:
+				inst.warp();
+				break;
+			case oMaterialRock:
+				inst.collect();
+				break;
+			default:
+				while(inst != noone && (isHorizontal ? x_spd != 0 : y_spd != 0)) {
+					if (isHorizontal) {
+						x_subspd = 0;
+						x_spd = x_spd - sign(x_spd);
+						nx = x + x_spd;
+						// this could cause problems
+						inst = collision_rectangle(nx + b_x1, y + b_y1, nx + b_x2, y + b_y2, oCollisionBox, false, true);
+					} else {
+						y_subspd = 0;
+						y_spd = y_spd - sign(y_spd);
+						ny = y + y_spd;
+						inst = collision_rectangle(x + b_x1, ny + b_y1, x + b_x2, ny + b_y2, oCollisionBox, false, true);
+					}
+				}
+				break;
+		}
+	}
+}
+
 function apply_spd(s, d) {
 	var x_tot = round(lengthdir_x(s, d)) + x_subspd; // total subpixel speed
 	x_subspd = x_tot % subp; // subpixel component of speed
@@ -31,28 +65,7 @@ function apply_spd(s, d) {
 	var nx = x + x_spd;
 	var _list = ds_list_create();
 	var _num = collision_rectangle_list(nx + b_x1, y + b_y1, nx + b_x2, y + b_y2, oCollisionBox, false, true, _list, false);
-	if (_num > 0) {
-		for (var i = 0; i < _num; i++) {
-			var inst = _list[| i];
-			switch(inst.object_index) {
-				case oWarp:
-					inst.warp();
-					break;
-				case oMaterialRock:
-					inst.collect();
-					break;
-				default:
-					while(inst != noone && x_spd != 0) {
-						x_subspd = 0;
-						x_spd = x_spd - sign(x_spd);
-						nx = x + x_spd;
-						// this could cause problems
-						inst = collision_rectangle(nx + b_x1, y + b_y1, nx + b_x2, y + b_y2, oCollisionBox, false, true);	
-					}
-					break;
-			}
-		}
-	}
+	handle_collision(_num, _list, true);
 	ds_list_destroy(_list);
 	var y_tot = round(lengthdir_y(s, d)) + y_subspd;
 	y_subspd = y_tot % subp;
@@ -60,27 +73,7 @@ function apply_spd(s, d) {
 	var ny = y + y_spd;
 	_list = ds_list_create();
 	_num = collision_rectangle_list(x + b_x1, ny + b_y1, x + b_x2, ny + b_y2, oCollisionBox, false, true, _list, false);
-	if (_num > 0) {
-		for (var i = 0; i < _num; i++) {
-			var inst = _list[| i];
-			switch(inst.object_index) {
-				case oWarp:
-					inst.warp();
-					break;
-				case oMaterialRock:
-					inst.collect();
-					break;
-				default:
-					while (inst != noone && y_spd != 0) {
-						y_subspd = 0;
-						y_spd = y_spd - sign(y_spd);
-						ny = y + y_spd;
-						inst = collision_rectangle(x + b_x1, ny + b_y1, x + b_x2, ny + b_y2, oCollisionBox, false, true);
-					}
-					break;
-			}
-		}
-	}
+	handle_collision(_num, _list, false);
 	ds_list_destroy(_list);
 	x += x_spd;
 	y += y_spd;
@@ -95,17 +88,22 @@ function activate() {
 	active = true;	
 }
 
-attack_steps = 15;
 img = 0;
 
 kb_dir = global.Directions.S;
 kb_spd = 0;
-kb_steps = 10;
+
+Alarms = {
+	Attack1: {index: 0, steps: 15},
+	Attack2: {index: 1, steps: 24},
+	Cooldown: {index: 2, steps: 10},
+	Knockback: {index: 3, steps: 10},
+}
 
 function knockback(spd, _dir) {
 	kb_dir = _dir;
 	kb_spd = spd;
-	alarm[1] = kb_steps;
+	alarm[Alarms.Knockback.index] = Alarms.Knockback.steps;
 	global.data.Player.hp --;
 	control = false; // re-write there to be control and ACTIVE which is heirarchical
 }
@@ -121,3 +119,17 @@ enum AnimStates
 }
 
 anim_state = AnimStates.IDLE;
+
+function do_normal_attack() {
+	scr_play_sfx(sfxSwing);
+	alarm[Alarms.Attack1.index] = Alarms.Attack1.steps;
+	controllable = false;
+	anim_state = AnimStates.ATTACK1;
+}
+
+function do_special_attack() {
+	scr_play_sfx(sfxHitRock);
+	alarm[Alarms.Attack2.index] = Alarms.Attack2.steps;
+	controllable = false;
+	anim_state = AnimStates.ATTACK2;
+}

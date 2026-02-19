@@ -4,7 +4,7 @@ if (global.up_press) {
 if (global.down_press) {
 	c_box.select(true);
 }
-if (!c_box.active && global.b_press) {
+if (active && !c_box.active && global.b_press) {
 	new_panel(oResourcesPanel);
 	c_box.activate();
 }

@@ -3,8 +3,8 @@ function scr_define_items(){
 		batteries: {
 			name: "batteries",
 			cost: {rock: 20},
-			description: "Consuming these heals 2 health points.",
-			use_script: noone
+			description: "Consuming these restores 2 health points.",
+			use_script: scr_use_batteries
 		},
 		dog: {
 			name: "dog",

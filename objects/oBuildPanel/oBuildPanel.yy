@@ -12,7 +12,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Panels",
-    "path":"folders/Objects/Controllers/Menu/Panels.yy",
+    "path":"folders/Objects/Controllers/Menus/Panels.yy",
   },
   "parentObjectId":null,
   "persistent":true,

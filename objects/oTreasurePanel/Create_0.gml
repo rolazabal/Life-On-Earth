@@ -1,4 +1,4 @@
-title = "Inventory";
+title = "Treasure";
 x1 = 0;
 y1 = 64;
 x2 = display_get_gui_width();
@@ -7,8 +7,8 @@ y2 = display_get_gui_height();
 draw_set_font(fText);
 height = string_height("A");
 
-//treasure = ["Map", "Orb", "Scrungle", "Rope", "Memory", "Zinc", "Rare stone", "Scrap wire", "1", "2", "3", "4"];
-//desc = ["A map to treasure.", "What.", "A worthless object.", "A rope.", "Computer memory", "A", "A", "A", "A", " ", " ", " ", " "];
+treasure = ["Map", "Orb", "Scrungle", "Rope", "Memory", "Zinc", "Rare stone", "Scrap wire", "1", "2", "3", "4"];
+desc = ["A map to treasure.", "What.", "A worthless object.", "A rope.", "Computer memory", "A", "A", "A", "A", " ", " ", " ", " "];
 
 t_box_y = display_get_gui_height() * .75;
 c_box = noone;

@@ -1,3 +1,7 @@
+if (room == rTitle) {
+	exit;	
+}
+
 draw_set_font(fText);
 
 hud_x1 = 0;

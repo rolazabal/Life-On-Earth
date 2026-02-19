@@ -1,3 +1,3 @@
-// do something
-activate();
-alarm[2] = 8;
+/// normal attack
+controllable = true;
+alarm[Alarms.Cooldown.index] = Alarms.Cooldown.steps;

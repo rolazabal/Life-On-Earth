@@ -21,7 +21,7 @@ options = [
 	"Build",
 	"Repair",
 	"Upgrade",
-	"Nevermind"
+	"Bye!"
 ];
 
 t_x1 = 0;

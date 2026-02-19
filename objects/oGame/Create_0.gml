@@ -24,7 +24,7 @@ function init_globals() {
 			sfx: true,
 		},
 		Resources: {
-			rock: 0,
+			rock: 100,
 			metal: 0,
 			plastic: 0,
 		},

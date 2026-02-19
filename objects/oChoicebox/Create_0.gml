@@ -29,10 +29,10 @@ function configure() {
 }
 
 function select(isDown) {
-	scr_play_sfx(sfxCursor);
-	if (!active) {
+	if (len < 1 || !active) {
 		return;	
 	}
+	scr_play_sfx(sfxCursor);
 	if (isDown) {
 		cursor = (cursor + 1) % len;
 	} else {

@@ -6,7 +6,7 @@ options = [
 	"Exit"
 ];
 panels = [
-	noone,
+	oInventoryPanel,
 	oTreasurePanel,
 	noone,
 	oSavePanel,
@@ -28,6 +28,7 @@ p_x2 = display_get_gui_width();
 p_y2 = c_y2;
 
 p_cur = noone;
+active = true;
 
 function new_panel(_id) {
 	if (p_cur != noone) {
@@ -41,3 +42,11 @@ function new_panel(_id) {
 }
 
 new_panel(oResourcesPanel);
+
+function activate() {
+	active = true;	
+}
+
+function deactivate() {
+	active = false;
+}

@@ -1,1 +1,1 @@
-// noting
+// special cooldown

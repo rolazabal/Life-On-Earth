@@ -19,7 +19,7 @@ switch(seq) {
 		}
 		break;
 	case 4:
-		img1 = new_overlay(sMain, 0, 100, 100, 1);
+		img1 = new_overlay(sPlayerAttack, 0, 100, 100, 1);
 		diag1 = scr_dialogue([["This guy (you) were presumed dead by the victor of the war.", 1, 0]]);
 		seq ++;
 		break;
