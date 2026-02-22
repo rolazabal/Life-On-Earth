@@ -1,10 +1,7 @@
 States = {
 	Greeting: 0,
 	Farewell: 1,
-	Trade: 2,
-	Build: 3,
-	Upgrade: 4,
-	Repair: 5,
+	Panel: 2,
 }
 state = States.Greeting;
 
@@ -22,6 +19,13 @@ options = [
 	"Repair",
 	"Upgrade",
 	"Bye!"
+];
+panels = [
+	oTradePanel,
+	oBuildPanel,
+	noone,
+	noone,
+	noone
 ];
 
 t_x1 = 0;
@@ -43,6 +47,9 @@ basura = ds_queue_create();
 p_cur = noone;
 
 function new_panel(_id) {
+	if (_id == noone) {
+		return;	
+	}
 	if (p_cur != noone) {
 		p_cur._delete();	
 	}

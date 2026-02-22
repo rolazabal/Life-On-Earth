@@ -1,3 +1,5 @@
+active = true;
+
 // movement
 dir = global.Directions.S;
 subp = 16;
@@ -62,4 +64,12 @@ function apply_spd(s, d) {
 	x += x_spd;
 	y += y_spd;
 	return point_distance(0, 0, x_spd, y_spd);
+}
+
+function activate() {
+	active = true;
+}
+
+function deactivate() {
+	active = false;	
 }

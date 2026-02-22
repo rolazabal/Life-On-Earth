@@ -22,7 +22,10 @@ switch(state) {
 							state = States.Farewell;
 							break;
 						default:
-							state = States[$ options[selection]];
+							instance_deactivate_object(t_box);
+							instance_deactivate_object(c_box);
+							new_panel(panels[selection]);
+							state = States.Panel;
 					}
 				}
 			}
@@ -45,16 +48,7 @@ switch(state) {
 		}
 		break;
 	default:
-		if (p_cur == noone) {
-			instance_deactivate_object(t_box);
-			instance_deactivate_object(c_box);
-			if (state = States.Trade) {
-				new_panel(oTradePanel);	
-			}
-			if (state = States.Build) {
-				new_panel(oBuildPanel);
-			}
-		} else if (!instance_exists(p_cur)) {
+		if (!instance_exists(p_cur)) {
 			p_cur = noone;
 			instance_activate_object(t_box);
 			instance_activate_object(c_box);

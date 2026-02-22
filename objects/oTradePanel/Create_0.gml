@@ -9,7 +9,7 @@ deny_text = "Looks like you're short on materials.";
 
 stock = [
 	global.Items.batteries,
-	global.Items.dog
+	global.Items.unobtainium
 ];
 
 var names = [];

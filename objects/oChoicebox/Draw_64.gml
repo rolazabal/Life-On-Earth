@@ -2,8 +2,8 @@ if (!configured) {
 	configure();	
 }
 
-draw_set_color(c_green);
-draw_rectangle(x1, y1, x2, y2, true);
+draw_set_color(c_black);
+draw_rectangle(x1, y1, x2, y2, false);
 draw_set_font(font);
 draw_set_color(color);
 
@@ -17,6 +17,6 @@ while (i < len && i < draw_i + line_no) {
 
 if (active && len > 0) {
 	// relative cursor
-	rel_c = cursor - draw_i;
+	var rel_c = cursor - draw_i;
 	draw_sprite(sCursor, 0, x1, y1 + rel_c * line_height);
 }

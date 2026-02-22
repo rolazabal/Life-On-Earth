@@ -1,13 +1,46 @@
+seed = 0;
+day = -7;
+
+// material definitions
+Resources = [
+	{
+		type: {
+			sprite: sRock,
+			material: oMaterialRock,
+			sfx: sfxHitRock,
+			max_hp: 3,
+			yeild: 1
+		},
+		weight: 1,
+	},
+	{
+		type: {
+			sprite: sMetal,
+			material: oMaterialRock,
+			sfx: sfxHitMetal,
+			max_hp: 4,
+			yeild: 0.75
+		},
+		weight: 1,
+	},
+	{
+		type: {
+			sprite: sRock,
+			material: oMaterialRock,
+			sfx: sfxHitRock,
+			max_hp: 5,
+			yeild: 2
+		},
+		weight: 1,
+	}
+];
+
 // partition config
 total_area = 200 * 180;
 empty_range = [.7, .77];
 struct_range = [.7, .80];
 
 // what can generate
-resources = [
-	{index: oRockBreakable, area: 1},
-];
-res_len = array_length(resources);
 structures = [
 	{index: oStruct1, area: 81, weight: 0},
 	{index: oStruct2, area: 364, weight: 0}
@@ -16,9 +49,17 @@ struct_len = array_length(structures);
 
 res_dict = [];
 
-function generate(seed) {
+function generate() {
 	
-	var recreate = (array_length(res_dict) == 0);
+	var diff = global.data.Time.days_passed - day;
+	if (diff > 6) {
+		clear();
+		seed = random(10000);
+		day = global.data.Time.days_passed;
+	}
+	
+	var d_len = array_length(res_dict);
+	var recreate = (d_len != 0);
 	
 	random_set_seed(seed);
 	
@@ -58,30 +99,36 @@ function generate(seed) {
 	
 	// place resources
 	var k = 0;
-	while(t_area > 0) {
+	while(t_area > 0 && (!recreate || k < d_len)) {
+		// roll resource type
+		var r_i = round(random_range(0, 2));
+		var type = Resources[r_i].type;
+		
 		var r_x = round(random_range(0, room_width));
 		var r_y = round(random_range(0, room_height));
-		var clob = collision_rectangle(r_x, r_y, r_x + 32 * resources[0].area, r_y + 32 * resources[0].area, oCollisionBox, false, true);
+		var clob = collision_rectangle(r_x, r_y, r_x + 32, r_y + 32, oCollisionBox, false, true);
 		var attempt = 0;
 		while (clob != noone && attempt ++ < 3) {
 			r_x = round(random_range(0, room_width));
 			r_y = round(random_range(0, room_height));
-			clob = collision_rectangle(r_x, r_y, r_x + 32 * resources[0].area, r_y + 32 * resources[0].area, oCollisionBox, false, true);
+			clob = collision_rectangle(r_x, r_y, r_x + 32, r_y + 32, oCollisionBox, false, true);
 		}
-		t_area -= resources[0].area;
+		t_area -= 1;
 		if (attempt >= 3) {
 			continue;
 		}
-		if (!recreate) {
+		if (recreate) {
 			if (res_dict[k] > 0) {
-				res = instance_create_layer(r_x, r_y, "Instances", resources[0].index);
+				var res = instance_create_layer(r_x, r_y, "Instances", oResource);
+				res.type = type;
 				res.index = k;
 			}
 			k ++;
 		} else {
-			res = instance_create_layer(r_x, r_y, "Instances", resources[0].index);
+			var res = instance_create_layer(r_x, r_y, "Instances", oResource);
+			res.type = type;
 			res.index = k ++;
-			array_push(res_dict, res.max_hp);
+			array_push(res_dict, type.max_hp);
 		}
 	}
 	
@@ -100,6 +147,8 @@ function save() {
 	ini_open(DESERT_FILE);
 	var len = array_length(res_dict);
 	ini_write_real("Info", "length", len);
+	ini_write_real("Info", "day", day);
+	ini_write_real("Info", "seed", seed);
 	for (var i = 0; i <	len; i ++) {
 			ini_write_real("Resources", string(i), res_dict[i]);
 	}
@@ -113,9 +162,13 @@ function load() {
 	ini_open(DESERT_FILE);
 	clear();
 	var len = ini_read_real("Info", "length", 0);
-	for (var i = 0; i < len; i ++) {
-		var val = ini_read_real("Resources", string(i), 0);
-		array_push(res_dict, val);
+	day = ini_read_real("Info", "day", -1);
+	seed = ini_read_real("Info", "seed", -1);
+	if (global.data.Time.days_passed - day < 7 && seed != -1) {
+		for (var i = 0; i < len; i ++) {
+			var val = ini_read_real("Resources", string(i), 0);
+			array_push(res_dict, val);
+		}
 	}
 	ini_close();
 }

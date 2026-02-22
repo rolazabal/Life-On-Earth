@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_init_town_panels",
+  "%Name":"scr_define_bot_dialogue",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_init_town_panels",
+  "name":"scr_define_bot_dialogue",
   "parent":{
-    "name":"control",
-    "path":"folders/Scripts/control.yy",
+    "name":"structs",
+    "path":"folders/Scripts/structs.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

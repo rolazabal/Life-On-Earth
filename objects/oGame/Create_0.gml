@@ -7,14 +7,15 @@ function init_globals() {
 	global.data = {
 		Player: {
 			max_hp: 8,
-			hp: 7,
+			hp: 4,
 		},
-		Inventory: [global.Items.batteries],
+		Inventory: [global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,],
 		Time: {
 			i_timestamp: 0,
 			minutes: 0,
 			days_passed: 0,
 		},
+		// make this priority queue
 		Milestones: [
 				{day: 32, id: noone, params: []},
 				{day: 34, id: noone, params: []},
@@ -24,7 +25,7 @@ function init_globals() {
 			sfx: true,
 		},
 		Resources: {
-			rock: 100,
+			rock: 0,
 			metal: 0,
 			plastic: 0,
 		},
@@ -60,23 +61,65 @@ function init_globals() {
 					active: false,
 					_id: -1,
 				},
+				{
+					type: global.Bots.Clancy,
+					active: false,
+					_id: -1,
+				},
+				{
+					type: global.Bots.Ismal,
+					active: false,
+					_id: -1,
+				},
+				{
+					type: global.Bots.Marly,
+					active: false,
+					_id: -1,
+				},
+				{
+					type: global.Bots.Clancy,
+					active: false,
+					_id: -1,
+				},
+				{
+					type: global.Bots.Ismal,
+					active: false,
+					_id: -1,
+				},
+				{
+					type: global.Bots.Marly,
+					active: false,
+					_id: -1,
+				},
+				{
+					type: global.Bots.Clancy,
+					active: false,
+					_id: -1,
+				},
+				{
+					type: global.Bots.Ismal,
+					active: false,
+					_id: -1,
+				},
+				{
+					type: global.Bots.Marly,
+					active: false,
+					_id: -1,
+				},
 			],
 			condition: 0.50,
 			battery: {type: 0, charge: 500, max_charge: 1000},
 			next_panel_index: 2,
 			panels: [
-				{index: 0, type: 0, active: true, efficiency: 50, _x: 192, _y: 576 + 16, _id: noone},
-				{index: 1, type: 1, active: true, efficiency: 55, _x: 288, _y: 576 + 16, _id: noone},
-			], // active: whether or not the panel is under construction
+			// is the index necessary?
+				{type: 0, active: true, efficiency: 50, _x: 192, _y: 576, _id: noone},
+				{type: 1, active: true, efficiency: 55, _x: 288, _y: 576, _id: noone},
+			],
 			grave: [
 				global.Bots.Nigel, // fraus sibling
 			],
 		},
-		DayQueue: ds_priority_create(),
-		Desert: {
-			day: -7,
-			seed: -1,
-		}
+		DayQueue: ds_priority_create()
 	};
 	
 	global.shop_open = false;
@@ -90,6 +133,7 @@ function init_globals() {
 		{song: bgmHarpy, hour: 10},
 		{song: bgmSunnyday, hour: 12},
 		{song: bgmNova, hour: 16},
+		{song: bgmHouse, hour: 18},
 		{song: bgmFeedback, hour: 21},
 	];
 	
@@ -115,10 +159,12 @@ function init_globals() {
 	
 	#macro SAVE_FILE "save.ini"
 	#macro DESERT_FILE "desert.ini"
+	#macro MAX_POPULATION 20
 	
 	global.warp = noone;
 	
 	global.dialogue = [];
+	global.target_npc = noone;
 	
 }
 
@@ -126,16 +172,24 @@ randomize();
 
 init_globals();
 
-instance_create_layer(0, 0, "Persistent", oCamera);
-instance_create_layer(0, 0, "Persistent", oClock);
-instance_create_layer(0, 0, "Persistent", oDesert);
+global.Interface = {
+	Camera: instance_create_layer(0, 0, "Persistent", oCamera),
+	Clock: instance_create_layer(0, 0, "Persistent", oClock),
+	Desert: instance_create_layer(0, 0, "Persistent", oDesert),
+}
 
 function handle_bots() {
 	var len = array_length(global.data.Cluster.bots);
 	for (var i = 0; i < len; i ++) {
 		var bot = global.data.Cluster.bots[i];
 		if (bot._id == -1) {
-			inst = instance_create_layer(400 + random_range(-64, 64), 400 + random_range(-32, 32), "Instances", oBot);
+			var _x = round(random_range(64, room_width - 64 * 2));
+			var _y = round(random_range(64, room_height - 64* 2));
+			while (collision_rectangle(_x, _y, _x + 32, _y + 32, oCollisionBox, false, true) != noone) {
+				_x = round(random_range(64, room_width - 64 * 2));
+				_y = round(random_range(64, room_height - 64* 2));
+			}
+			inst = instance_create_layer(_x, _y, "Instances", oBot);
 			inst.index = i;
 			global.data.Cluster.bots[i]._id = inst;
 			if (!bot.active) {
@@ -195,4 +249,25 @@ function inputs() {
 	down_latch = !(v_axis > 0);
 	right_latch = !(h_axis > 0);
 	left_latch = !(h_axis < 0);
+}
+
+function create_panel(_x, _y, type) {
+	// add panel
+	var panel = {
+		type: type,
+		active: false,
+		efficiency: 100,
+		_x: _x,
+		_y: _y,
+		_id: noone
+	};
+	array_push(global.data.Cluster.panels, panel);
+	global.data.Cluster.next_panel_index ++;
+	// add milestone
+	var milestone = {
+		day: global.data.Time.days_passed + 1,
+		id: scr_activate_panel,
+		params: [global.data.Cluster.next_panel_index - 1]
+	};
+	array_push(global.data.Milestones, milestone);
 }

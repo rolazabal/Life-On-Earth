@@ -59,10 +59,11 @@ function scr_save_game(){
 				var b_len = array_length(global.data.Cluster.bots);
 				ini_write_real(sections[i], "bot_no", b_len);
 				for (var j = 0; j < b_len; j ++) {
-					var b = global.data.Cluster.bots[j];
+					var bot = global.data.Cluster.bots[j];
 					var section = "Bot_" + string(j);
-					ini_write_real(section, "type", b.type);
-					ini_write_real(section, "active", b.active);
+					ini_write_string(section, "name", bot.type.name);
+					//ini_write_real(section, "type", bot.type);
+					//ini_write_real(section, "active", bot.active);
 				}
 				// battery
 				ini_write_real(sections[i], "batt_type", global.data.Cluster.battery.type);

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_define_items",
   "parent":{
-    "name":"control",
-    "path":"folders/Scripts/control.yy",
+    "name":"structs",
+    "path":"folders/Scripts/structs.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

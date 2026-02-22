@@ -10,7 +10,7 @@ function scr_populate_DayQueue() {
 		},
 		{
 			days: [1, 2, 3, 4, 5],
-			time: 20 * 60,
+			time: 22 * 60,
 			scripts: [
 				{id: scr_shop, params: [false]}
 			]
@@ -18,7 +18,7 @@ function scr_populate_DayQueue() {
 		},
 		{
 			days: [0, 6],
-			time: 22 * 60,
+			time: 20 * 60,
 			scripts: [
 				{id: scr_shop, params: [false]}
 			]

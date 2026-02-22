@@ -3,4 +3,4 @@ buildable = false;
 type = 0;
 
 x_lim = 480;
-y_lim = 608;
+y_lim = 608 + 32;

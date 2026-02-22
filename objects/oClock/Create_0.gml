@@ -16,7 +16,7 @@ d_days = [
 ];
 
 // time values
-minute_steps = 60 * 30;//60 * 60; // minute length in steps
+minute_steps = 60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
@@ -30,34 +30,37 @@ bot_drain_rate = 1;
 net_minute_charge = 0; // for display purpose
 
 function process_energy(minutes) {
-	minutes = clamp(minutes, 1, 24 * 60);
+	minutes = clamp(minutes, 0, 24 * 60);
+	if (minutes == 0) {
+		return;	
+	}
 	// panels
-	panel_charge = 0;
-	for (j = 0; j < global.data.Cluster.next_panel_index; j ++) {
+	var panel_charge = 0;
+	for (var j = 0; j < global.data.Cluster.next_panel_index; j ++) {
 		var panel = global.data.Cluster.panels[j];
-		var charge_rate = global.panel_types[panel.type].wear_rate;
-		var wear_rate =  global.panel_types[panel.type].charge_rate;
-		if (panel.efficiency <= 0) {
+		if (panel.efficiency <= 0 || !panel.active) {
 			continue;	
 		}
-		i_eff = panel.efficiency;
-		time = minutes;
+		var charge_rate = global.panel_types[panel.type].wear_rate;
+		var wear_rate =  global.panel_types[panel.type].charge_rate;
+		var i_eff = panel.efficiency;
+		var time = minutes;
 		// bound time in case that panel reaches 0 within minutes
-		bound = i_eff / wear_rate;
+		var bound = i_eff / wear_rate;
 		if (bound < time) {
 			time = bound;
 		}
-		f_eff = panel.efficiency - (wear_rate * time);
-		area = time * (f_eff + ((i_eff - f_eff) / 2));
+		var f_eff = panel.efficiency - (wear_rate * time);
+		var area = time * (f_eff + ((i_eff - f_eff) / 2));
 		panel_charge += area * charge_rate;
 		global.data.Cluster.panels[j].efficiency = f_eff;
 	}
 	// bots
-	bot_len = array_length(global.data.Cluster.bots);
-	bot_drain = bot_len * bot_drain_rate * minutes;
+	var bot_len = array_length(global.data.Cluster.bots);
+	var bot_drain = bot_len * bot_drain_rate * minutes;
 	// battery
-	diff = panel_charge - bot_drain;
-	new_charge = global.data.Cluster.battery.charge + diff;
+	var diff = panel_charge - bot_drain;
+	var new_charge = global.data.Cluster.battery.charge + diff;
 	new_charge = clamp(new_charge, 0, global.data.Cluster.battery.max_charge);
 	global.data.Cluster.battery.charge = new_charge;
 	net_minute_charge = diff;
@@ -169,11 +172,11 @@ function start_time_session() {
 	ts = date_current_datetime();
 	global.data.Time.i_timestamp = ts;
 	global.week_day = date_get_weekday(global.data.Time.i_timestamp);
-	global.data.Time.minutes = 12 * 60; //get_ts_minutes(global.data.Time.i_timestamp);
+	global.data.Time.minutes = get_ts_minutes(global.data.Time.i_timestamp);
 	update_time_display();
 	
 	// load save file
-	save_val = scr_load_save(ts);
+	var save_val = scr_load_save(ts);
 	if (save_val != noone) {
 		// process time shift
 		for (i = 0; i < save_val[0]; i ++) {
@@ -186,7 +189,12 @@ function start_time_session() {
 			process_energy(day_mins);
 		}
 		init_day(false);
-		process_energy(global.data.Time.minutes);
+		if (save_val[0] < 1) {
+			var mins = global.data.Time.minutes - save_val[1];
+			process_energy(mins);
+		} else {
+			process_energy(global.data.Time.minutes);
+		}
 	} else {
 		init_day(false);	
 	}
@@ -195,12 +203,9 @@ function start_time_session() {
 	process_events();
 	
 	// allow passage of time
-	stepsecond_offset = 0;//date_get_second(ts) * 60; // seconds into current minute in steps
+	stepsecond_offset = date_get_second(ts) * 60; // seconds into current minute in steps
 	alarm[0] = minute_steps - stepsecond_offset;
 }
-
-start_time_session();
-
 
 function init_day(is_simulated) {
 	// roll random for storm

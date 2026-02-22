@@ -21,7 +21,7 @@ switch(anim_state) {
 		}
 		break;
 	case AnimStates.ATTACK1:
-	
+
 		break;
 	case AnimStates.ATTACK2:
 	

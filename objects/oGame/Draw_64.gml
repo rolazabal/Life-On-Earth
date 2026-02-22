@@ -24,11 +24,12 @@ for (i = 0; i < global.data.Player.max_hp; i ++) {
 	draw_sprite(sHpBar, img, hud_hp_x + 32 * i, 0);
 }
 
-/*
-draw_set_color(c_red);
-draw_text(0, 126, string((global.data.Cluster.battery.charge/global.data.Cluster.battery.max_charge) * 100));
-//draw_text(0, 126 + 32, string(global.data.Cluster.condition));
 
+draw_set_color(c_red);
+//draw_text(0, 126, string_format(date_current_datetime(), 8, 6));
+//draw_text(0, 126 + 32, string(global.data.Cluster.condition));
+//draw_text(0, 80, string_format(oClock.ts, 8, 6));
+/*
 if (oClock.net_minute_charge >= 0) {
 	draw_text(0, 200, "discharge time: ???");
 } else {

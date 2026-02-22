@@ -105,7 +105,8 @@ function knockback(spd, _dir) {
 	kb_spd = spd;
 	alarm[Alarms.Knockback.index] = Alarms.Knockback.steps;
 	global.data.Player.hp --;
-	control = false; // re-write there to be control and ACTIVE which is heirarchical
+	controllable = false;
+	anim_state = AnimStates.HURT;
 }
 
 // animation states
@@ -125,6 +126,26 @@ function do_normal_attack() {
 	alarm[Alarms.Attack1.index] = Alarms.Attack1.steps;
 	controllable = false;
 	anim_state = AnimStates.ATTACK1;
+	sprite_index = sPlayerAttack;
+	image_speed = 2 / Alarms.Attack1.steps;
+	switch(dir) {
+		case global.Directions.NE:
+		case global.Directions.SE:
+		case global.Directions.E:
+			image_index = 4;
+			break;
+		case global.Directions.N:
+			image_index = 10;
+			break;
+		case global.Directions.NW:
+		case global.Directions.SW:
+		case global.Directions.W:
+			image_index = 7;
+			break;
+		case global.Directions.S:
+			image_index = 1;
+			break;
+	}
 }
 
 function do_special_attack() {
@@ -132,4 +153,24 @@ function do_special_attack() {
 	alarm[Alarms.Attack2.index] = Alarms.Attack2.steps;
 	controllable = false;
 	anim_state = AnimStates.ATTACK2;
+	sprite_index = sPlayerSpecial;
+	image_speed = 5 / Alarms.Attack2.steps;
+	switch(dir) {
+		case global.Directions.NE:
+		case global.Directions.SE:
+		case global.Directions.E:
+			image_index = 3;
+			break;
+		case global.Directions.N:
+			image_index = 2;
+			break;
+		case global.Directions.NW:
+		case global.Directions.SW:
+		case global.Directions.W:
+			image_index = 1;
+			break;
+		case global.Directions.S:
+			image_index = 0;
+			break;
+	}
 }

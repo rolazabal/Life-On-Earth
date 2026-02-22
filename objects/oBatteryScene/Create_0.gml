@@ -2,8 +2,8 @@
 event_inherited();
 
 b_x1 = 0;
-b_y1 = 0;
-b_x2 = 0;
-b_y2 = 0;
+b_y1 = 64;
+b_x2 =display_get_gui_width();
+b_y2 =display_get_gui_height();
 
 oPlayer.deactivate();
