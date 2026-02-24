@@ -90,14 +90,15 @@ TimeBuckets = {
 	late: [1320, 300]
 };
 death_chance = 0.25;
+charge_death_threshold = 20; // maybe calculate this value as like 10% of battery capacity ?
 
 function process_bots() {
 	var bot_len = array_length(global.data.Cluster.bots);
-	if (global.data.Cluster.battery.charge <= 0) {
+	if (global.data.Cluster.battery.charge <= charge_death_threshold) {
 		var rng = random_range(0, 1);
 		if (rng < death_chance) {
 			rng = round(random_range(-0.4, bot_len - 0.6));
-			var bot = global.data.Cluster.bots[rng]._id;
+			var bot = global.data.Cluster.bots[rng];
 			array_delete(global.data.Cluster.bots, rng, 1);
 			array_push(global.data.Cluster.grave, bot);
 			bot_len --;

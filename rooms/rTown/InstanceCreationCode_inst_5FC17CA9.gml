@@ -1,1 +1,1 @@
-dialogue = [["{gWorkshop.^ Open 8-22 on weekdays,^ 8-20 otherwise.", 2, 0]];
+dialogue = [["{gMy workshop is open 8-22 on weekdays,^ 8-20 otherwise!", 2, 0]];

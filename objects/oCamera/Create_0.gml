@@ -21,6 +21,14 @@ function set_target(inst) {
 	target_inst = inst;
 }
 
+function find_target() {
+	if (!instance_exists(target_inst)) {
+		return;	
+	}
+	x = target_inst.x;
+	y = target_inst.y;
+}
+
 adv = 0.35;
 
 function update_pos() {

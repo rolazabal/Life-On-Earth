@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_build_panel",
+  "%Name":"scr_use_mega_batteries",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_build_panel",
+  "name":"scr_use_mega_batteries",
   "parent":{
-    "name":"control",
-    "path":"folders/Scripts/control.yy",
+    "name":"items",
+    "path":"folders/Scripts/items.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

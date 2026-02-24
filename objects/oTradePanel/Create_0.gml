@@ -9,6 +9,7 @@ deny_text = "Looks like you're short on materials.";
 
 stock = [
 	global.Items.batteries,
+	global.Items.mega_batteries,
 	global.Items.unobtainium
 ];
 

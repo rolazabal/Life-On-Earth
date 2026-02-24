@@ -1,15 +1,17 @@
 function init_globals() {
 	
+	// define structs
 	scr_define_bots();
 	scr_define_panels();
 	scr_define_items();
 	
+	// save data object
 	global.data = {
 		Player: {
 			max_hp: 8,
 			hp: 4,
 		},
-		Inventory: [global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,global.Items.batteries,],
+		Inventory: [global.Items.batteries],
 		Time: {
 			i_timestamp: 0,
 			minutes: 0,
@@ -31,87 +33,17 @@ function init_globals() {
 		},
 		Cluster: {
 			bots: [
-				{
-					type: global.Bots.Skipp,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Bingbob,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Bingbina,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Clancy,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Ismal,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Marly,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Clancy,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Ismal,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Marly,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Clancy,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Ismal,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Marly,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Clancy,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Ismal,
-					active: false,
-					_id: -1,
-				},
-				{
-					type: global.Bots.Marly,
-					active: false,
-					_id: -1,
-				},
+				{type: global.Bots.Skipp, active: false, _id: -1},
+				{type: global.Bots.Skipp, active: false, _id: -1},
+				{type: global.Bots.Skipp, active: false, _id: -1},
+				{type: global.Bots.Skipp, active: false, _id: -1},
+				{type: global.Bots.Skipp, active: false, _id: -1},
+				{type: global.Bots.Skipp, active: false, _id: -1},
 			],
 			condition: 0.50,
 			battery: {type: 0, charge: 500, max_charge: 1000},
 			next_panel_index: 2,
 			panels: [
-			// is the index necessary?
 				{type: 0, active: true, efficiency: 50, _x: 192, _y: 576, _id: noone},
 				{type: 1, active: true, efficiency: 55, _x: 288, _y: 576, _id: noone},
 			],
@@ -166,17 +98,18 @@ function init_globals() {
 	global.dialogue = [];
 	global.target_npc = noone;
 	
+	global.Interface = {
+		Clock: instance_create_layer(0, 0, "Persistent", oClock),
+		Camera: instance_create_layer(0, 0, "Persistent", oCamera),
+		Desert: instance_create_layer(0, 0, "Persistent", oDesert),
+		Hud: noone,
+	};
+	
 }
 
 randomize();
 
 init_globals();
-
-global.Interface = {
-	Camera: instance_create_layer(0, 0, "Persistent", oCamera),
-	Clock: instance_create_layer(0, 0, "Persistent", oClock),
-	Desert: instance_create_layer(0, 0, "Persistent", oDesert),
-}
 
 function handle_bots() {
 	var len = array_length(global.data.Cluster.bots);
@@ -189,7 +122,7 @@ function handle_bots() {
 				_x = round(random_range(64, room_width - 64 * 2));
 				_y = round(random_range(64, room_height - 64* 2));
 			}
-			inst = instance_create_layer(_x, _y, "Instances", oBot);
+			var inst = instance_create_layer(_x, _y, "Instances", oBot);
 			inst.index = i;
 			global.data.Cluster.bots[i]._id = inst;
 			if (!bot.active) {
@@ -270,4 +203,10 @@ function create_panel(_x, _y, type) {
 		params: [global.data.Cluster.next_panel_index - 1]
 	};
 	array_push(global.data.Milestones, milestone);
+}
+
+function start_session() {
+	global.Interface.Clock.start_time_session();
+	global.Interface.Hud = instance_create_layer(0, 0, "Persistent", oHud);
+	room_goto_next();
 }

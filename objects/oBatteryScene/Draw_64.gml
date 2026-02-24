@@ -15,4 +15,4 @@ if (oClock.net_minute_charge >= 0) {
 	h_comp = h_comp - d_comp * 24;
 	draw_text(b_x1, b_y1 + 40, "discharge time: " + string(d_comp) + " days, " + string(h_comp) + " hours, " + string(m_comp) + " minutes");
 }
-draw_text(b_x1, b_y1 + 40 * 2, "'a' to close");
+draw_text(b_x1, b_y1 + 40 * 2, "A: close");

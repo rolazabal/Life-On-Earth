@@ -1,9 +1,3 @@
-sprite_index = global.panel_types[global.data.Cluster.panels[index].type].sprite;
-
-if (!global.data.Cluster.panels[index].active) {
-	sprite_index = sPanelWork;
-}
-
 if (global.data.Cluster.panels[index].efficiency >= 66) {
 	image_index = 0;		
 } else if (global.data.Cluster.panels[index].efficiency >= 33) {

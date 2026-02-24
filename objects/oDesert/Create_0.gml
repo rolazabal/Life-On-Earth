@@ -11,29 +11,33 @@ Resources = [
 			max_hp: 3,
 			yeild: 1
 		},
-		weight: 1,
+		weight: .4,
+		area: 1,
 	},
 	{
 		type: {
 			sprite: sMetal,
-			material: oMaterialRock,
+			material: oMaterialMetal,
 			sfx: sfxHitMetal,
 			max_hp: 4,
 			yeild: 0.75
 		},
-		weight: 1,
+		weight: .2,
+		area: 1,
 	},
 	{
 		type: {
-			sprite: sRock,
-			material: oMaterialRock,
+			sprite: sPlastic,
+			material: oMaterialPlastic,
 			sfx: sfxHitRock,
 			max_hp: 5,
 			yeild: 2
 		},
-		weight: 1,
+		weight: .4,
+		area: 2.625,
 	}
 ];
+r_len = array_length(Resources);
 
 // partition config
 total_area = 200 * 180;
@@ -101,35 +105,37 @@ function generate() {
 	var k = 0;
 	while(t_area > 0 && (!recreate || k < d_len)) {
 		// roll resource type
-		var r_i = round(random_range(0, 2));
-		var type = Resources[r_i].type;
-		
+		var r = random_range(0, 1);
+		var res_i = r_len - 1;
+		var w_pct = 1 - Resources[res_i].weight;
+		// place r inside resource percent 'bucket'
+		while (res_i > 0 && r < w_pct) {
+			w_pct -= Resources[-- res_i].weight;
+		}
+		var resource = Resources[res_i];
+		// place resource in map
+		var width = sprite_get_width(resource.type.sprite);
+		var height = sprite_get_height(resource.type.sprite);
 		var r_x = round(random_range(0, room_width));
 		var r_y = round(random_range(0, room_height));
-		var clob = collision_rectangle(r_x, r_y, r_x + 32, r_y + 32, oCollisionBox, false, true);
+		var clob = collision_rectangle(r_x, r_y, r_x + width, r_y + height, oCollisionBox, false, true);
 		var attempt = 0;
 		while (clob != noone && attempt ++ < 3) {
 			r_x = round(random_range(0, room_width));
 			r_y = round(random_range(0, room_height));
-			clob = collision_rectangle(r_x, r_y, r_x + 32, r_y + 32, oCollisionBox, false, true);
+			clob = collision_rectangle(r_x, r_y, r_x + width, r_y + height, oCollisionBox, false, true);
 		}
-		t_area -= 1;
+		t_area -= resource.area;
 		if (attempt >= 3) {
 			continue;
 		}
-		if (recreate) {
-			if (res_dict[k] > 0) {
-				var res = instance_create_layer(r_x, r_y, "Instances", oResource);
-				res.type = type;
-				res.index = k;
-			}
-			k ++;
-		} else {
-			var res = instance_create_layer(r_x, r_y, "Instances", oResource);
-			res.type = type;
-			res.index = k ++;
-			array_push(res_dict, type.max_hp);
+		if (!recreate) {
+			array_push(res_dict, resource.type.max_hp);
 		}
+		var res = instance_create_layer(r_x, r_y, "Instances", oResource);
+		res.type = resource.type;
+		res.index = k ++;
+		res.initialize();
 	}
 	
 	// reset RNG

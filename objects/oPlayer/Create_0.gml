@@ -32,10 +32,13 @@ function handle_collision(_num, _list, isHorizontal) {
 	for (var i = 0; i < _num; i++) {
 		var inst = _list[| i];
 		switch(inst.object_index) {
+			case oDoor:
 			case oWarp:
 				inst.warp();
 				break;
+			case oMaterialMetal:
 			case oMaterialRock:
+			case oMaterialPlastic:
 				inst.collect();
 				break;
 			default:

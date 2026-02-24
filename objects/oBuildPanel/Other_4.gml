@@ -1,14 +1,15 @@
 if (room == rTown) {
 	state = States.Place;
+	instance_deactivate_object(oBot);
 	cursor = instance_create_layer(64, 64, "Instances", oBuildCursor);
 	cursor.type = selected_type;
-	// BUG: fix this offset
-	cursor.y += sprite_get_yoffset(global.panel_types[selected_type].sprite);
-	oCamera.set_target(cursor);
+	cursor.initialize();
+	global.Interface.Camera.set_target(cursor);
+	global.Interface.Hud.display_tip(place_tip);
 } else {
 	room_persistent = false;
 	c_box.activate();
-	if (state == States.End) {
+	if (state == States.Built) {
 		_delete();
 	} else {
 		state = States.Select;

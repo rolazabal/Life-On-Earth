@@ -8,8 +8,8 @@
   "name":"oHouse",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Town",
+    "path":"folders/Objects/Town.yy",
   },
   "parentObjectId":{
     "name":"oCollisionBox",

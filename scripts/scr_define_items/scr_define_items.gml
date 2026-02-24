@@ -7,10 +7,16 @@ function scr_define_items(){
 			use_script: scr_use_batteries
 		},
 		unobtainium: {
-			name: "unobtainium",
-			cost: {rock: 1, metal: 1, plastic: 1},
-			description: "Useless...",
+			name: "game completion",
+			cost: {rock: 15, metal: 15, plastic: 15},
+			description: "You know what you're ultimate goal is.",
 			use_script: noone
+		},
+		mega_batteries: {
+			name: "mega batteries",
+			cost: {metal: 5},
+			description: "Consuming these restores 4 health points.",
+			use_script: scr_use_mega_batteries
 		},
 	};
 }

@@ -6,5 +6,4 @@ target_dir = global.Directions.N;
 function warp() {
 	ds_priority_add(global.cutscene_queue, oWarpScene, PRIORITY.HIGH);
 	global.warp = self;
-	//instance_deactivate_object(self);
 }

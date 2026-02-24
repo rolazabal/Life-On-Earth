@@ -4,7 +4,6 @@ switch(state) {
 		break;
 	default:
 		if (global.a_press) {
-			oClock.start_time_session();
-			room_goto_next();	
+			oGame.start_session();
 		}
 }

@@ -33,12 +33,16 @@ switch(anim_state) {
 		sprite_index = sPlayerIdle;
 		image_speed = 0;
 		switch(dir) {
+			case global.Directions.NE:
+			case global.Directions.SE:
 			case global.Directions.E:
 				image_index = 0;
 				break;
 			case global.Directions.N:
 				image_index = 2;
 				break;
+			case global.Directions.NW:
+			case global.Directions.SW:
 			case global.Directions.W:
 				image_index = 4;
 				break;

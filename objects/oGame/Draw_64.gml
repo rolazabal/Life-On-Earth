@@ -1,7 +1,7 @@
 if (room == rTitle) {
 	exit;	
 }
-
+/*
 draw_set_font(fText);
 
 hud_x1 = 0;
@@ -26,6 +26,7 @@ for (i = 0; i < global.data.Player.max_hp; i ++) {
 
 
 draw_set_color(c_red);
+*/
 //draw_text(0, 126, string_format(date_current_datetime(), 8, 6));
 //draw_text(0, 126 + 32, string(global.data.Cluster.condition));
 //draw_text(0, 80, string_format(oClock.ts, 8, 6));

@@ -5,6 +5,7 @@ function scr_handle_panels(){
 			var n_y = panel._y + sprite_get_yoffset(global.panel_types[panel.type].sprite);
 			var inst = instance_create_layer(panel._x, n_y, "Instances", oSolarPanel);
 			inst.index = i;
+			inst.refresh();
 			global.data.Cluster.panels[i]._id = inst;
 		}
 	}
