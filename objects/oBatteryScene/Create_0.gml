@@ -3,7 +3,10 @@ event_inherited();
 
 b_x1 = 0;
 b_y1 = 64;
-b_x2 =display_get_gui_width();
-b_y2 =display_get_gui_height();
+b_x2 = display_get_gui_width();
+b_y2 = display_get_gui_height();
 
-oPlayer.deactivate();
+function initialize() {
+	oPlayer.deactivate();
+	active = true;
+}

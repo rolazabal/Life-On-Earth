@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_dialogue",
+  "%Name":"scr_populate_Milestones",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_dialogue",
+  "name":"scr_populate_Milestones",
   "parent":{
-    "name":"dialogue",
-    "path":"folders/Scripts/dialogue.yy",
+    "name":"events",
+    "path":"folders/Scripts/events.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

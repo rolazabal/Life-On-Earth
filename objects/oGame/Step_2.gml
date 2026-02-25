@@ -1,5 +1,6 @@
 if (global.active_cutscene == noone) {
 	if (ds_priority_empty(global.cutscene_queue)) {
+		// process bgm queue
 		while (!ds_queue_empty(global.bgm_queue)) {
 			var song = ds_queue_dequeue(global.bgm_queue);
 			if (ds_queue_empty(global.bgm_queue) && global.data.Settings.bgm && !audio_is_playing(song)) {
@@ -9,7 +10,9 @@ if (global.active_cutscene == noone) {
 			}
 		}
 	} else {
-		var index = ds_priority_delete_max(global.cutscene_queue);
-		global.active_cutscene = instance_create_layer(0, 0, "Persistent", index);
+		// get next cutscene
+		var inst = ds_priority_delete_max(global.cutscene_queue);
+		global.active_cutscene = inst;
+		inst.initialize();
 	}
 }

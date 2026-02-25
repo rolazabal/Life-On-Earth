@@ -18,5 +18,23 @@ function scr_define_items(){
 			description: "Consuming these restores 4 health points.",
 			use_script: scr_use_mega_batteries
 		},
+		invisible_coat: {
+			name: "invisible coating",
+			cost: {metal: 30, plastic: 20},
+			description: "With this coating applied, you can evade detection with ease.",
+			use_script: scr_use_batteries
+		},
+		buff_juice: {
+			name : "buff juice",
+			cost: {rock: 50},
+			description: "Increases your strength temporarily. Electrolytes.",
+			use_script: scr_use_batteries
+		},
+		breadcrumbs: {
+			name: "breadcrumbs",
+			cost: {rock: 20},
+			description: "Find your way back home [desert use only].",
+			use_script: scr_use_batteries
+		},
 	};
 }

@@ -2,7 +2,7 @@
 map = [];
 
 function add_obj(_x, _y, index) {
-	object = {
+	var object = {
 		index: index,
 		_x: _x,
 		_y: _y,
@@ -24,12 +24,13 @@ add_obj(32 * 6, 32 * 6, oPillar);
 add_obj(32 * 3, 32 * 8, oPillar);
 add_obj(32 * 5, 32 * 8, oPillar);
 
-function init() {
-	len = array_length(map);
-	for (i = 0; i < len; i ++) {
-		instance_create_layer(x + map[i]._x, y + map[i]._y, "Instances", map[i].index);	
+function initialize() {
+	var len = array_length(map);
+	for (var i = 0; i < len; i ++) {
+		var inst = instance_create_layer(x + map[i]._x, y + map[i]._y, "Instances", map[i].index);	
+		if (map[i].index == oSign) {
+			inst.dialogue = [["This is a strange ruin.", 2, 0]];
+		}
 	}
 	instance_destroy();
 }
-
-alarm[0] = 1;

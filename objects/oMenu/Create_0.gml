@@ -14,7 +14,7 @@ panels = [
 ];
 
 c_x1 = 0;
-c_y1 = 64;
+c_y1 = 54;
 c_x2 = display_get_gui_width() / 4;
 c_y2 = display_get_gui_height();
 

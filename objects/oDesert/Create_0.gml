@@ -98,6 +98,7 @@ function generate() {
 				x = s_x;
 				y = s_y;
 			}
+			initialize();
 		}
 	}
 	

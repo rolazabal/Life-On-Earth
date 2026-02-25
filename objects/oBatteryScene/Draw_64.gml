@@ -1,3 +1,7 @@
+if (!active) {
+	exit;	
+}
+
 draw_set_color(c_black);
 draw_rectangle(b_x1, b_y1, b_x2, b_y2, false);
 draw_set_color(c_white);

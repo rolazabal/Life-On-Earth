@@ -1,0 +1,1 @@
+scene_generic(oTestScene_1, PRIORITY.LOW);

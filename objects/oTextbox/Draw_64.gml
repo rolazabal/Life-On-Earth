@@ -1,5 +1,5 @@
-//draw_set_color(c_fuchsia);
-//draw_rectangle(x, y, h_lim, v_lim, false);
+draw_set_color(c_black);
+draw_rectangle(x, y, h_lim, v_lim, false);
 draw_set_font(font);
 
 if (draw_i != -1) {

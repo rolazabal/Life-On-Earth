@@ -1,11 +1,25 @@
 // Inherit the parent event
 event_inherited();
 
-oPlayer.deactivate();
+dialogue = [];
+target_npc = noone;
 
-diag = scr_dialogue(global.dialogue);
+function initialize() {
+	
+	oPlayer.deactivate();
+	// deactive target npc if set (set by player object)
+	if (target_npc != noone) {
+		target_npc.deactivate();	
+	}
+	
+	d_box = new_dialogue(dialogue);
+	
+	active = true;
+	
+}
 
-// deactive target npc if set (set by player object)
-if (global.target_npc != noone) {
-	global.target_npc.deactivate();	
+function new_dialogue(dialogue) {
+	var inst = instance_create_layer(0, 0, "Persistent", oDialogue);
+	inst.lines = dialogue;
+	return inst;	
 }

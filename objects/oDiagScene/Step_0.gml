@@ -1,12 +1,17 @@
+if (!active) {
+	exit;	
+}
+
 switch(seq) {
 	case 0:
-		if (!instance_exists(diag)) {
+		if (!instance_exists(d_box)) {
+			
 			oPlayer.activate();
-			if (global.target_npc != noone) {
-				global.target_npc.activate();	
+			if (target_npc != noone) {
+				target_npc.activate();	
 			}
-			global.target_npc = noone;
-			event_inherited();
+			
+			end_cutscene();
+			
 		}
-		break;
 }

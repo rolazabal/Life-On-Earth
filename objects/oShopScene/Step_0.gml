@@ -1,4 +1,8 @@
+if (!active) {
+	exit;	
+}
+
 if (!instance_exists(cur_menu)) {
 	oPlayer.activate();
-	event_inherited();
+	end_cutscene();
 }

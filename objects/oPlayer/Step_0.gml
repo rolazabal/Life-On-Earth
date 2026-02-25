@@ -39,8 +39,6 @@ if (controllable) {
 		if (inst != noone) {
 			switch (inst.object_index) {
 				case oBot:
-				case oCharMovement:
-					global.target_npc = inst;
 					inst.dir = point_direction(0, 0, -lengthdir_x(1, dir), -lengthdir_y(1, dir));
 				case oBatterySign:
 				case oSign:
@@ -55,7 +53,7 @@ if (controllable) {
 	
 	// menu
 	if (global.start_press) {
-		ds_priority_add(global.cutscene_queue, oMenuScene, PRIORITY.HIGH);
+		scene_generic(oMenuScene, PRIORITY.HIGH);
 	}
 	
 	// knockback test

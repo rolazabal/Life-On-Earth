@@ -1,3 +1,7 @@
+if (!active) {
+	exit;
+}
+
 switch(seq) {
 	case 0:
 		fade_out(fade_steps);
@@ -9,12 +13,12 @@ switch(seq) {
 		}
 		break;
 	case 2:
-		room_goto(global.warp.target_room);
+		room_goto(warp_obj.target_room);
 		break;
 	case 3:
 		if (effect_time == -1) {
 			oPlayer.activate();
-			event_inherited();
+			end_cutscene();
 		}
 		break;
 }

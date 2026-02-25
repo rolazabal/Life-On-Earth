@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_choice",
   "parent":{
-    "name":"dialogue",
-    "path":"folders/Scripts/dialogue.yy",
+    "name":"textual interfaces",
+    "path":"folders/Scripts/textual interfaces.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

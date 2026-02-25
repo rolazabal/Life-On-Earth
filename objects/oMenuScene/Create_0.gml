@@ -1,8 +1,10 @@
 // Inherit the parent event
 event_inherited();
 
-oPlayer.deactivate();
-
+fade_steps = 7;
 menu = noone;
 
-fade_steps = 7;
+function initialize() {
+	oPlayer.deactivate();
+	active = true;
+}

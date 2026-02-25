@@ -1,9 +1,11 @@
 if (room == rTitle) {
 	exit;	
 }
-/*
-draw_set_font(fText);
 
+//draw_set_font(fText);
+//draw_text(200, 200, string(global.milestone_test));
+
+/*
 hud_x1 = 0;
 hud_y1 = 0;
 hud_x2 = display_get_gui_width();

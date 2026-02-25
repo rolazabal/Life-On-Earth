@@ -15,6 +15,25 @@ function scr_save_game(){
 				}
 				break;
 			case "Milestones":
+				var m_len = ds_priority_size(global.data.Milestones);
+				ini_write_real(sections[i], "mile_no", m_len);
+				var dummy = ds_priority_create();
+				ds_priority_copy(dummy, global.data.Milestones);
+				var j = 0;
+				while (j < m_len) {
+					var mile = ds_priority_find_min(dummy);
+					var day = ds_priority_find_priority(dummy, mile);
+					ds_priority_delete_value(dummy, mile);
+					var section = "Mile_" + string(j ++);
+					ini_write_real(section, "id", mile._id);
+					var p_len = array_length(mile.params);
+					ini_write_real(section, "param_no", p_len);
+					for (var k = 0; k < p_len; k ++) {
+						ini_write_string(section, "param_" + string(k), string(mile.params[k]));
+					}
+				}
+				ds_priority_destroy(dummy);
+				/*
 				var m_len = array_length(global.data.Milestones);
 				for (var j = 0; j < m_len; j++) {
 					var section = "Mile_" + string(j);
@@ -28,6 +47,7 @@ function scr_save_game(){
 						ini_write_real(section, key, mile.params[k]);
 					}
 				}
+				*/
 				break;
 			case "DayQueue":
 				var q_len = ds_priority_size(global.data.DayQueue);
@@ -46,6 +66,7 @@ function scr_save_game(){
 						section += "_Script_" + string(k);
 						ini_write_string(section, "id", string(event[k].id));
 						var par_len = array_length(event[k].params);
+						ini_write_real(section, "param_no", string(par_len));
 						for (var l = 0; l < par_len; l ++) {
 							ini_write_string(section, "param_" + string(l), string(event[k].params[l]));
 						}

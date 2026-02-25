@@ -56,3 +56,7 @@ function pull() {
 	animation = Animations.Pull;
 	alarm[0] = animation_steps;
 }
+
+function isAnimating() {
+	return animation != noone;	
+}

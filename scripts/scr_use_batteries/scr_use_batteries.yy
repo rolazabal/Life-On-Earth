@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_use_batteries",
   "parent":{
-    "name":"items",
-    "path":"folders/Scripts/items.yy",
+    "name":"item use",
+    "path":"folders/Scripts/item use.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -17,11 +17,6 @@ function init_globals() {
 			minutes: 0,
 			days_passed: 0,
 		},
-		// make this priority queue
-		Milestones: [
-				{day: 32, id: noone, params: []},
-				{day: 34, id: noone, params: []},
-		],
 		Settings: {
 			bgm: true,
 			sfx: true,
@@ -51,10 +46,14 @@ function init_globals() {
 				global.Bots.Nigel, // fraus sibling
 			],
 		},
-		DayQueue: ds_priority_create()
+		DayQueue: ds_priority_create(),
+		Milestones: ds_priority_create()
 	};
 	
+	scr_populate_Milestones();
+	
 	global.shop_open = false;
+	global.milestone_test = false;
 	
 	// music
 	global.bgm_queue = ds_queue_create();
@@ -92,11 +91,6 @@ function init_globals() {
 	#macro SAVE_FILE "save.ini"
 	#macro DESERT_FILE "desert.ini"
 	#macro MAX_POPULATION 20
-	
-	global.warp = noone;
-	
-	global.dialogue = [];
-	global.target_npc = noone;
 	
 	global.Interface = {
 		Clock: instance_create_layer(0, 0, "Persistent", oClock),
@@ -198,11 +192,10 @@ function create_panel(_x, _y, type) {
 	global.data.Cluster.next_panel_index ++;
 	// add milestone
 	var milestone = {
-		day: global.data.Time.days_passed + 1,
-		id: scr_activate_panel,
+		_id: scr_activate_panel,
 		params: [global.data.Cluster.next_panel_index - 1]
 	};
-	array_push(global.data.Milestones, milestone);
+	ds_priority_add(global.data.Milestones, milestone, global.data.Time.days_passed + 1);
 }
 
 function start_session() {

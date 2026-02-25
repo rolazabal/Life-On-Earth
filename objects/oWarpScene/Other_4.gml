@@ -1,9 +1,7 @@
-var player = instance_create_layer(global.warp.target_x, global.warp.target_y, "Instances", oPlayer);
-oCamera.x = player.x;
-oCamera.y = player.y;
+var player = instance_create_layer(warp_obj.target_x, warp_obj.target_y, "Instances", oPlayer);
+global.Interface.Camera.find_target();
 player.deactivate();
-player.dir = global.warp.target_dir;
+player.dir = warp_obj.target_dir;
 
 fade_in(fade_steps);
 seq ++;
-//instance_activate_object(oCamera);

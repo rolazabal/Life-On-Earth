@@ -1,6 +1,6 @@
 title = "Trade";
 x1 = 0;
-y1 = 64;
+y1 = 54;
 x2 = display_get_gui_width();
 y2 = display_get_gui_height();
 
@@ -10,7 +10,10 @@ deny_text = "Looks like you're short on materials.";
 stock = [
 	global.Items.batteries,
 	global.Items.mega_batteries,
-	global.Items.unobtainium
+	global.Items.unobtainium,
+	global.Items.breadcrumbs,
+	global.Items.invisible_coat,
+	global.Items.buff_juice
 ];
 
 var names = [];

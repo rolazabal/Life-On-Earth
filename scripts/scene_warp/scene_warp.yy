@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scene_warp",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scene_warp",
+  "parent":{
+    "name":"cutscenes",
+    "path":"folders/Scripts/cutscenes.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

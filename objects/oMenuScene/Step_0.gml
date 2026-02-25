@@ -1,3 +1,7 @@
+if (!active) {
+	exit;	
+}
+
 switch(seq) {
 	case 0:
 		fade_out(fade_steps);
@@ -27,7 +31,7 @@ switch(seq) {
 	case 4:
 		if (effect_time == -1) {
 			oPlayer.activate();
-			event_inherited();
+			end_cutscene();
 		}
 		break;
 }

@@ -4,6 +4,5 @@ dialogue = [
 ];
 
 function talk() {
-	ds_priority_add(global.cutscene_queue, oDiagScene, PRIORITY.HIGH);
-	global.dialogue = dialogue;
+	scene_dialogue(dialogue, noone);
 }

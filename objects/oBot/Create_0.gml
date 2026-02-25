@@ -114,13 +114,13 @@ function appear() {
 }
 
 function talk() {
-	ds_priority_add(global.cutscene_queue, oDiagScene, PRIORITY.HIGH);
 	var t_len = array_length(text);
 	var r_i = round(random_range(0, t_len - 1));
-	global.dialogue = [[text[r_i], text_spd, round(random_range(0, 2))]];
+	var dialogue = [[text[r_i], text_spd, round(random_range(0, 2))]];
 	if (r_i < 3) {
-		global.dialogue[0][0] += global.data.Cluster.bots[index].type.name + ".";
+		dialogue[0][0] += global.data.Cluster.bots[index].type.name + ".";
 	}
+	scene_dialogue(dialogue, self);
 }
 
 function activate() {

@@ -154,9 +154,9 @@ function process_bots() {
 
 function process_events() {
 	while (ds_priority_find_priority(global.data.DayQueue, ds_priority_find_min(global.data.DayQueue)) < global.data.Time.minutes) {
-		scripts = ds_priority_delete_min(global.data.DayQueue);
-		len = array_length(scripts);
-		for (i = 0; i < len; i ++) {
+		var scripts = ds_priority_delete_min(global.data.DayQueue);
+		var len = array_length(scripts);
+		for (var i = 0; i < len; i ++) {
 			if (variable_struct_exists(scripts[i], "params")) {
 				script_execute_ext(scripts[i].id, scripts[i].params);
 			} else {
@@ -210,6 +210,10 @@ function start_time_session() {
 
 function init_day(is_simulated) {
 	// roll random for storm
+	
+	// execute milestone scripts
+	process_milestones();
+	// end if simulated
 	if (is_simulated) {
 		return;	
 	}
@@ -217,4 +221,11 @@ function init_day(is_simulated) {
 	process_bots();
 	// populate day queue
 	scr_populate_DayQueue();
+}
+
+function process_milestones() {
+	while (global.data.Time.days_passed >= ds_priority_find_priority(global.data.Milestones, ds_priority_find_min(global.data.Milestones))) {
+		var scr = ds_priority_delete_min(global.data.Milestones);
+		script_execute_ext(scr._id, scr.params);
+	}
 }
