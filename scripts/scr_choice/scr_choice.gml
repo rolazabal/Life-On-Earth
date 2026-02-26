@@ -5,5 +5,6 @@ function scr_choice(x1, y1, x2, y2, choices) {
 	inst.y1 = y1;
 	inst.x2 = x2;
 	inst.y2 = y2;
+	inst.initialize();
 	return inst;
 }

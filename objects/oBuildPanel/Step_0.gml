@@ -19,19 +19,20 @@ switch(state) {
 		}
 		break;
 	case States.Place:
-		if (global.b_press) {
-			return_to_shop();
-			state = States.Transition;	
-		}
 		if (global.a_press) {
 			if (cursor.buildable) {
-				oGame.create_panel(cursor.x, cursor.y, selected_type);
+				oGame.create_solar_panel(cursor.x, cursor.y, selected_type);
 				instance_destroy(cursor);
 				return_to_shop();
 				state = States.End;
 			} else {
 				scr_play_sfx(sfxNegative);	
 			}
+			exit;
+		}
+		if (global.b_press) {
+			return_to_shop();
+			state = States.Transition;	
 		}
 		break;
 }

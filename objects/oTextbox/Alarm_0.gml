@@ -1,4 +1,5 @@
 complete = (draw_i == t_len - 1);
+
 if (!complete) {
 	alarm[0] = t_arr[++draw_i].spd;
 	if (string_pos(" ", t_arr[draw_i].char) == 0) {

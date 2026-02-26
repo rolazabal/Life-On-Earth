@@ -10,13 +10,9 @@ draw_i = 0;
 len = 0;
 line_height = 0;
 line_no = 0;
-configured = false;
 active = true;
 
-function configure() {
-	if (configured) {
-		return;	
-	}
+function initialize() {
 	len = array_length(choices);
 	draw_set_font(font);
 	line_height = string_height("A");
@@ -25,7 +21,6 @@ function configure() {
 		line_no ++;
 		temp_y += line_height;
 	}
-	configured = true;
 }
 
 function select(isDown) {

@@ -8,11 +8,10 @@ if (!instance_exists(t_box)) {
 		instance_destroy();
 	}
 } else {
-	if (!t_box.complete && global.b_press) {
+	if (!t_box.complete && !auto && global.b_press) {
 		t_box.skip();	
 	}
-	if (t_box.complete && global.a_press) {
-		//scr_play_sfx(sfx6th);
+	if (t_box.complete && (global.a_press || auto)) {
 		instance_destroy(t_box);
 	}
 }

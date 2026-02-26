@@ -47,7 +47,7 @@ struct_range = [.7, .80];
 // what can generate
 structures = [
 	{index: oStruct1, area: 81, weight: 0},
-	{index: oStruct2, area: 364, weight: 0}
+	{index: oStructParent, area: 364, weight: 0}
 ];
 struct_len = array_length(structures);
 

@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_handle_panels",
+  "%Name":"scr_dialogue",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_handle_panels",
+  "name":"scr_dialogue",
   "parent":{
-    "name":"control",
-    "path":"folders/Scripts/control.yy",
+    "name":"textual interfaces",
+    "path":"folders/Scripts/textual interfaces.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

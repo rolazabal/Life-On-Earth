@@ -60,11 +60,11 @@ function init_globals() {
 	global.cur_bgm = -1;
 	global.hourly_songs = [
 		{song: bgmRondo, hour: 0},
-		{song: bgmAnthem, hour: 5},
+		{song: bgmHouse, hour: 5},
 		{song: bgmHarpy, hour: 10},
-		{song: bgmSunnyday, hour: 12},
-		{song: bgmNova, hour: 16},
-		{song: bgmHouse, hour: 18},
+		{song: bgmAnthem, hour: 12},
+		{song: bgmSunnyday, hour: 16},
+		{song: bgmNova, hour: 18},
 		{song: bgmFeedback, hour: 21},
 	];
 	
@@ -105,6 +105,19 @@ randomize();
 
 init_globals();
 
+function handle_panels() {
+	for (var i = 0; i < global.data.Cluster.next_panel_index; i ++) {
+		var panel = global.data.Cluster.panels[i];
+		if (panel._id == noone) {
+			var n_y = panel._y + sprite_get_yoffset(global.panel_types[panel.type].sprite);
+			var inst = instance_create_layer(panel._x, n_y, "Instances", oSolarPanel);
+			inst.index = i;
+			inst.refresh();
+			global.data.Cluster.panels[i]._id = inst;
+		}
+	}
+}
+
 function handle_bots() {
 	var len = array_length(global.data.Cluster.bots);
 	for (var i = 0; i < len; i ++) {
@@ -138,8 +151,8 @@ function play_hourly_bgm() {
 		i ++;
 		var s_min = global.hourly_songs[i].hour * 60;
 		if (global.data.Time.minutes < s_min) {
-				i --;
-				break;
+			i --;
+			break;
 		}
 	}
 	scr_play_bgm(global.hourly_songs[i].song);
@@ -178,8 +191,8 @@ function inputs() {
 	left_latch = !(h_axis < 0);
 }
 
-function create_panel(_x, _y, type) {
-	// add panel
+function create_solar_panel(_x, _y, type) {
+	// add solar panel
 	var panel = {
 		type: type,
 		active: false,

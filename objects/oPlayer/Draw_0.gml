@@ -1,6 +1,6 @@
 switch(anim_state) {
 	case AnimStates.WALK:
-		image_speed = 1;
+		image_speed = (global.b) ? 1.5 : 1;
 		switch(dir) {
 			case global.Directions.NE:
 			case global.Directions.SE:

@@ -47,6 +47,9 @@ if (controllable) {
 				case oSolarPanel:
 					inst.repair();
 					break;
+				case oChest:
+					inst.open();
+					break;
 			}
 		}
 	}

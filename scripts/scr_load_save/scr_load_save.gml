@@ -36,7 +36,24 @@ function scr_load_save(ts){
 		}
 		
 		// milestones
-		
+		section = "Milestones";
+		var m_len = ini_read_real(section, "mile_no", -1);
+		for (var i = 0; i < m_len; i++) {
+			section = "Mile_" + string(i);
+			var m_day = ini_read_real(section, "day", -1);
+			var m_scr = ini_read_string(section, "scr", "");
+			var p_len = ini_read_real(section, "param_no", -1);
+			var m_params = [];
+			for (var j = 0; j < p_len; j ++) {
+				var p = ini_read_string(section, "param_" + string(j), -1);
+				array_push(m_params, p);
+			}
+			var _script = {
+				_id: asset_get_index(m_scr),
+				params: m_params
+			};
+			ds_priority_add(global.data.Milestones, _script, m_day);
+		}
 		
 		// settings
 		

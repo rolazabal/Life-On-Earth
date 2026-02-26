@@ -2,8 +2,8 @@ draw_set_color(c_black);
 draw_rectangle(x, y, h_lim, v_lim, false);
 draw_set_font(font);
 
-if (draw_i != -1) {
-	for (i = 0; i <= draw_i; i ++) {
+if (draw_i > -1) {
+	for (var i = 0; i <= draw_i; i ++) {
 		draw_set_color(t_arr[i].color);
 		draw_text(t_arr[i]._x + t_arr[i].x_off, t_arr[i]._y + t_arr[i].y_off, t_arr[i].char);
 	}

@@ -54,6 +54,9 @@ function process_energy(minutes) {
 		var area = time * (f_eff + ((i_eff - f_eff) / 2));
 		panel_charge += area * charge_rate;
 		global.data.Cluster.panels[j].efficiency = f_eff;
+		if (panel._id != noone) {
+			panel._id.refresh();	
+		}
 	}
 	// bots
 	var bot_len = array_length(global.data.Cluster.bots);
@@ -106,63 +109,56 @@ function process_bots() {
 	}
 	for (var i = 0; i < bot_len; i ++) {
 		if (global.data.Cluster.bots[i].active == true) {
-			ds_priority_add(global.data.DayQueue, [
-				{
-					id: scr_bot_activity,
-					params: [i, false]
-				}
-			], TimeBuckets.late[1]);
+			ds_priority_add(global.data.DayQueue,
+			{
+				_id: scr_bot_activity,
+				params: [i, false]
+			},
+			TimeBuckets.late[1]);
 			continue;
 		}
 		var b = round(random_range(0, 2));
 		if (b == 0) {
-			ds_priority_add(global.data.DayQueue, [
-				{
-					id: scr_bot_activity,
-					params: [i, true]
-				}
-			], TimeBuckets.early[0]);
-			ds_priority_add(global.data.DayQueue, [
-				{
-					id: scr_bot_activity,
-					params: [i, false]
-				}
-			], TimeBuckets.early[1]);
+			ds_priority_add(global.data.DayQueue, 
+			{
+				_id: scr_bot_activity,
+				params: [i, true]
+			},
+			TimeBuckets.early[0]);
+			ds_priority_add(global.data.DayQueue, 
+			{
+				_id: scr_bot_activity,
+				params: [i, false]
+			},
+			TimeBuckets.early[1]);
 		} else if (b == 1) {
-			ds_priority_add(global.data.DayQueue, [
-				{
-					id: scr_bot_activity,
-					params: [i, true]
-				}
-			], TimeBuckets.normal[0]);
-			ds_priority_add(global.data.DayQueue, [
-				{
-					id: scr_bot_activity,
-					params: [i, false]
-				}
-			], TimeBuckets.normal[1]);	
+			ds_priority_add(global.data.DayQueue, 
+			{
+				_id: scr_bot_activity,
+				params: [i, true]
+			},
+			TimeBuckets.normal[0]);
+			ds_priority_add(global.data.DayQueue, 
+			{
+				_id: scr_bot_activity,
+				params: [i, false]
+			},
+			TimeBuckets.normal[1]);	
 		} else {
-			ds_priority_add(global.data.DayQueue, [
-				{
-					id: scr_bot_activity,
-					params: [i, true]
-				}
-			], TimeBuckets.late[0]);
+			ds_priority_add(global.data.DayQueue, 
+			{
+				_id: scr_bot_activity,
+				params: [i, true]
+			},
+			TimeBuckets.late[0]);
 		}
 	}
 }
 
 function process_events() {
 	while (ds_priority_find_priority(global.data.DayQueue, ds_priority_find_min(global.data.DayQueue)) < global.data.Time.minutes) {
-		var scripts = ds_priority_delete_min(global.data.DayQueue);
-		var len = array_length(scripts);
-		for (var i = 0; i < len; i ++) {
-			if (variable_struct_exists(scripts[i], "params")) {
-				script_execute_ext(scripts[i].id, scripts[i].params);
-			} else {
-				script_execute(scripts[i].id);
-			}
-		}
+		var _script = ds_priority_delete_min(global.data.DayQueue);
+		script_execute_ext(_script._id, _script.params);
 	}
 }
 
@@ -217,10 +213,10 @@ function init_day(is_simulated) {
 	if (is_simulated) {
 		return;	
 	}
-	// process bots
-	process_bots();
 	// populate day queue
 	scr_populate_DayQueue();
+	// process bots
+	process_bots();
 }
 
 function process_milestones() {

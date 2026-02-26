@@ -1,14 +1,4 @@
-// map of objects
-map = [];
-
-function add_obj(_x, _y, index) {
-	var object = {
-		index: index,
-		_x: _x,
-		_y: _y,
-	};
-	array_push(map, object);
-}
+event_inherited();
 
 add_obj(32 * 3, 0, oPillar);
 add_obj(32 * 5, 0, oPillar);

@@ -1,1 +1,0 @@
-draw_sprite(sRock, max_hp - oDesert.res_dict[index], x + x_shake, y + y_shake);

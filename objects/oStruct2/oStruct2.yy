@@ -1,9 +1,7 @@
 {
   "$GMObject":"",
   "%Name":"oStruct2",
-  "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-  ],
+  "eventList":[],
   "managed":true,
   "name":"oStruct2",
   "overriddenProperties":[],
@@ -12,8 +10,8 @@
     "path":"folders/Objects/Structures.yy",
   },
   "parentObjectId":{
-    "name":"oCollisionBox",
-    "path":"objects/oCollisionBox/oCollisionBox.yy",
+    "name":"oStructParent",
+    "path":"objects/oStructParent/oStructParent.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

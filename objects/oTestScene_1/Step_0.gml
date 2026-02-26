@@ -14,7 +14,7 @@ switch(seq) {
 		}
 		break;
 	case 2:
-		diag1 = new_dialogue([["This is a cutscene.", 1, 0], ["There was a war...", 1, 0]]);
+		diag1 = scr_dialogue([["Cutscene.^^", 4, 0], ["There was a war...^^", 4, 0]], true);
 		seq ++;
 		break;
 	case 3:
@@ -25,7 +25,7 @@ switch(seq) {
 		break;
 	case 4:
 		img1 = new_overlay(sPlayerAttack, 0, 100, 100, 4, 1);
-		diag1 = new_dialogue([["This guy (you) were presumed dead by the victor of the war.", 1, 0]]);
+		diag1 = scr_dialogue([["This guy (you) were presumed dead by the victor of the war.^^", 4, 0]], true);
 		seq ++;
 		break;
 	case 5:

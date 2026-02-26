@@ -10,11 +10,10 @@ function add_obj(_x, _y, index) {
 	array_push(map, object);
 }
 
-
 function initialize() {
 	var len = array_length(map);
 	for (var i = 0; i < len; i ++) {
 		var inst = instance_create_layer(x + map[i]._x, y + map[i]._y, "Instances", map[i].index);
 	}
-	//instance_destroy();
+	instance_destroy();
 }

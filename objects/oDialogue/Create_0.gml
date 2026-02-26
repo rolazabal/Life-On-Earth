@@ -1,5 +1,6 @@
 lines = [];
 line_index = -1;
+auto = false;
 
 t_x1 = 64;
 t_y1 = display_get_gui_height() / 2 + 128;

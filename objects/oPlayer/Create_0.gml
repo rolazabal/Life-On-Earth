@@ -61,8 +61,9 @@ function handle_collision(_num, _list, isHorizontal) {
 	}
 }
 
-function apply_spd(s, d) {
-	var x_tot = round(lengthdir_x(s, d)) + x_subspd; // total subpixel speed
+function apply_spd(_spd, _dir) {
+	// horizontal
+	var x_tot = round(lengthdir_x(_spd, _dir)) + x_subspd; // total subpixel speed
 	x_subspd = x_tot % subp; // subpixel component of speed
 	x_spd = (x_tot - x_subspd) / subp;
 	var nx = x + x_spd;
@@ -70,7 +71,8 @@ function apply_spd(s, d) {
 	var _num = collision_rectangle_list(nx + b_x1, y + b_y1, nx + b_x2, y + b_y2, oCollisionBox, false, true, _list, false);
 	handle_collision(_num, _list, true);
 	ds_list_destroy(_list);
-	var y_tot = round(lengthdir_y(s, d)) + y_subspd;
+	// vertical
+	var y_tot = round(lengthdir_y(_spd, _dir)) + y_subspd;
 	y_subspd = y_tot % subp;
 	y_spd = (y_tot - y_subspd) / subp;
 	var ny = y + y_spd;
@@ -78,6 +80,7 @@ function apply_spd(s, d) {
 	_num = collision_rectangle_list(x + b_x1, ny + b_y1, x + b_x2, ny + b_y2, oCollisionBox, false, true, _list, false);
 	handle_collision(_num, _list, false);
 	ds_list_destroy(_list);
+	// apply speed, return distance traveled
 	x += x_spd;
 	y += y_spd;
 	return point_distance(0, 0, x_spd, y_spd);

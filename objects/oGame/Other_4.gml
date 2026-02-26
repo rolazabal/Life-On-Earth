@@ -3,8 +3,8 @@ switch(room) {
 		scr_play_bgm(bgmTitle);
 		break;
 	case rTown:
-		scr_handle_panels();
 		scr_play_bgm(bgmTown);
+		handle_panels();
 		handle_bots();
 		break;
 	case rWorkshop:

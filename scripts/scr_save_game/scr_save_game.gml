@@ -25,7 +25,8 @@ function scr_save_game(){
 					var day = ds_priority_find_priority(dummy, mile);
 					ds_priority_delete_value(dummy, mile);
 					var section = "Mile_" + string(j ++);
-					ini_write_real(section, "id", mile._id);
+					ini_write_real(section, "day", day);
+					ini_write_string(section, "scr", script_get_name(mile._id));
 					var p_len = array_length(mile.params);
 					ini_write_real(section, "param_no", p_len);
 					for (var k = 0; k < p_len; k ++) {
@@ -33,21 +34,6 @@ function scr_save_game(){
 					}
 				}
 				ds_priority_destroy(dummy);
-				/*
-				var m_len = array_length(global.data.Milestones);
-				for (var j = 0; j < m_len; j++) {
-					var section = "Mile_" + string(j);
-					var mile = global.data.Milestones[j];
-					ini_write_real(section, "day", mile.day);
-					ini_write_real(section, "scr_id", mile.id);
-					var p_len = array_length(mile.params);
-					ini_write_real(section, "param_no", p_len);
-					for (var k = 0; k < p_len; k ++) {
-						var key = "param_" + string(k);
-						ini_write_real(section, key, mile.params[k]);
-					}
-				}
-				*/
 				break;
 			case "DayQueue":
 				var q_len = ds_priority_size(global.data.DayQueue);
@@ -60,16 +46,12 @@ function scr_save_game(){
 					var time = ds_priority_find_priority(dummy, event);
 					ds_priority_delete_value(dummy, event);
 					var section = "Event_" + string(j ++);
-					var scr_len = array_length(event);
-					ini_write_real(section, "scr_no", scr_len);
-					for (var k = 0; k < scr_len; k ++) {
-						section += "_Script_" + string(k);
-						ini_write_string(section, "id", string(event[k].id));
-						var par_len = array_length(event[k].params);
-						ini_write_real(section, "param_no", string(par_len));
-						for (var l = 0; l < par_len; l ++) {
-							ini_write_string(section, "param_" + string(l), string(event[k].params[l]));
-						}
+					ini_write_real(section, "time", time);
+					ini_write_string(section, "scr", script_get_name(event._id));
+					var p_len = array_length(event.params);
+					ini_write_real(section, "param_no", p_len);
+					for (var k = 0; k < p_len; k ++) {
+						ini_write_string(section, "param_" + string(k), string(event.params[k]));
 					}
 				}
 				ds_priority_destroy(dummy);

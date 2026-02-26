@@ -12,8 +12,8 @@
     "path":"folders/Objects/Structures.yy",
   },
   "parentObjectId":{
-    "name":"oCollisionBox",
-    "path":"objects/oCollisionBox/oCollisionBox.yy",
+    "name":"oStructParent",
+    "path":"objects/oStructParent/oStructParent.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

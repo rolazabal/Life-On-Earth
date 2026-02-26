@@ -15,8 +15,8 @@
     "path":"folders/Objects/Controllers/Cutscenes.yy",
   },
   "parentObjectId":{
-    "name":"oCutscene",
-    "path":"objects/oCutscene/oCutscene.yy",
+    "name":"oParentScene",
+    "path":"objects/oParentScene/oParentScene.yy",
   },
   "persistent":true,
   "physicsAngularDamping":0.1,
