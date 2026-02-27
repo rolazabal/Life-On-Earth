@@ -1,20 +1,17 @@
 {
   "$GMObject":"",
-  "%Name":"oDiagScene",
-  "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-  ],
+  "%Name":"oSceneChest",
+  "eventList":[],
   "managed":true,
-  "name":"oDiagScene",
+  "name":"oSceneChest",
   "overriddenProperties":[],
   "parent":{
     "name":"Cutscenes",
     "path":"folders/Objects/Controllers/Cutscenes.yy",
   },
   "parentObjectId":{
-    "name":"oParentScene",
-    "path":"objects/oParentScene/oParentScene.yy",
+    "name":"oSceneParent",
+    "path":"objects/oSceneParent/oSceneParent.yy",
   },
   "persistent":true,
   "physicsAngularDamping":0.1,

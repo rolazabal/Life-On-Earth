@@ -1,21 +1,21 @@
 {
   "$GMObject":"",
-  "%Name":"oShopScene",
+  "%Name":"oSceneShop",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":12,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"oShopScene",
+  "name":"oSceneShop",
   "overriddenProperties":[],
   "parent":{
     "name":"Cutscenes",
     "path":"folders/Objects/Controllers/Cutscenes.yy",
   },
   "parentObjectId":{
-    "name":"oParentScene",
-    "path":"objects/oParentScene/oParentScene.yy",
+    "name":"oSceneParent",
+    "path":"objects/oSceneParent/oSceneParent.yy",
   },
   "persistent":true,
   "physicsAngularDamping":0.1,

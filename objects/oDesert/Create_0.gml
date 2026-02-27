@@ -47,11 +47,13 @@ struct_range = [.7, .80];
 // what can generate
 structures = [
 	{index: oStruct1, area: 81, weight: 0},
-	{index: oStructParent, area: 364, weight: 0}
+	{index: oStruct2, area: 364, weight: 0}
 ];
 struct_len = array_length(structures);
 
 res_dict = [];
+struct_state = [];
+struct_state_index = -1;
 
 function generate() {
 	
@@ -85,6 +87,7 @@ function generate() {
 	t_area += alloted_area;
 	
 	// place structures
+	struct_state_index = -1;
 	while(array_length(structs) != 0) {
 		var s = instance_create_layer(100, 100, "Instances", array_pop(structs).index);
 		with(s) {
@@ -98,8 +101,8 @@ function generate() {
 				x = s_x;
 				y = s_y;
 			}
-			initialize();
 		}
+		s.initialize(recreate);
 	}
 	
 	// place resources
@@ -145,6 +148,24 @@ function generate() {
 
 function clear() {
 	res_dict = [];
+	struct_state = [];
+}
+
+function get_next_struct_state() {
+	struct_state_index ++;
+	var len = array_length(struct_state);
+	if (struct_state_index == len) {
+		array_push(struct_state, []);
+	}
+	return struct_state_index;	
+}
+
+function get_state(struct_index, state_index) {
+	return struct_state[struct_index][state_index];	
+}
+
+function set_state(struct_index, state_index, value) {
+	struct_state[struct_index][state_index] = value;	
 }
 
 function save() {

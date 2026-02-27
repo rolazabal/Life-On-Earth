@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Structures",
-    "path":"folders/Objects/Structures.yy",
+    "path":"folders/Objects/Desert/Structures.yy",
   },
   "parentObjectId":{
     "name":"oCollisionBox",

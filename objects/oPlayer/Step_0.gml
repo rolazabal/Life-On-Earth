@@ -56,7 +56,7 @@ if (controllable) {
 	
 	// menu
 	if (global.start_press) {
-		scene_generic(oMenuScene, PRIORITY.HIGH);
+		scene_generic(oSceneMenu, PRIORITY.HIGH);
 	}
 	
 	// knockback test

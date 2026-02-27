@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Materials",
-    "path":"folders/Objects/Materials.yy",
+    "path":"folders/Objects/Desert/Materials.yy",
   },
   "parentObjectId":{
     "name":"oMaterialParent",
