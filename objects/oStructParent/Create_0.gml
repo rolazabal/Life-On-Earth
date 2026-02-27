@@ -27,7 +27,7 @@ function initialize(recreate) {
 		switch(map[i].index) {
 			case oChest:
 				if (has_chest) {
-					inst.loot = proto_chest.loot;	
+					inst.loot = chest.loot;	// pass loot
 				}
 				array_push(stateful_obj, inst);
 		}

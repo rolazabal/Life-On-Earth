@@ -157,7 +157,7 @@ function do_normal_attack() {
 function do_special_attack() {
 	scr_play_sfx(sfxHitRock);
 	alarm[Alarms.Attack2.index] = Alarms.Attack2.steps;
-	controllable = false;
+	//controllable = false;
 	anim_state = AnimStates.ATTACK2;
 	sprite_index = sPlayerSpecial;
 	image_speed = 5 / Alarms.Attack2.steps;

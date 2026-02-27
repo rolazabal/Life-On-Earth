@@ -55,3 +55,26 @@ function new_panel(_id) {
 	}
 	p_cur = instance_create_layer(0, 0, "Persistent", _id);
 }
+
+function transaction(cost) {
+		var c_list = variable_struct_get_names(cost);
+		var len = array_length(c_list);
+		var new_res = {
+			rock: global.data.Resources.rock,
+			metal: global.data.Resources.metal,
+			plastic: global.data.Resources.plastic
+		};
+		var can_buy = true;
+		for (var i = 0; i < len && can_buy; i ++) {
+			var amount = item.cost[$ c_list[i]];
+			new_res[$ c_list[i]] -= amount;
+			global.data.Shop.accumulation += amount;
+			if (new_res[$ c_list[i]] < 0) {
+				can_buy = false;
+			}
+		}
+		if (can_buy) {
+			global.data.Resources = new_res;
+		}
+		return can_buy;
+}

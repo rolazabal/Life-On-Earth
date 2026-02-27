@@ -47,7 +47,10 @@ function init_globals() {
 			],
 		},
 		DayQueue: ds_priority_create(),
-		Milestones: ds_priority_create()
+		Milestones: ds_priority_create(),
+		Shop: {
+			accumulation: 0,
+		}
 	};
 	
 	scr_populate_Milestones();

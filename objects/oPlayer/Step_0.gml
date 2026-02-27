@@ -15,6 +15,12 @@ if (controllable) {
 			anim_state = AnimStates.WALK;	
 		}
 	}
+	
+	// hacky
+	if (alarm[Alarms.Attack2.index] > 0) {
+		anim_state = AnimStates.ATTACK2;	
+		exit;	
+	}
 
 	// interactions
 	b_x = x + 8 + (16 * sign(lengthdir_x(1, dir)));

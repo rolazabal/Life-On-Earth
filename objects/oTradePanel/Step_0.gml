@@ -13,22 +13,8 @@ if (c_box.active) {
 		} else {
 			c_box.deactivate();
 			var item = stock[c_box.cursor - 1];
-			var c_list = variable_struct_get_names(item.cost);
-			var len = array_length(c_list);
-			var new_res = {
-				rock: global.data.Resources.rock,
-				metal: global.data.Resources.metal,
-				plastic: global.data.Resources.plastic
-			};
-			var can_buy = true;
-			for (var i = 0; i < len && can_buy; i ++) {
-				new_res[$ c_list[i]] -= item.cost[$ c_list[i]];
-				if (new_res[$ c_list[i]] < 0) {
-					can_buy = false;
-				}
-			}
-			if (can_buy) {
-				global.data.Resources = new_res;
+			var trans = oShopMenu.transaction(item.cost);
+			if (trans) {
 				array_push(global.data.Inventory, item);
 				scr_play_sfx(sfxPositive);
 				ds_queue_enqueue(oShopMenu.basura, t_box);
