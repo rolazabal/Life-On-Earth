@@ -1,1 +1,1 @@
-draw_sprite(sDialogueBox, (instance_exists(t_box) && t_box.complete), 0, display_get_gui_height() / 2);
+//draw_sprite(sDialogueBox, (instance_exists(t_box) && t_box.complete), 0, display_get_gui_height() / 2);

@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_shop",
+  "%Name":"scr_delete_save",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_shop",
+  "name":"scr_delete_save",
   "parent":{
-    "name":"events",
-    "path":"folders/Scripts/events.yy",
+    "name":"save loaf",
+    "path":"folders/Scripts/save loaf.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

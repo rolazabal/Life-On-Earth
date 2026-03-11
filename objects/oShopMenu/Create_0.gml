@@ -66,7 +66,7 @@ function transaction(cost) {
 		};
 		var can_buy = true;
 		for (var i = 0; i < len && can_buy; i ++) {
-			var amount = item.cost[$ c_list[i]];
+			var amount = cost[$ c_list[i]];
 			new_res[$ c_list[i]] -= amount;
 			global.data.Shop.accumulation += amount;
 			if (new_res[$ c_list[i]] < 0) {

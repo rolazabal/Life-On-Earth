@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":41.301315,
+  "duration":43.8261,
   "exportDir":"",
   "name":"bgmTown",
   "parent":{

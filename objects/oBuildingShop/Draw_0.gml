@@ -1,1 +1,1 @@
-draw_sprite(sBuildingShop, global.shop_open, x, y);
+draw_sprite(sBuildingShop, global.data.Shop.open, x, y);

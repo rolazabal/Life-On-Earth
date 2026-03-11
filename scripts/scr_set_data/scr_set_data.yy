@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_set_data",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_set_data",
+  "parent":{
+    "name":"events",
+    "path":"folders/Scripts/events.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

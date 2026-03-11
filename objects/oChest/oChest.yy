@@ -9,12 +9,12 @@
   "name":"oChest",
   "overriddenProperties":[],
   "parent":{
-    "name":"Desert",
-    "path":"folders/Objects/Desert.yy",
+    "name":"Stateful Objects",
+    "path":"folders/Objects/Desert/Stateful Objects.yy",
   },
   "parentObjectId":{
-    "name":"oCollisionBox",
-    "path":"objects/oCollisionBox/oCollisionBox.yy",
+    "name":"oStructStateParent",
+    "path":"objects/oStructStateParent/oStructStateParent.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

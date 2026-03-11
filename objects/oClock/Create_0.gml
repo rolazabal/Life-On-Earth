@@ -16,7 +16,7 @@ d_days = [
 ];
 
 // time values
-minute_steps = 60 * 60; // minute length in steps
+minute_steps = 1;// 60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
@@ -54,7 +54,7 @@ function process_energy(minutes) {
 		var area = time * (f_eff + ((i_eff - f_eff) / 2));
 		panel_charge += area * charge_rate;
 		global.data.Cluster.panels[j].efficiency = f_eff;
-		if (panel._id != noone) {
+		if (instance_exists(panel._id)) {
 			panel._id.refresh();	
 		}
 	}
@@ -69,89 +69,20 @@ function process_energy(minutes) {
 	net_minute_charge = diff;
 }
 
-/*
-day_initial_charge = global.data.Cluster.battery.charge;
-
-function process_condition() {
-	// change condition proportional to battery percentage
-	diff = day_initial_charge - global.data.Cluster.battery.charge;
-	weight = 0.2;
-	pct = (global.data.Cluster.battery.charge / global.data.Cluster.battery.max_charge) * weight;
-	if (diff > 0) {
-		global.data.Cluster.condition -= 1 - pct;
-	} else {
-		global.data.Cluster.condition += pct;
-	}
-	// reset initial charge
-	day_initial_charge = global.data.Cluster.battery.charge;
-}
-*/
-
-TimeBuckets = {
-	early: [300, 1020],
-	normal: [720, 1380],
-	late: [1320, 300]
-};
 death_chance = 0.25;
-charge_death_threshold = 20; // maybe calculate this value as like 10% of battery capacity ?
 
-function process_bots() {
-	var bot_len = array_length(global.data.Cluster.bots);
-	if (global.data.Cluster.battery.charge <= charge_death_threshold) {
-		var rng = random_range(0, 1);
-		if (rng < death_chance) {
-			rng = round(random_range(-0.4, bot_len - 0.6));
-			var bot = global.data.Cluster.bots[rng];
-			array_delete(global.data.Cluster.bots, rng, 1);
-			array_push(global.data.Cluster.grave, bot);
-			bot_len --;
-		}
+function process_bot_death() {
+	var death_threshold = global.data.Cluster.battery.max_charge * .10;
+	if (global.data.Cluster.battery.charge > death_threshold) {
+		return;	
 	}
-	for (var i = 0; i < bot_len; i ++) {
-		if (global.data.Cluster.bots[i].active == true) {
-			ds_priority_add(global.data.DayQueue,
-			{
-				_id: scr_bot_activity,
-				params: [i, false]
-			},
-			TimeBuckets.late[1]);
-			continue;
-		}
-		var b = round(random_range(0, 2));
-		if (b == 0) {
-			ds_priority_add(global.data.DayQueue, 
-			{
-				_id: scr_bot_activity,
-				params: [i, true]
-			},
-			TimeBuckets.early[0]);
-			ds_priority_add(global.data.DayQueue, 
-			{
-				_id: scr_bot_activity,
-				params: [i, false]
-			},
-			TimeBuckets.early[1]);
-		} else if (b == 1) {
-			ds_priority_add(global.data.DayQueue, 
-			{
-				_id: scr_bot_activity,
-				params: [i, true]
-			},
-			TimeBuckets.normal[0]);
-			ds_priority_add(global.data.DayQueue, 
-			{
-				_id: scr_bot_activity,
-				params: [i, false]
-			},
-			TimeBuckets.normal[1]);	
-		} else {
-			ds_priority_add(global.data.DayQueue, 
-			{
-				_id: scr_bot_activity,
-				params: [i, true]
-			},
-			TimeBuckets.late[0]);
-		}
+	var bot_len = array_length(global.data.Cluster.bots);
+	var rng = random_range(0, 1);
+	if (rng < death_chance) {
+		rng = round(random_range(0, bot_len - 1));
+		var bot = global.data.Cluster.bots[rng];
+		array_delete(global.data.Cluster.bots, rng, 1);
+		array_push(global.data.Cluster.grave, bot);
 	}
 }
 
@@ -185,22 +116,26 @@ function start_time_session() {
 			init_day(true);
 			process_energy(day_mins);
 		}
-		init_day(false);
+
 		if (save_val[0] < 1) {
+			init_day(true); // use save day queue
 			var mins = global.data.Time.minutes - save_val[1];
 			process_energy(mins);
 		} else {
+			init_day(false);
 			process_energy(global.data.Time.minutes);
 		}
 	} else {
-		init_day(false);	
+		// load defaults
+		scr_populate_Milestones();
+		init_day(false);
 	}
 	
 	// process events
 	process_events();
 	
 	// allow passage of time
-	stepsecond_offset = date_get_second(ts) * 60; // seconds into current minute in steps
+	var stepsecond_offset = 0;//date_get_second(ts) * 60; // seconds into current minute in steps
 	alarm[0] = minute_steps - stepsecond_offset;
 }
 
@@ -209,14 +144,14 @@ function init_day(is_simulated) {
 	
 	// execute milestone scripts
 	process_milestones();
+	// process bots
+	process_bot_death();
 	// end if simulated
 	if (is_simulated) {
 		return;	
 	}
 	// populate day queue
 	scr_populate_DayQueue();
-	// process bots
-	process_bots();
 }
 
 function process_milestones() {

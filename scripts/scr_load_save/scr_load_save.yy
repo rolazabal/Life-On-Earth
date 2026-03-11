@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_load_save",
   "parent":{
-    "name":"control",
-    "path":"folders/Scripts/control.yy",
+    "name":"save loaf",
+    "path":"folders/Scripts/save loaf.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -1,11 +1,26 @@
 camera = view_camera[0];
+var view_w = camera_get_view_width(camera);
+var view_h = camera_get_view_height(camera);
+display_set_gui_size(view_w, view_h);
+	global.gWidth = display_get_gui_width();
+	global.gHeight = display_get_gui_height();
+surface_resize(application_surface, view_w, view_h);
+window_set_size(1068, 768);
+
 margin = 128;
-c_w = camera_get_view_width(camera) + margin * 2;
-c_h = camera_get_view_height(camera) + margin * 2;
+c_w = view_w + margin * 2;
+c_h = view_h + margin * 2;
 
 render_queue = ds_priority_create();
 
 culling = true;
+outside = false;
+
+function set_shader(_bool) {
+	outside = _bool;
+	application_surface_draw_enable(!_bool);
+}
+set_shader(false);
 
 function disable_culling() {
 	culling = false;

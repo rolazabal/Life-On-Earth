@@ -8,8 +8,8 @@ function init_globals() {
 	// save data object
 	global.data = {
 		Player: {
-			max_hp: 8,
-			hp: 4,
+			max_hp: 5,
+			hp: 5,
 		},
 		Inventory: [global.Items.batteries],
 		Time: {
@@ -50,13 +50,13 @@ function init_globals() {
 		Milestones: ds_priority_create(),
 		Shop: {
 			accumulation: 0,
+			open: false,
+		},
+		Progress: {
+			treasure1_struct: false,
+			treasure1_collected: false,
 		}
 	};
-	
-	scr_populate_Milestones();
-	
-	global.shop_open = false;
-	global.milestone_test = false;
 	
 	// music
 	global.bgm_queue = ds_queue_create();
@@ -65,9 +65,9 @@ function init_globals() {
 		{song: bgmRondo, hour: 0},
 		{song: bgmHouse, hour: 5},
 		{song: bgmHarpy, hour: 10},
-		{song: bgmAnthem, hour: 12},
+		{song: bgmTreasure, hour: 12},
 		{song: bgmSunnyday, hour: 16},
-		{song: bgmNova, hour: 18},
+		{song: bgmAnthem, hour: 18},
 		{song: bgmFeedback, hour: 21},
 	];
 	
@@ -97,10 +97,19 @@ function init_globals() {
 	
 	global.Interface = {
 		Clock: instance_create_layer(0, 0, "Persistent", oClock),
-		Camera: instance_create_layer(0, 0, "Persistent", oCamera),
+		Camera: noone,
 		Desert: instance_create_layer(0, 0, "Persistent", oDesert),
 		Hud: noone,
 	};
+	
+	// 0 - 1 of progress
+	global.day_progress = 0;
+	
+	// set by camera object create
+	global.gWidth = 0;
+	global.gHeight = 0;
+	
+	global.Interface.Camera = instance_create_layer(0, 0, "Persistent", oCamera);
 	
 }
 
@@ -218,4 +227,13 @@ function start_session() {
 	global.Interface.Clock.start_time_session();
 	global.Interface.Hud = instance_create_layer(0, 0, "Persistent", oHud);
 	room_goto_next();
+}
+
+function hurt_player(damage) {
+	global.data.Player.hp -= damage;
+	global.data.Player.hp = clamp(global.data.Player.hp, 0, global.data.Player.max_hp);
+	// check gameover
+	if (global.data.Player.hp < 1) {
+		scene_generic(oSceneGameover, PRIORITY.HIGH);	
+	}
 }

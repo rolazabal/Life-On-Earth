@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_test_mile",
+  "%Name":"scene_chest",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_test_mile",
+  "name":"scene_chest",
   "parent":{
-    "name":"events",
-    "path":"folders/Scripts/events.yy",
+    "name":"cutscenes",
+    "path":"folders/Scripts/cutscenes.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

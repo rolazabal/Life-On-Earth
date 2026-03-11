@@ -14,13 +14,14 @@ switch(state) {
 	case States.Normal:
 		var bar = sHpBar;
 		var bar_width = sprite_get_width(bar);
-		for (var i = 0; i < global.data.Player.max_hp; i ++) {
+		for (var i = 1; i <= global.data.Player.max_hp; i ++) {
 			var img = 0;
 			if (global.data.Player.hp < i) {
 				img = 1;
 			}
 			draw_sprite(bar, img, clock_width + bar_width * i, y1);
 		}
+		draw_text(clock_width + bar_width * (global.data.Player.max_hp + 1), y1, "Timer: " + string(demo_timer));
 		break;
 	case States.Tip:
 		draw_text(clock_width, y1, text);

@@ -27,7 +27,7 @@ function scr_define_items(){
 		buff_juice: {
 			name : "buff juice",
 			cost: {rock: 50},
-			description: "Increases your strength temporarily. Electrolytes.",
+			description: "Increases your strength temporarily. (actually just batteries).",
 			use_script: scr_use_batteries
 		},
 		breadcrumbs: {

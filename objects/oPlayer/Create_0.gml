@@ -101,16 +101,19 @@ kb_spd = 0;
 
 Alarms = {
 	Attack1: {index: 0, steps: 15},
-	Attack2: {index: 1, steps: 24},
+	Attack2: {index: 1, steps: 26},
 	Cooldown: {index: 2, steps: 10},
 	Knockback: {index: 3, steps: 10},
 }
 
-function knockback(spd, _dir) {
+function knockback(_spd, _dir) {
+	if (alarm[Alarms.Attack2.index] > 0) {
+		exit;	
+	}
 	kb_dir = _dir;
-	kb_spd = spd;
+	kb_spd = _spd * subp;
 	alarm[Alarms.Knockback.index] = Alarms.Knockback.steps;
-	global.data.Player.hp --;
+	oGame.hurt_player(1);
 	controllable = false;
 	anim_state = AnimStates.HURT;
 }
@@ -127,6 +130,41 @@ enum AnimStates
 
 anim_state = AnimStates.IDLE;
 
+// hitbox
+Hit = {
+	width: 14,
+	height: 14,
+	x_off: 0,
+	y_off: 0,
+};
+
+S_Hit = [
+	{
+		width: 32, //s
+		height: 16,
+		x_off: 8,
+		y_off: 24,
+	},
+	{
+		width: 16, //w
+		height: 32,
+		x_off: -8,
+		y_off: 8,
+	},
+	{
+		width: 32, //n
+		height: 16,
+		x_off: -8,
+		y_off: -8,
+	},
+	{
+		width: 16, //e
+		height: 32,
+		x_off: 24,
+		y_off: -8,
+	}
+];
+
 function do_normal_attack() {
 	scr_play_sfx(sfxSwing);
 	alarm[Alarms.Attack1.index] = Alarms.Attack1.steps;
@@ -134,22 +172,32 @@ function do_normal_attack() {
 	anim_state = AnimStates.ATTACK1;
 	sprite_index = sPlayerAttack;
 	image_speed = 2 / Alarms.Attack1.steps;
+	Hit.width = 16;
+	Hit.height = 16;
 	switch(dir) {
 		case global.Directions.NE:
 		case global.Directions.SE:
 		case global.Directions.E:
 			image_index = 4;
+			Hit.x_off = 20;
+			Hit.y_off = 12;
 			break;
 		case global.Directions.N:
 			image_index = 10;
+			Hit.x_off = 8;
+			Hit.y_off = -4;
 			break;
 		case global.Directions.NW:
 		case global.Directions.SW:
 		case global.Directions.W:
 			image_index = 7;
+			Hit.x_off = -4;
+			Hit.y_off = 16;
 			break;
 		case global.Directions.S:
 			image_index = 1;
+			Hit.x_off = 8;
+			Hit.y_off = 20;
 			break;
 	}
 }

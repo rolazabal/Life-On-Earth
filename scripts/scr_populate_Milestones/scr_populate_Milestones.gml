@@ -1,6 +1,6 @@
 function scr_populate_Milestones() {
 	default_mstones = [
-		{day: 10, _script: {_id: scr_test_mile, params: []}},
+		{day: 0, _script: {_id: scr_set_data, params: ["Progress", "treasure1_struct", true]}},
 	];
 	
 	var add_event = function(event) {

@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"sHpBar",
   "bboxMode":0,
-  "bbox_bottom":31,
-  "bbox_left":4,
-  "bbox_right":27,
+  "bbox_bottom":19,
+  "bbox_left":0,
+  "bbox_right":7,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -17,7 +17,7 @@
   ],
   "gridX":16,
   "gridY":16,
-  "height":32,
+  "height":20,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"69c32258-1dad-4942-8e0f-fbe58e2471b3","blendMode":0,"displayName":"default","isLocked":false,"name":"69c32258-1dad-4942-8e0f-fbe58e2471b3","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
@@ -90,5 +90,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":32,
+  "width":8,
 }

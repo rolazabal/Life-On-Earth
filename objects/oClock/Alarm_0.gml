@@ -17,3 +17,5 @@ if (room == rDesert && global.data.Time.minutes % 60 == 0) {
 }
 
 alarm[0] = minute_steps;
+
+global.day_progress = global.data.Time.minutes / day_mins;

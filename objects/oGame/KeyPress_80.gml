@@ -1,1 +1,1 @@
-scene_generic(oSceneTest, PRIORITY.LOW);
+scene_generic(oSceneDemoStart, PRIORITY.LOW);

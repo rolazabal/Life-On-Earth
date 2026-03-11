@@ -32,7 +32,8 @@ function scr_load_save(ts){
 			if (file_item == "") {
 				return noone;	
 			}
-			array_push(global.data.Inventory, global.Items[$ file_item]);
+			var item_ref = scr_find_item(file_item);
+			array_push(global.data.Inventory, global.Items[$ item_ref]);
 		}
 		
 		// milestones
@@ -131,7 +132,11 @@ function scr_load_save(ts){
 		}
 		
 		// day queue
+		if (date_diff == 0) {
 		
+			
+		
+		}
 		
 		global.data.Time.days_passed += date_diff;
 		// overwrite initial and final timestamps and days passed

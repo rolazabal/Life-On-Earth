@@ -2,7 +2,7 @@ seed = 0;
 day = -7;
 
 // material definitions
-Resources = [
+resources = [
 	{
 		type: {
 			sprite: sRock,
@@ -11,7 +11,6 @@ Resources = [
 			max_hp: 3,
 			yeild: 1
 		},
-		weight: .4,
 		area: 1,
 	},
 	{
@@ -22,7 +21,6 @@ Resources = [
 			max_hp: 4,
 			yeild: 0.75
 		},
-		weight: .2,
 		area: 1,
 	},
 	{
@@ -33,104 +31,158 @@ Resources = [
 			max_hp: 5,
 			yeild: 2
 		},
-		weight: .4,
 		area: 2.625,
 	}
 ];
-r_len = array_length(Resources);
+res_prob = [.4, .2, .4];
+r_len = array_length(resources);
 
 // partition config
-total_area = 200 * 180;
-empty_range = [.7, .77];
-struct_range = [.7, .80];
+empty_range = [.6, .77];
+struct_range = [.4, .5];
 
-// what can generate
-structures = [
-	{index: oStruct1, area: 81, weight: 0},
-	{index: oStruct2, area: 364, weight: 0}
+// structures
+base_structures = [
+	{index: oStruct1, weight: 1, singleton: false},
 ];
-struct_len = array_length(structures);
+b_len = array_length(base_structures);
+
+other_structures = [
+	{index: oStruct3, weight: 1, singleton: true},
+];
 
 res_dict = [];
+struct_dict = [];
 struct_state = [];
 struct_state_index = -1;
+
+function dict_get_structure(_ind) {
+	var index = struct_dict[_ind];
+	if (index < b_len) {
+		return base_structures[index];
+	}
+	return other_structures[index - b_len];
+
+}
+
+function structure_get_area(struct) {
+	var sprite = object_get_sprite(struct.index);
+	var area = (sprite_get_width(sprite) / 32) * (sprite_get_height(sprite) / 32);
+	return area;
+}
+
+function clear() {
+	res_dict = [];
+	
+	struct_dict = [];
+	for (var i = 0; i < b_len; i ++) {
+		array_push(struct_dict, i);
+	}
+	// progress conditionals :(
+	if (global.data.Progress.treasure1_struct) {
+		array_push(struct_dict, b_len + 0);	
+	}
+	
+	struct_state = [];
+}
 
 function generate() {
 	
 	var diff = global.data.Time.days_passed - day;
-	if (diff > 6) {
+	var recreate = diff < 7;
+	
+	if (!recreate) {
 		clear();
 		seed = random(10000);
 		day = global.data.Time.days_passed;
 	}
 	
-	var d_len = array_length(res_dict);
-	var recreate = (d_len != 0);
-	
 	random_set_seed(seed);
 	
 	// remove empty area
-	var t_area = total_area - round(random_range(total_area * empty_range[0], total_area * empty_range[1]));
-	var alloted_area = round(random_range(t_area * struct_range[0], t_area * struct_range[1]));
-	t_area -= alloted_area;
+	var r_width = room_width;
+	var r_height = room_height;
+	var total_area = (r_width / 32) * (r_height / 32);
+	var w_area = total_area - random_range(total_area * empty_range[0], total_area * empty_range[1]);
+	var alloted_area = random_range(w_area * struct_range[0], w_area * struct_range[1]);
+	w_area -= alloted_area;
 	
-	// determine structures
+	// get total weight
+	var struct_len = array_length(struct_dict);
+	var probability = [];
+	var weight_total = 0;
+	for (var i = 0; i < struct_len; i ++) {
+		var weight = dict_get_structure(i).weight;
+		array_push(probability, weight);
+		weight_total += weight;
+	}
+	
+	// calculate probabilites
+	for (var i = 0; i < struct_len; i ++) {
+		probability[i] /= weight_total;
+	}
+	
+	// make this a priority queue with area
 	var structs = [];
-	while (alloted_area > structures[0].area) {
-		var s_i = round(random_range(0, struct_len - 1));
-		var s = structures[s_i];
+	var min_area = structure_get_area(base_structures[0]);
+	while (alloted_area > min_area) {
+		var s_i = scr_random_index(probability);
+		var s = dict_get_structure(s_i);
 		array_push(structs, s);
-		alloted_area -= s.area;
+		alloted_area -= structure_get_area(s);
+		if (s.singleton) {
+			probability[s_i] = 0;
+		}
 	}
 	
 	// add back remainder
-	t_area += alloted_area;
+	w_area += alloted_area;
 	
 	// place structures
 	struct_state_index = -1;
 	while(array_length(structs) != 0) {
 		var s = instance_create_layer(100, 100, "Instances", array_pop(structs).index);
 		with(s) {
-			var s_x = round(random_range(0, room_width));
-			var s_y = round(random_range(0, room_height));
+			var s_x = random_range(0, r_width);
+			var s_y = random_range(0, r_height);
 			x = s_x;
 			y = s_y;
 			while(place_meeting(s_x, s_y, oCollisionBox)) {
-				s_x = round(random_range(0, room_width));
-				s_y = round(random_range(0, room_height));
+				s_x = random_range(0, r_width);
+				s_y = random_range(0, r_height);
 				x = s_x;
 				y = s_y;
 			}
+			x = round(x);
+			y = round(y);
 		}
 		s.initialize(recreate);
 	}
 	
 	// place resources
+	var d_len = array_length(res_dict);
 	var k = 0;
-	while(t_area > 0 && (!recreate || k < d_len)) {
+	while(w_area >= 1 && (!recreate || k < d_len)) {
 		// roll resource type
-		var r = random_range(0, 1);
-		var res_i = r_len - 1;
-		var w_pct = 1 - Resources[res_i].weight;
-		// place r inside resource percent 'bucket'
-		while (res_i > 0 && r < w_pct) {
-			w_pct -= Resources[-- res_i].weight;
-		}
-		var resource = Resources[res_i];
+		var res_i = scr_random_index(res_prob);
+		var resource = resources[res_i];
 		// place resource in map
 		var width = sprite_get_width(resource.type.sprite);
 		var height = sprite_get_height(resource.type.sprite);
-		var r_x = round(random_range(0, room_width));
-		var r_y = round(random_range(0, room_height));
-		var clob = collision_rectangle(r_x, r_y, r_x + width, r_y + height, oCollisionBox, false, true);
+		var y_off = sprite_get_yoffset(resource.type.sprite);
+		var r_x = random_range(0, r_width);
+		var r_y = random_range(0, r_height);
+		var clob = collision_rectangle(r_x, r_y + y_off, r_x + width, r_y + height, oCollisionBox, false, true);
 		var attempt = 0;
 		while (clob != noone && attempt ++ < 3) {
-			r_x = round(random_range(0, room_width));
-			r_y = round(random_range(0, room_height));
-			clob = collision_rectangle(r_x, r_y, r_x + width, r_y + height, oCollisionBox, false, true);
+			r_x = random_range(0, r_width);
+			r_y = random_range(0, r_height);
+			clob = collision_rectangle(r_x, r_y + y_off, r_x + width, r_y + height, oCollisionBox, false, true);
 		}
-		t_area -= resource.area;
-		if (attempt >= 3) {
+		r_x = round(r_x);
+		r_y = round(r_y);
+		w_area -= resource.area;
+		if (attempt > 2) {
 			continue;
 		}
 		if (!recreate) {
@@ -146,11 +198,6 @@ function generate() {
 	randomize();
 }
 
-function clear() {
-	res_dict = [];
-	struct_state = [];
-}
-
 function get_next_struct_state() {
 	struct_state_index ++;
 	var len = array_length(struct_state);
@@ -160,26 +207,38 @@ function get_next_struct_state() {
 	return struct_state_index;	
 }
 
-function get_state(struct_index, state_index) {
-	return struct_state[struct_index][state_index];	
-}
-
-function set_state(struct_index, state_index, value) {
-	struct_state[struct_index][state_index] = value;	
-}
-
 function save() {
 	if (file_exists(DESERT_FILE)) {
 		file_delete(DESERT_FILE);	
 	}
 	ini_open(DESERT_FILE);
-	var len = array_length(res_dict);
-	ini_write_real("Info", "length", len);
+	
 	ini_write_real("Info", "day", day);
 	ini_write_real("Info", "seed", seed);
+	
+	var len = array_length(res_dict);
+	ini_write_real("Info", "res_no", len);
 	for (var i = 0; i <	len; i ++) {
-			ini_write_real("Resources", string(i), res_dict[i]);
+		ini_write_real("resources", string(i), res_dict[i]);
 	}
+	
+	len = array_length(struct_dict) - b_len;
+	ini_write_real("Info", "struct_no", len);
+	for (var i = 0; i < len; i ++) {
+		ini_write_real("structs", string(i), struct_dict[b_len + i]);
+	}
+	
+	len = array_length(struct_state);
+	ini_write_real("Info", "state_no", len);
+	for (var i = 0; i < len; i ++) {
+		var section = "State_" + string(i);
+		var states = array_length(struct_state[i]);
+		ini_write_real(section, "len", states);
+		for (var j = 0; j < states; j ++) {
+			ini_write_real(section, string(j), struct_state[i][j]);	
+		}
+	}
+	
 	ini_close();
 }
 
@@ -188,15 +247,17 @@ function load() {
 		return;	
 	}
 	ini_open(DESERT_FILE);
-	clear();
-	var len = ini_read_real("Info", "length", 0);
+	
 	day = ini_read_real("Info", "day", -1);
 	seed = ini_read_real("Info", "seed", -1);
+
+	var r_len = ini_read_real("Info", "res_no", 0);
 	if (global.data.Time.days_passed - day < 7 && seed != -1) {
-		for (var i = 0; i < len; i ++) {
-			var val = ini_read_real("Resources", string(i), 0);
+		for (var i = 0; i < r_len; i ++) {
+			var val = ini_read_real("resources", string(i), 0);
 			array_push(res_dict, val);
 		}
 	}
+	
 	ini_close();
 }

@@ -11,6 +11,8 @@ len = 0;
 line_height = 0;
 line_no = 0;
 active = true;
+spr_cursor = sCursor;
+cursor_width = sprite_get_width(spr_cursor);
 
 function initialize() {
 	len = array_length(choices);

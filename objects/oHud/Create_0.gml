@@ -8,9 +8,16 @@ text = "";
 hidden = false;
 
 y1 = 0;
-height = 54;
-width = display_get_gui_width();
+height = 20;
+width = global.gWidth;
 clock_width = width / 2;
+
+demo_timer = 30;
+timer_steps = 60;
+
+function start_timer() {
+	alarm[1] = timer_steps;
+}
 
 function hide() {
 	hidden = true;	

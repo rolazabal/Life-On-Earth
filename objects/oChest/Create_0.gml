@@ -1,5 +1,4 @@
-struct_index = 0;
-state_index = 0;
+event_inherited();
 
 loot = [];
 l_len = 0;
@@ -13,12 +12,12 @@ function add_loot(item, weight) {
 }
 
 function open() {
-	var state = global.Interface.Desert.get_state(struct_index, state_index);
+	var state = get_state();
 	if (state) {
-		scene_dialogue([["It's been opened...", 2, 2]], noone);
+		scene_dialogue([["It's an empty chest...", 2, 2]], noone);
 		return;
 	}
-	global.Interface.Desert.set_state(struct_index, state_index, !state);
+	set_state(true);
 	image_index = !state;
 	// roll for loot
 	var r = random_range(0, 1);
@@ -33,12 +32,16 @@ function open() {
 	}
 	var prob_item = loot[i];
 	// chest cutscene
-	scene_dialogue([["You found " + prob_item.item.name + " inside!", 2, 0]], noone);
+	scene_chest(prob_item.item);
+}
+
+function default_state() {
+	return false; // is open	
 }
 
 function initialize() {
 	image_speed = 0;
-	var state = global.Interface.Desert.get_state(struct_index, state_index);
+	var state = get_state();
 	image_index = state;
 	if (!state) {
 		l_len = array_length(loot);
