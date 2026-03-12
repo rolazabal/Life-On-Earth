@@ -120,6 +120,7 @@
     {"name":"bgmTown","order":3,"path":"sounds/bgmTown/bgmTown.yy",},
     {"name":"bgmTown2","order":10,"path":"sounds/bgmTown2/bgmTown2.yy",},
     {"name":"bgmTreasure","order":11,"path":"sounds/bgmTreasure/bgmTreasure.yy",},
+    {"name":"bgmWin","order":12,"path":"sounds/bgmWin/bgmWin.yy",},
     {"name":"sfxCursor","order":1,"path":"sounds/sfxCursor/sfxCursor.yy",},
     {"name":"sfxDoor","order":8,"path":"sounds/sfxDoor/sfxDoor.yy",},
     {"name":"sfxHitMetal","order":7,"path":"sounds/sfxHitMetal/sfxHitMetal.yy",},

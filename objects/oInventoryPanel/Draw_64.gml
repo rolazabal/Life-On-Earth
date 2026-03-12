@@ -1,5 +1,5 @@
 draw_set_color(c_purple);
-draw_rectangle(x1, y1, x2, y1 + 64, false);
+draw_rectangle(x1, y1, x2, y1 * 2, false);
 
 draw_set_color(c_black);
 draw_set_font(fText);

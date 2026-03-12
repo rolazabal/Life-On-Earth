@@ -13,6 +13,7 @@
     {"name":"inst_1E6B591B","path":"rooms/rDesert/rDesert.yy",},
     {"name":"inst_6C73B47D","path":"rooms/rDesert/rDesert.yy",},
     {"name":"inst_29A13BD8","path":"rooms/rDesert/rDesert.yy",},
+    {"name":"inst_97DE58","path":"rooms/rDesert/rDesert.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -25,7 +26,8 @@
         {"$GMRInstance":"v4","%Name":"inst_1E6B591B","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1E6B591B","objectId":{"name":"oCollisionBox","path":"objects/oCollisionBox/oCollisionBox.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":87.0,"x":0.0,"y":2960.0,},
         {"$GMRInstance":"v4","%Name":"inst_6C73B47D","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6C73B47D","objectId":{"name":"oCollisionBox","path":"objects/oCollisionBox/oCollisionBox.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":86.5,"x":0.0,"y":0.0,},
         {"$GMRInstance":"v4","%Name":"inst_29A13BD8","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_29A13BD8","objectId":{"name":"oWarp","path":"objects/oWarp/oWarp.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":2.0,"x":-16.0,"y":2832.0,},
-      ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":false,},
+        {"$GMRInstance":"v4","%Name":"inst_97DE58","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_97DE58","objectId":{"name":"oCollisionBox","path":"objects/oCollisionBox/oCollisionBox.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":6.0,"x":-32.0,"y":2768.0,},
+      ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"Tiles_1","depth":200,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles_1","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":360,"SerialiseWidth":400,"TileCompressedData":[
           12,14,15,53,54,53,54,53,54,53,54,53,54,-388,-2147483648,12,22,23,61,62,61,62,61,62,61,62,61,62,-388,
           -2147483648,2,14,15,-398,-2147483648,2,22,23,-398,-2147483648,2,14,15,-398,-2147483648,2,14,23,-398,

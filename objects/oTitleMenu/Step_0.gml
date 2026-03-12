@@ -21,6 +21,12 @@
 			}
 		}
 		break;
+	case States.Guide:
+		if (global.b_press) {
+			state = States.Select;
+			c_box.activate();	
+		}
+		break;
 	default:
 		if (global.up_press) {
 			c_box.select(false);
@@ -38,11 +44,12 @@
 					c_box2 = scr_choice(c_x2, c_y1, c_x2 + confirm_box_width, c_y1 + confirm_box_height, confirm_choices);
 					state = States.Reset;
 					break;
+				case 1:
+					state = States.Guide;
+					break;
 				case 0:
 					oGame.start_session();
 					break;
-				default:
-					c_box.activate();
 			}
 		}
 }

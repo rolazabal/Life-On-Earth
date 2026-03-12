@@ -9,8 +9,11 @@ if (c_box.len > 0) {
 	}
 	if (global.a_press) {
 		var index = c_box.cursor;
-		var item = global.data.Inventory[index];
-		var used = script_execute(item.use_script); // items may have use conditions that need to be met
+		var scr = global.data.Inventory[index].use_script;
+		if (scr == noone) {
+			exit;	
+		}
+		var used = script_execute(scr); // items may have use conditions that need to be met
 		if (used) {
 			array_delete(global.data.Inventory, index, 1);
 			var len = c_box.len;

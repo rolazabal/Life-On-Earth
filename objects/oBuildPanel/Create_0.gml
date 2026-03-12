@@ -10,7 +10,7 @@ state = States.Select;
 info_width = 356;
 
 c_x1 = 0;
-c_y1 = 54;
+c_y1 = 20;
 c_x2 = display_get_gui_width() - info_width;
 c_y2 = display_get_gui_height();
 c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, ["back", "0", "1"]);

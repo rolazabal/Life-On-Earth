@@ -9,6 +9,7 @@ options = (new_game ?
 States = {
 	Select: 0,
 	Reset: 1,
+	Guide: 2,
 };
 state = States.Select;
 

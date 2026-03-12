@@ -10,7 +10,7 @@ switch(seq) {
 		break;
 	case 1:
 		instance_deactivate_layer("Instances");
-		d_box = scr_dialogue([["Gameover!^ Press 'A' to retry.", 1, 0]], false);
+		d_box = scr_dialogue([["Gameover!^ Press the {yC key} to restart.", 1, 0]], false);
 		seq ++;
 		break;
 	case 2:

@@ -164,6 +164,7 @@
     {"id":{"name":"bgmTown","path":"sounds/bgmTown/bgmTown.yy",},},
     {"id":{"name":"bgmTown2","path":"sounds/bgmTown2/bgmTown2.yy",},},
     {"id":{"name":"bgmTreasure","path":"sounds/bgmTreasure/bgmTreasure.yy",},},
+    {"id":{"name":"bgmWin","path":"sounds/bgmWin/bgmWin.yy",},},
     {"id":{"name":"sfxCursor","path":"sounds/sfxCursor/sfxCursor.yy",},},
     {"id":{"name":"sfxDoor","path":"sounds/sfxDoor/sfxDoor.yy",},},
     {"id":{"name":"sfxHitMetal","path":"sounds/sfxHitMetal/sfxHitMetal.yy",},},

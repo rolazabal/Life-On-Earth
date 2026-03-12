@@ -1,6 +1,6 @@
 title = "Resources";
 x1 = 0;
-y1 = 64;
+y1 = global.Interface.Hud.height;
 x2 = display_get_gui_width();
 y2 = display_get_gui_height();
 

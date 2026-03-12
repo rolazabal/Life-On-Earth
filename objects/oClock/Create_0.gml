@@ -16,7 +16,7 @@ d_days = [
 ];
 
 // time values
-minute_steps = 1;// 60 * 60; // minute length in steps
+minute_steps = 60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
@@ -131,11 +131,13 @@ function start_time_session() {
 		init_day(false);
 	}
 	
+	global.day_progress = global.data.Time.minutes / day_mins;
+	
 	// process events
 	process_events();
 	
 	// allow passage of time
-	var stepsecond_offset = 0;//date_get_second(ts) * 60; // seconds into current minute in steps
+	var stepsecond_offset = date_get_second(ts) * 60; // seconds into current minute in steps
 	alarm[0] = minute_steps - stepsecond_offset;
 }
 
