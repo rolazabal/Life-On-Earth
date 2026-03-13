@@ -237,3 +237,5 @@ function hurt_player(damage) {
 		scene_generic(oSceneGameover, PRIORITY.HIGH);	
 	}
 }
+
+demo_started = false;

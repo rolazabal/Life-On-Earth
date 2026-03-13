@@ -7,5 +7,6 @@ function teleport() {
 
 	oPlayer.x = x;
 	oPlayer.y = y;
-	global.Interface.Camera.find_target();	
+	global.Interface.Camera.find_target();
+	instance_destroy();
 }

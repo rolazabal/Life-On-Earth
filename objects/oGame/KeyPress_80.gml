@@ -1,1 +1,0 @@
-scene_generic(oSceneDemoStart, PRIORITY.LOW);

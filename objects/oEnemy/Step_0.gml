@@ -16,7 +16,7 @@ switch(state) {
 		} else {
 			dir = point_direction(x, y, t_x, t_y);
 			apply_spd(spd, dir);
-			var inst = collision_rectangle(x, y, x + 32, y + 32, oPlayer, false, true);
+			var inst = collision_rectangle(x + b_x, y + b_y, x + b_x + width, y + b_y + height, oPlayer, false, true);
 			if (inst != noone) {
 				inst.knockback(5, dir);
 				alarm[0] = cool_steps;

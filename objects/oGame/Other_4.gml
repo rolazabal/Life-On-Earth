@@ -17,6 +17,10 @@ switch(room) {
 		global.Interface.Camera.set_shader(true);
 		play_hourly_bgm();
 		oDesert.generate();
+		if (demo_started) {
+			exit;	
+		}
+		scene_generic(oSceneDemoStart, PRIORITY.HIGH);
 		break;
 	case rShop:
 		global.Interface.Camera.set_shader(false);

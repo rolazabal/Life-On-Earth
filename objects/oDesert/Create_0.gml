@@ -38,8 +38,8 @@ res_prob = [.4, .2, .4];
 r_len = array_length(resources);
 
 // partition config
-empty_range = [.6, .77];
-struct_range = [.4, .5];
+empty_range = [.5, .6];
+struct_range = [.5, .7];
 
 // structures
 base_structures = [

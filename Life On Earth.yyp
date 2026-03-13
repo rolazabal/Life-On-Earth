@@ -182,6 +182,7 @@
     {"id":{"name":"sDialogueBox","path":"sprites/sDialogueBox/sDialogueBox.yy",},},
     {"id":{"name":"sDoor","path":"sprites/sDoor/sDoor.yy",},},
     {"id":{"name":"sEarth","path":"sprites/sEarth/sEarth.yy",},},
+    {"id":{"name":"sEnemy","path":"sprites/sEnemy/sEnemy.yy",},},
     {"id":{"name":"sFade","path":"sprites/sFade/sFade.yy",},},
     {"id":{"name":"sFlower","path":"sprites/sFlower/sFlower.yy",},},
     {"id":{"name":"sHouse","path":"sprites/sHouse/sHouse.yy",},},
@@ -221,8 +222,8 @@
   "RoomOrderNodes":[
     {"roomId":{"name":"rInit","path":"rooms/rInit/rInit.yy",},},
     {"roomId":{"name":"rTitle","path":"rooms/rTitle/rTitle.yy",},},
-    {"roomId":{"name":"rTown","path":"rooms/rTown/rTown.yy",},},
     {"roomId":{"name":"rDesert","path":"rooms/rDesert/rDesert.yy",},},
+    {"roomId":{"name":"rTown","path":"rooms/rTown/rTown.yy",},},
     {"roomId":{"name":"rShop","path":"rooms/rShop/rShop.yy",},},
     {"roomId":{"name":"rWorkshop","path":"rooms/rWorkshop/rWorkshop.yy",},},
     {"roomId":{"name":"rGrave","path":"rooms/rGrave/rGrave.yy",},},

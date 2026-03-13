@@ -7,6 +7,8 @@ diag = noone;
 
 function initialize() {
 	fade_out(0);
+	instance_create_layer(0, 0, "Instances", oPlayer);
+	oGame.demo_started = true;
 	oStructLocalizer.teleport();
 	instance_deactivate_object(oEnemy);
 	oPlayer.deactivate();

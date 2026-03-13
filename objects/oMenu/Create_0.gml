@@ -9,7 +9,7 @@ panels = [
 	oInventoryPanel,
 	oTreasurePanel,
 	noone,
-	oSavePanel,
+	noone, //oSavePanel,
 	noone
 ];
 

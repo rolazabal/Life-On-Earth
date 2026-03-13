@@ -23,7 +23,18 @@ kb_steps = 15;
 bound = 64 * 8;
 spawner = noone;
 
-hp = 3;
+max_hp = 3;
+hp = max_hp;
+
+angle = 0;
+img = 0;
+
+b_x = 8;
+b_y = 1;
+width = 15;
+height = 30;
+
+hp_bar_width = sprite_get_width(sEnemy);
 
 function find_target() {
 	if (instance_exists(oPlayer)) {
@@ -37,13 +48,13 @@ function find_target() {
 function apply_spd(_spd, _dir) {
 	var w_spd = _spd;
 	var n_x = x + lengthdir_x(w_spd, _dir);
-	var inst = collision_rectangle(n_x, y, n_x + 32, y + 32, oCollisionBox, false, true);
-	if (inst != noone && inst.object_index != oPlayer) {
+	var inst = collision_rectangle(n_x + b_x, y + b_y, n_x + b_x + width, y + b_y + height, oCollisionBox, false, true);
+	if (inst != noone && inst.object_index != oPlayer && !object_is_ancestor(inst.object_index, oMaterialParent)) {
 		n_x = x;	
 	}
 	var n_y = y + lengthdir_y(w_spd, _dir);
-	inst = collision_rectangle(x, n_y, x + 32, n_y + 32, oCollisionBox, false, true);
-	if (inst != noone && inst.object_index != oPlayer) {
+	inst = collision_rectangle(x + b_x, n_y + b_y, x + b_x + width, n_y + b_y + height, oCollisionBox, false, true);
+	if (inst != noone && inst.object_index != oPlayer && !object_is_ancestor(inst.object_index, oMaterialParent)) {
 		n_y = y;	
 	}
 	x = n_x;
@@ -56,7 +67,7 @@ function knockback(_spd, _dir) {
 	}
 	scr_play_sfx(sfxHitMetal);
 	kb_dir = _dir;
-	kb_spd = _spd;
+	kb_spd = _spd * 1.5;
 	hp --;
 	alarm[1] = kb_steps;
 	state = States.KB;

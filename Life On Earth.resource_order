@@ -135,6 +135,7 @@
     {"name":"sCursor","order":2,"path":"sprites/sCursor/sCursor.yy",},
     {"name":"sDoor","order":13,"path":"sprites/sDoor/sDoor.yy",},
     {"name":"sEarth","order":25,"path":"sprites/sEarth/sEarth.yy",},
+    {"name":"sEnemy","order":35,"path":"sprites/sEnemy/sEnemy.yy",},
     {"name":"sFade","order":1,"path":"sprites/sFade/sFade.yy",},
     {"name":"sFlower","order":33,"path":"sprites/sFlower/sFlower.yy",},
     {"name":"sHouse","order":14,"path":"sprites/sHouse/sHouse.yy",},

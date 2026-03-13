@@ -12,7 +12,10 @@
     "name":"Desert",
     "path":"folders/Objects/Desert.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oCollisionBox",
+    "path":"objects/oCollisionBox/oCollisionBox.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -30,7 +33,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"sBox",
+    "path":"sprites/sBox/sBox.yy",
+  },
   "spriteMaskId":null,
   "visible":false,
 }
