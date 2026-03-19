@@ -8,8 +8,8 @@ function init_globals() {
 	// save data object
 	global.data = {
 		Player: {
-			max_hp: 5,
-			hp: 5,
+			max_hp: 6,
+			hp: 6,
 		},
 		Inventory: [global.Items.batteries],
 		Time: {
@@ -234,7 +234,7 @@ function hurt_player(damage) {
 	global.data.Player.hp = clamp(global.data.Player.hp, 0, global.data.Player.max_hp);
 	// check gameover
 	if (global.data.Player.hp < 1) {
-		scene_generic(oSceneGameover, PRIORITY.HIGH);	
+		scene_generic(oSceneGameover);	
 	}
 }
 

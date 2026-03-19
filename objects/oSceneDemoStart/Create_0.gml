@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+priority = PRIORITY.HIGH;
+
 fade_steps = 60;
 
 diag = noone;
@@ -13,6 +15,6 @@ function initialize() {
 	instance_deactivate_object(oEnemy);
 	oPlayer.deactivate();
 	global.Interface.Hud.hide();
-	diag = scr_dialogue([["After much exploration,^ you have arrived at the ruins of legend.^ It is said that they contain a wonderful {ytreasure}.", 2, 0]], false);
+	diag = scr_dialogue([["After much exploration in the desert,^ you have arrived at an ancient ruin said to contain the {ywonderful treasure}.", 2, 0]], false);
 	active = true;	
 }

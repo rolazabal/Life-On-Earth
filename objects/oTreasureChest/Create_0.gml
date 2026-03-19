@@ -15,5 +15,6 @@ function open() {
 	prog.treasure1_collected = true;
 	prog.treasure1_struct = false;
 	// treasure chest cutscene
-	scene_chest(global.Items.unobtainium);
+	scene_dialogue([["You found the {ywonderful treasure} inside!", 2, 0]], noone);
+	scr_play_sfx(sfxPositive);
 }

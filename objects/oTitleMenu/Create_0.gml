@@ -1,7 +1,7 @@
 new_game = !file_exists(SAVE_FILE);
 
 options = (new_game ?
-	["New game", "Guide"]
+	["Start demo", "Guide (does nothing)"]
 : 
 	["Continue", "Guide", "New game"]
 );

@@ -1,5 +1,7 @@
 event_inherited();
 
+priority = PRIORITY.MEDIUM;
+
 warp_obj = noone;
 
 function initialize() {

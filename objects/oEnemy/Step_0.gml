@@ -1,4 +1,9 @@
 switch(state) {
+	case States.Fade:
+		if (alarm[2] == -1) {
+			alarm[2] = fade_steps;	
+		}
+		break;
 	case States.Idle:
 		if (find_target() < detect_radius) {
 			//scr_play_sfx(sfxNegative);

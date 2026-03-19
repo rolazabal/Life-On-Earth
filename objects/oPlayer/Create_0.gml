@@ -107,7 +107,7 @@ Alarms = {
 }
 
 function knockback(_spd, _dir) {
-	if (alarm[Alarms.Attack2.index] > 0) {
+	if (alarm[Alarms.Attack2.index] > 0 || global.data.Player.hp < 1) {
 		exit;	
 	}
 	kb_dir = _dir;
@@ -116,6 +116,7 @@ function knockback(_spd, _dir) {
 	oGame.hurt_player(1);
 	controllable = false;
 	anim_state = AnimStates.HURT;
+	scr_play_sfx(sfxNegative);
 }
 
 // animation states

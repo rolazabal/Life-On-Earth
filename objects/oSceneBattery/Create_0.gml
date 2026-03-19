@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+priority = PRIORITY.MEDIUM;
+
 b_x1 = 0;
 b_y1 = 54;
 b_x2 = display_get_gui_width();

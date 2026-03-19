@@ -3,6 +3,7 @@ States = {
 	Chase: 1,
 	Cooldown: 2,
 	KB: 3,
+	Fade: 4,
 }
 state = States.Idle;
 
@@ -30,9 +31,11 @@ angle = 0;
 img = 0;
 
 b_x = 8;
-b_y = 1;
+b_y = 12;
 width = 15;
-height = 30;
+height = 20;
+
+fade_steps = 30;
 
 hp_bar_width = sprite_get_width(sEnemy);
 
@@ -75,7 +78,7 @@ function knockback(_spd, _dir) {
 
 function despawn() {
 	spawner.enemy = noone;
-	instance_destroy();
+	state = States.Fade;
 }
 
 function defeat() {

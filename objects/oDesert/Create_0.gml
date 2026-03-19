@@ -43,12 +43,12 @@ struct_range = [.5, .7];
 
 // structures
 base_structures = [
-	{index: oStruct1, weight: 1, singleton: false},
+	{index: oStruct1, weight: 1, singleton: false, safe: false},
 ];
 b_len = array_length(base_structures);
 
 other_structures = [
-	{index: oStruct3, weight: 1, singleton: true},
+	{index: oStruct3, weight: 1, singleton: true, safe: true},
 ];
 
 res_dict = [];
@@ -138,11 +138,12 @@ function generate() {
 	// add back remainder
 	w_area += alloted_area;
 	
-	// place structures
+	// place structures, again change to p queue
 	struct_state_index = -1;
 	while(array_length(structs) != 0) {
-		var s = instance_create_layer(100, 100, "Instances", array_pop(structs).index);
-		with(s) {
+		var type = array_pop(structs);
+		var inst = instance_create_layer(100, 100, "Instances", type.index);
+		with(inst) {
 			var s_x = random_range(0, r_width);
 			var s_y = random_range(0, r_height);
 			x = s_x;
@@ -156,7 +157,8 @@ function generate() {
 			x = round(x);
 			y = round(y);
 		}
-		s.initialize(recreate);
+		inst.safe = type.safe;
+		inst.initialize(recreate);
 	}
 	
 	// place resources

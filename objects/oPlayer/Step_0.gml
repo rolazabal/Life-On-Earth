@@ -74,7 +74,7 @@ if (controllable) {
 	
 	// menu
 	if (global.start_press) {
-		scene_generic(oSceneMenu, PRIORITY.HIGH);
+		scene_generic(oSceneMenu);
 	}
 	
 } else {

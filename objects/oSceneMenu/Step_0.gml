@@ -31,6 +31,7 @@ switch(seq) {
 	case 4:
 		if (effect_time == -1) {
 			oPlayer.activate();
+			instance_activate_object(oEnemy);
 			end_cutscene();
 		}
 		break;

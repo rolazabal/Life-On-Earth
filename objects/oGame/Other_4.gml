@@ -20,7 +20,7 @@ switch(room) {
 		if (demo_started) {
 			exit;	
 		}
-		scene_generic(oSceneDemoStart, PRIORITY.HIGH);
+		scene_generic(oSceneDemoStart);
 		break;
 	case rShop:
 		global.Interface.Camera.set_shader(false);

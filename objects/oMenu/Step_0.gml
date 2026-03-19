@@ -11,7 +11,7 @@ if (active && !c_box.active && global.b_press) {
 if (c_box.active && global.a_press) {
 	var selection = c_box.cursor;
 	c_box.deactivate();
-	if (selection == 4) {
+	if (selection == last) {
 		instance_destroy(c_box);
 		instance_destroy(p_cur);
 		instance_destroy();

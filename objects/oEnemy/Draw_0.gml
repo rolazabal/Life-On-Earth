@@ -5,8 +5,14 @@ draw_set_font(fDebug);
 draw_text(x, y - 16, string(id) + ", " + string(spawner));
 draw_text(x, y - 8, string(state));
 */
+
 if (state == States.Idle) {
 	draw_sprite(sEnemy, 4, x, y);
+	exit;
+}
+
+if (state == States.Fade) {
+	draw_sprite_ext(sEnemy, img, x, y, 1, 1, 0, c_white, alarm[2] / fade_steps);
 	exit;
 }
 
@@ -31,6 +37,7 @@ if (alarm[1] >= 0) {
 
 }
 
+// hp bar
 if (hp != max_hp) {
 	draw_set_color(c_black);
 	draw_rectangle(x, y, x + hp_bar_width, y + 2, false);
@@ -38,5 +45,3 @@ if (hp != max_hp) {
 	var hp_bar_x = (hp / max_hp) * hp_bar_width;
 	draw_rectangle(x, y, x + hp_bar_x, y + 2, false);
 }
-
-//draw_rectangle(x + b_x, y + b_y, x + b_x + width, y + b_y + height, false);

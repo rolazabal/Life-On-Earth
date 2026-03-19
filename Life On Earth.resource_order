@@ -33,6 +33,7 @@
   ],
   "ResourceOrderSettings":[
     {"name":"fDebug","order":1,"path":"fonts/fDebug/fDebug.yy",},
+    {"name":"fTitle","order":2,"path":"fonts/fTitle/fTitle.yy",},
     {"name":"oBot","order":3,"path":"objects/oBot/oBot.yy",},
     {"name":"oBuildCursor","order":5,"path":"objects/oBuildCursor/oBuildCursor.yy",},
     {"name":"oBuildingShop","order":1,"path":"objects/oBuildingShop/oBuildingShop.yy",},
@@ -60,7 +61,6 @@
     {"name":"oSavePanel","order":2,"path":"objects/oSavePanel/oSavePanel.yy",},
     {"name":"oSceneBattery","order":5,"path":"objects/oSceneBattery/oSceneBattery.yy",},
     {"name":"oSceneChest","order":8,"path":"objects/oSceneChest/oSceneChest.yy",},
-    {"name":"oSceneDemoEnd","order":10,"path":"objects/oSceneDemoEnd/oSceneDemoEnd.yy",},
     {"name":"oSceneDemoStart","order":11,"path":"objects/oSceneDemoStart/oSceneDemoStart.yy",},
     {"name":"oSceneDialogue","order":7,"path":"objects/oSceneDialogue/oSceneDialogue.yy",},
     {"name":"oSceneGameover","order":9,"path":"objects/oSceneGameover/oSceneGameover.yy",},
@@ -154,6 +154,7 @@
     {"name":"sPlayerAttack","order":3,"path":"sprites/sPlayerAttack/sPlayerAttack.yy",},
     {"name":"sPlayerSpecial","order":5,"path":"sprites/sPlayerSpecial/sPlayerSpecial.yy",},
     {"name":"sPlayerWalkEast","order":4,"path":"sprites/sPlayerWalkEast/sPlayerWalkEast.yy",},
+    {"name":"sPlayerWalkNorth","order":6,"path":"sprites/sPlayerWalkNorth/sPlayerWalkNorth.yy",},
     {"name":"sPlayerWalkSouth","order":1,"path":"sprites/sPlayerWalkSouth/sPlayerWalkSouth.yy",},
     {"name":"sPlayerWalkWest","order":2,"path":"sprites/sPlayerWalkWest/sPlayerWalkWest.yy",},
     {"name":"sRock","order":5,"path":"sprites/sRock/sRock.yy",},

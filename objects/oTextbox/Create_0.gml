@@ -91,8 +91,8 @@ function format(text) {
 					t_arr[t_len - 1].spd += pause_spd;
 					break;
 				case "{":
-					color_key = string_char_at(text, ++ i);
-					col = base_color;
+					var color_key = string_char_at(text, ++ i);
+					var col = base_color;
 					switch (color_key) {
 						case "r":
 							col = c_red;

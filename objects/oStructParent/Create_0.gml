@@ -8,6 +8,8 @@ chest = noone;
 signs = [];
 sign_index = 0;
 
+safe = true;
+
 function set_chest() {
 	chest = instance_create_layer(0, 0, "Instances", oChest);	
 }
@@ -87,6 +89,11 @@ function initialize(recreate) {
 		}
 		stateful_obj[i].initialize();
 	}
+	
+	if (safe) {
+		return;
+	}
+	
 	instance_destroy();
 	
 }

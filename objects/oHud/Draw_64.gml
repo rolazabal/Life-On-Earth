@@ -12,6 +12,8 @@ draw_text(0, y1, clock.d_hour + ":" + clock.d_min + " " + clock.d_days[global.we
 
 switch(state) {
 	case States.Normal:
+		var text_width = string_width(hp_string);
+		draw_text(clock_width - text_width, y1, hp_string);
 		var bar = sHpBar;
 		var bar_width = sprite_get_width(bar);
 		for (var i = 1; i <= global.data.Player.max_hp; i ++) {
@@ -21,7 +23,6 @@ switch(state) {
 			}
 			draw_sprite(bar, img, clock_width + bar_width * i, y1);
 		}
-		draw_text(clock_width + bar_width * (global.data.Player.max_hp + 1), y1, "Timer: " + string(demo_timer));
 		break;
 	case States.Tip:
 		draw_text(clock_width, y1, text);

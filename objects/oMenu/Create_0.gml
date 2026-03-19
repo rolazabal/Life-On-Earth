@@ -1,8 +1,10 @@
 options = [
 	"Items",
 	"Treasure",
+	/*
 	"Settings",
 	"Save",
+	*/
 	"Exit"
 ];
 panels = [
@@ -10,8 +12,10 @@ panels = [
 	oTreasurePanel,
 	noone,
 	noone, //oSavePanel,
-	noone
+	//noone
 ];
+
+last = array_length(options) - 1;
 
 c_x1 = 0;
 c_y1 = 20;

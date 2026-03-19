@@ -1,3 +1,5 @@
+priority = PRIORITY.LOW;
+
 active = false;
 
 overlay = {

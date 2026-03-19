@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+priority = PRIORITY.MEDIUM;
+
 item = global.Items.batteries;
 dialogue = [];
 

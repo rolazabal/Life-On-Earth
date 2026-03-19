@@ -1,3 +1,3 @@
 function talk() {
-	scene_generic(oSceneShop, PRIORITY.HIGH);
+	scene_generic(oSceneShop);
 }

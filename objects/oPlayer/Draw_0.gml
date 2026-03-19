@@ -8,7 +8,7 @@ switch(anim_state) {
 				sprite_index = sPlayerWalkEast;
 				break;
 			case global.Directions.N:
-				sprite_index = sPlayerWalkSouth;
+				sprite_index = sPlayerWalkNorth;
 				break;
 			case global.Directions.NW:
 			case global.Directions.SW:

@@ -1,13 +1,13 @@
 title = "Items";
 x1 = 0;
 y1 = global.Interface.Hud.height;
-x2 = display_get_gui_width();
-y2 = display_get_gui_height();
+x2 = global.gWidth;
+y2 = global.gHeight;
 
 draw_set_font(fText);
 height = string_height("A");
 
-t_box_y = display_get_gui_height() * (2/3);
+t_box_y = y2 * (2/3);
 c_box = noone;
 t_box = noone;
 

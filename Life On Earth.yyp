@@ -57,6 +57,7 @@
   "resources":[
     {"id":{"name":"fDebug","path":"fonts/fDebug/fDebug.yy",},},
     {"id":{"name":"fText","path":"fonts/fText/fText.yy",},},
+    {"id":{"name":"fTitle","path":"fonts/fTitle/fTitle.yy",},},
     {"id":{"name":"oBatterySign","path":"objects/oBatterySign/oBatterySign.yy",},},
     {"id":{"name":"oBot","path":"objects/oBot/oBot.yy",},},
     {"id":{"name":"oBuildCursor","path":"objects/oBuildCursor/oBuildCursor.yy",},},
@@ -92,7 +93,6 @@
     {"id":{"name":"oSavePanel","path":"objects/oSavePanel/oSavePanel.yy",},},
     {"id":{"name":"oSceneBattery","path":"objects/oSceneBattery/oSceneBattery.yy",},},
     {"id":{"name":"oSceneChest","path":"objects/oSceneChest/oSceneChest.yy",},},
-    {"id":{"name":"oSceneDemoEnd","path":"objects/oSceneDemoEnd/oSceneDemoEnd.yy",},},
     {"id":{"name":"oSceneDemoStart","path":"objects/oSceneDemoStart/oSceneDemoStart.yy",},},
     {"id":{"name":"oSceneDialogue","path":"objects/oSceneDialogue/oSceneDialogue.yy",},},
     {"id":{"name":"oSceneGameover","path":"objects/oSceneGameover/oSceneGameover.yy",},},
@@ -202,6 +202,7 @@
     {"id":{"name":"sPlayerIdle","path":"sprites/sPlayerIdle/sPlayerIdle.yy",},},
     {"id":{"name":"sPlayerSpecial","path":"sprites/sPlayerSpecial/sPlayerSpecial.yy",},},
     {"id":{"name":"sPlayerWalkEast","path":"sprites/sPlayerWalkEast/sPlayerWalkEast.yy",},},
+    {"id":{"name":"sPlayerWalkNorth","path":"sprites/sPlayerWalkNorth/sPlayerWalkNorth.yy",},},
     {"id":{"name":"sPlayerWalkSouth","path":"sprites/sPlayerWalkSouth/sPlayerWalkSouth.yy",},},
     {"id":{"name":"sPlayerWalkWest","path":"sprites/sPlayerWalkWest/sPlayerWalkWest.yy",},},
     {"id":{"name":"sRock","path":"sprites/sRock/sRock.yy",},},
