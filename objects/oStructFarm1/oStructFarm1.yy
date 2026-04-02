@@ -1,19 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"oBatterySign",
+  "%Name":"oStructFarm1",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"oBatterySign",
+  "name":"oStructFarm1",
   "overriddenProperties":[],
   "parent":{
-    "name":"Town",
-    "path":"folders/Objects/Town.yy",
+    "name":"Structures",
+    "path":"folders/Objects/Desert/Structures.yy",
   },
   "parentObjectId":{
-    "name":"oSign",
-    "path":"objects/oSign/oSign.yy",
+    "name":"oStructParent",
+    "path":"objects/oStructParent/oStructParent.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sBattery",
-    "path":"sprites/sBattery/sBattery.yy",
+    "name":"sStructFarm1",
+    "path":"sprites/sStructFarm1/sStructFarm1.yy",
   },
   "spriteMaskId":null,
   "visible":false,

@@ -43,7 +43,8 @@ struct_range = [.5, .7];
 
 // structures
 base_structures = [
-	{index: oStruct1, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine, weight: 1, singleton: false, safe: false},
+	{index: oStructFarm1, weight: 1, singleton: false, safe: true}
 ];
 b_len = array_length(base_structures);
 
@@ -149,18 +150,16 @@ function generate() {
 		var type = array_pop(structs);
 		var inst = instance_create_layer(100, 100, "Instances", type.index);
 		with(inst) {
+			var width = sprite_get_width(sprite_index);
+			var height = sprite_get_height(sprite_index);
 			var s_x = random_range(0, r_width);
 			var s_y = random_range(0, r_height);
-			x = s_x;
-			y = s_y;
-			while(place_meeting(s_x, s_y, oCollisionBox)) {
+			while(collision_rectangle(s_x, s_y, s_x + width, s_y + height, oCollisionBox, false, false) != noone) {
 				s_x = random_range(0, r_width);
 				s_y = random_range(0, r_height);
-				x = s_x;
-				y = s_y;
 			}
-			x = round(x);
-			y = round(y);
+			x = round(s_x);
+			y = round(s_y);
 		}
 		inst.safe = type.safe;
 		inst.initialize(recreate);

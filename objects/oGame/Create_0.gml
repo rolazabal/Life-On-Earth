@@ -136,28 +136,6 @@ function handle_panels() {
 	}
 }
 
-function handle_bots() {
-	/*
-	var len = array_length(global.data.Cluster.bots);
-	for (var i = 0; i < len; i ++) {
-		var bot = global.data.Cluster.bots[i];
-		if (bot._id == -1) {
-			var inst = instance_create_layer(0, 0, "Instances", oBot);
-			inst.find_place();
-			inst.index = i;
-			global.data.Cluster.bots[i]._id = inst;
-			if (!bot.active) {
-				inst.disappear();
-			}
-		} else {
-			if (bot.active) {
-				bot._id.appear();	
-			}
-		}
-	}	
-	*/
-}
-
 function play_hourly_bgm() {
 	// change to just calculate index of current hour into 24 length array
 	var len = array_length(global.hourly_songs);

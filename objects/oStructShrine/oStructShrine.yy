@@ -1,21 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"oSceneBattery",
+  "%Name":"oStructShrine",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":64,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"oSceneBattery",
+  "name":"oStructShrine",
   "overriddenProperties":[],
   "parent":{
-    "name":"Cutscenes",
-    "path":"folders/Objects/Controllers/Cutscenes.yy",
+    "name":"Structures",
+    "path":"folders/Objects/Desert/Structures.yy",
   },
   "parentObjectId":{
-    "name":"oSceneParent",
-    "path":"objects/oSceneParent/oSceneParent.yy",
+    "name":"oStructParent",
+    "path":"objects/oStructParent/oStructParent.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -33,8 +31,11 @@
   "properties":[],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
-  "solid":false,
-  "spriteId":null,
+  "solid":true,
+  "spriteId":{
+    "name":"sStruct1",
+    "path":"sprites/sStruct1/sStruct1.yy",
+  },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

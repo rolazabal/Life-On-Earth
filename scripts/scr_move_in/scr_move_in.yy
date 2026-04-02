@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_move_in",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_move_in",
+  "parent":{
+    "name":"events",
+    "path":"folders/Scripts/events.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

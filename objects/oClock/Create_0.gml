@@ -105,7 +105,7 @@ function start_time_session() {
 	ts = date_current_datetime();
 	global.data.Time.i_timestamp = ts;
 	global.week_day = date_get_weekday(global.data.Time.i_timestamp);
-	global.data.Time.minutes = get_ts_minutes(global.data.Time.i_timestamp);
+	global.data.Time.minutes = 720;//get_ts_minutes(global.data.Time.i_timestamp);
 	update_time_display();
 	
 	// load save file
@@ -170,9 +170,18 @@ function process_milestones() {
 	}
 }
 
+function update_listeners() {
+	for (var i = 0; i < listen_len; i ++) {
+		with (listeners[i])	{
+			clock_update();	
+		}
+	}	
+}
+
 function add_listener(obj_index) {
 	array_push(listeners, obj_index);
 	listen_len ++;
 }
 
 //add_listener(oSolarPanel);
+add_listener(oBattery);

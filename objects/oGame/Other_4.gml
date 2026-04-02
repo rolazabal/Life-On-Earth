@@ -27,6 +27,9 @@ switch(room) {
 		global.Interface.Camera.set_shader(false);
 		scr_play_bgm(bgmTreasure);
 		break;
+	case rCemetery:
+		global.Interface.Camera.set_shader(true);
+		scr_play_bgm(bgmTown2);
 	default:
 		global.Interface.Camera.set_shader(true);
 }
