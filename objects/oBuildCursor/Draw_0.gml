@@ -1,9 +1,4 @@
-var alpha = 1;
-var col = c_white;
+var alpha = buildable ? 1 : .5;
+var col = buildable ? c_white : c_red;
 
-if (!buildable) {
-	var alpha = .5;	
-	var col = c_red;
-}
-
-draw_sprite_ext(sprite_index, 0, x, y, 1, 1, 0, col, alpha);
+draw_sprite_ext(sprite_index, img, x, y, 1, 1, 0, col, alpha);

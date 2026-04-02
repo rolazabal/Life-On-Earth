@@ -14,7 +14,7 @@ switch(state) {
 					var selection = c_box.cursor;
 					c_box.deactivate();
 					switch(options[selection]) {
-						case options[4]:
+						case options[opt_len - 1]:
 							ds_queue_enqueue(basura, c_box);
 							ds_queue_enqueue(basura, t_box);
 							c_box = noone;

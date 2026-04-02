@@ -32,9 +32,9 @@ function scr_define_items(){
 		},
 		breadcrumbs: {
 			name: "breadcrumbs",
-			cost: {rock: 20},
+			cost: {rock: 0},
 			description: "Find your way back home [desert use only].",
-			use_script: scr_use_batteries
+			use_script: scr_use_breadcrumbs
 		},
 	};
 }

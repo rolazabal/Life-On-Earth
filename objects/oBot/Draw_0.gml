@@ -1,26 +1,36 @@
-switch(dir) {
-	case global.Directions.E:
-		draw_sprite(sChar, 0, x, y);
+//draw_set_font(fDebug);
+//draw_set_color(c_white);
+//draw_text(x, y - 16, bot.name + " " + string(state));
+
+switch(state) {
+	case States.Appearing:
+		image_speed = 0;
+		image_alpha = 1 - (alarm[1] / fade_steps);	
 		break;
-	case global.Directions.NE:
-		draw_sprite(sChar, 1, x, y);
+	case States.Dissapearing:
+		image_speed = 0;
+		image_alpha = alarm[1] / fade_steps;
 		break;
-	case global.Directions.N:
-		draw_sprite(sChar, 2, x, y);
-		break;
-	case global.Directions.NW:
-		draw_sprite(sChar, 3, x, y);
-		break;
-	case global.Directions.W:
-		draw_sprite(sChar, 4, x, y);
-		break;
-	case global.Directions.SW:
-		draw_sprite(sChar, 5, x, y);
-		break;
-	case global.Directions.S:
-		draw_sprite(sChar, 6, x, y);
-		break;
-	case global.Directions.SE:
-		draw_sprite(sChar, 7, x, y);
-		break;
+	default:
+		image_alpha = 1;
+		image_speed = 0;
+		switch(dir) {
+			case global.Directions.SE:
+			case global.Directions.NE:
+			case global.Directions.E:
+				image_index = 0;
+				break;
+			case global.Directions.N:
+				image_index = 1;
+				break;
+			case global.Directions.SW:
+			case global.Directions.NW:
+			case global.Directions.W:
+				image_index = 2;
+				break;
+			case global.Directions.S:
+				image_index = 3;
+				break;
+		}
 }
+draw_self();

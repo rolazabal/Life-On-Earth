@@ -24,6 +24,8 @@ if (c_box.len > 0) {
 				c_box.cursor = (index == len - 1) ? index - 1 : index;
 				c_box.draw_i = start;
 			}
+		} else {
+			scr_play_sfx(sfxNegative);	
 		}
 	}
 }

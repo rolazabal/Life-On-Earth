@@ -1,32 +1,35 @@
 States = {
 	Select: 0,
-	Place: 2,
-	Built: 3,
-	End: 4,
-	Transition: 5,
+	Place: 1,
+	End: 2,
+	Transition: 3,
 };
 state = States.Select;
 
-info_width = 356;
+info_width = 128;
+draw_set_font(fText);
+line_height = string_height("A");
 
 c_x1 = 0;
-c_y1 = 20;
-c_x2 = display_get_gui_width() - info_width;
-c_y2 = display_get_gui_height();
+c_y1 = global.Interface.Hud.height;
+c_x2 = global.gWidth - info_width;
+c_y2 = global.textbox_y1;
 c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, ["back", "0", "1"]);
 
 built_text = "Thanks! ^It'll be ready tomorrow!";
 place_tip = "B: back, A: build here";
 
-t_x1 = 0;
-t_y1 = 0;
-t_x2 = 0;
-t_y2 = 0;
+t_x1 = global.textbox_x1;
+t_y1 = global.textbox_y1;
+t_x2 = global.textbox_x2;
+t_y2 = global.textbox_y2;
+t_box = noone;
 
 selected_type = 0;
 cursor = noone;
 
 function return_to_shop() {
+	global.Interface.Bots.show();
 	global.Interface.Camera.set_target(oPlayer);
 	global.Interface.Hud.display_hp();
 	instance_destroy(cursor);

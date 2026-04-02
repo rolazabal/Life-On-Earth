@@ -1,17 +1,17 @@
 if (room == rTown) {
 	state = States.Place;
-	instance_deactivate_object(oBot);
+	global.Interface.Bots.hide();
 	cursor = instance_create_layer(64, 64, "Instances", oBuildCursor);
-	cursor.type = selected_type;
-	cursor.initialize();
+	cursor.initialize(selected_type, 0);
 	global.Interface.Camera.set_target(cursor);
 	global.Interface.Hud.display_tip(place_tip);
 } else {
 	room_persistent = false;
-	c_box.activate();
-	if (state == States.Built) {
-		_delete();
+	if (state == States.End) {
+		ds_queue_enqueue(oShopMenu.basura, c_box);
+		t_box = scr_dialogue([[built_text, 2, 0]], false);
 	} else {
-		state = States.Select;
+		c_box.activate();
+		state = States.Select;	
 	}
 }

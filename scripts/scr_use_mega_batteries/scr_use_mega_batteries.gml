@@ -5,8 +5,6 @@ function scr_use_mega_batteries() {
 		scr_play_sfx(sfxPositive);
 		global.data.Player.hp = clamp(hp, 0, global.data.Player.max_hp);
 		return true;
-	} else {
-		scr_play_sfx(sfxNegative);
-		return false;
 	}
+	return false;
 }

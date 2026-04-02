@@ -1,0 +1,1 @@
+dialogue = [["{gHeadquarters for the treasurehunters guild.", 2, 0]];

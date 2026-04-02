@@ -1,3 +1,7 @@
+if (killed) {
+	exit;	
+}
+
 if (global.up_press) {
 	c_box.select(false);	
 }
@@ -12,13 +16,13 @@ if (c_box.active && global.a_press) {
 	var selection = c_box.cursor;
 	c_box.deactivate();
 	if (selection == last) {
-		instance_destroy(c_box);
 		instance_destroy(p_cur);
+		instance_destroy(c_box);
 		instance_destroy();
-	} else {
-		var _id = panels[selection];
-		if (_id != noone) {
-			new_panel(_id);	
-		}
+		exit;
+	}
+	var _id = panels[selection];
+	if (_id != noone) {
+		new_panel(_id);	
 	}
 }

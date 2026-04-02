@@ -32,7 +32,12 @@ switch(state) {
 		}
 		if (global.b_press) {
 			return_to_shop();
-			state = States.Transition;	
+			state = States.Transition;
+		}
+		break;
+	case States.End:
+		if (!instance_exists(t_box)) {
+			_delete();	
 		}
 		break;
 }

@@ -59,6 +59,7 @@ if (controllable) {
 				case oBatterySign:
 				case oDoor:
 				case oSign:
+				case oTomb:
 					inst.talk();
 					break;
 				case oSolarPanel:

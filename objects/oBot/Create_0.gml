@@ -1,7 +1,13 @@
-// state
-active = true;
+States = {
+	Active: 0,
+	Frozen: 1,
+	Dissapearing: 2,
+	Appearing: 3,
+};
+state = States.Active;
 
-index = 0;
+index = -1;
+bot = noone;
 
 // dialogue
 text_spd = 2;
@@ -69,7 +75,7 @@ patt = Patterns[$ list[round(random_range(0, array_length(list) - 1))]];
 distance = 0;
 
 function move_char(move_dir, move_spd, move_distance) {
-	if (!active) {
+	if (state != States.Active) {
 		return;	
 	}
 	dir = move_dir;
@@ -103,30 +109,46 @@ function apply_spd(s, d) {
 	return point_distance(0, 0, x_spd, y_spd);
 }
 
+fade_steps = 30;
+
 function disappear() {
-	//active = false;
-	instance_deactivate_object(self);
+	state = States.Dissapearing;
+	alarm[1] = fade_steps;
 }
 
-function appear() {
-	//active = false;
-	instance_activate_object(self);
+function appear(_type) {
+	bot = _type;
+	find_place();
+	state = States.Appearing;
+	alarm[1] = fade_steps;
 }
 
 function talk() {
+	if (state != States.Active) {
+		exit;	
+	}
 	var t_len = array_length(text);
 	var r_i = round(random_range(0, t_len - 1));
 	var dialogue = [[text[r_i], text_spd, round(random_range(0, 2))]];
 	if (r_i < 3) {
-		dialogue[0][0] += global.data.Cluster.bots[index].type.name + ".";
+		dialogue[0][0] += bot.name + ".";
 	}
 	scene_dialogue(dialogue, self);
 }
 
 function activate() {
-	active = true;	
+	state = States.Active;	
 }
 
 function deactivate() {
-	active = false;
+	state = States.Frozen;
+}
+
+function find_place() {
+	x = round(random_range(64, room_width - 64 * 2));
+	y = round(random_range(64, room_height - 64* 2));
+	while (collision_rectangle(x, y, x + 32, y + 32, oCollisionBox, false, true) != noone) {
+		x = round(random_range(64, room_width - 64 * 2));
+		y = round(random_range(64, room_height - 64* 2));
+	}
 }

@@ -1,8 +1,8 @@
 title = "Trade";
 x1 = 0;
-y1 = 54;
-x2 = display_get_gui_width();
-y2 = display_get_gui_height();
+y1 = global.Interface.Hud.height;
+x2 = global.gWidth;
+y2 = global.gHeight;
 
 trade_text = "Thank you!^ Hope you enjoy it.";
 deny_text = "Looks like you're short on materials.";
@@ -23,8 +23,8 @@ for (var i = 0; i < len; i ++) {
 	array_push(names, stock[i].name);	
 }
 
-t_box_y = display_get_gui_height() * .75;
-cost_box_width = 512;
+t_box_y = global.textbox_y1;
+cost_box_width = 128;
 c_box = scr_choice(x1, y1, x2 - cost_box_width, t_box_y, names);
 t_box = noone;
 update_desc();

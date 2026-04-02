@@ -1,0 +1,1 @@
+dialogue = [["{gWest - Lagoon.\n^South - ???.", 2, 0]];

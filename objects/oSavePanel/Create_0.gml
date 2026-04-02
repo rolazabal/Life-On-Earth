@@ -1,8 +1,8 @@
 title = "Save";
 x1 = 0;
-y1 = 64;
-x2 = display_get_gui_width();
-y2 = display_get_gui_height();
+y1 = global.Interface.Hud.height;
+x2 = global.gWidth;
+y2 = global.gHeight;
 
 draw_set_font(fText);
 height = string_height("A");
@@ -16,7 +16,7 @@ state = States.Select;
 
 options = ["Save and continue", "Save and quit"];
 
-t_box_y = display_get_gui_height() * .75;
+t_box_y = global.textbox_y1;
 c_box = noone;
 t_box = noone;
 

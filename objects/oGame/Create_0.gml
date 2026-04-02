@@ -28,22 +28,22 @@ function init_globals() {
 		},
 		Cluster: {
 			bots: [
-				{type: global.Bots.Skipp, active: false, _id: -1},
-				{type: global.Bots.Skipp, active: false, _id: -1},
-				{type: global.Bots.Skipp, active: false, _id: -1},
-				{type: global.Bots.Skipp, active: false, _id: -1},
-				{type: global.Bots.Skipp, active: false, _id: -1},
-				{type: global.Bots.Skipp, active: false, _id: -1},
+				{bot: global.Bots.Skipp, active: false},
+				{bot: global.Bots.Clancy, active: false},
+				{bot: global.Bots.Ismal, active: false},
+				{bot: global.Bots.Nigel, active: false},
+				{bot: global.Bots.Vikaros, active: false},
+				{bot: global.Bots.Bingbob, active: false},
 			],
 			condition: 0.50,
 			battery: {type: 0, charge: 500, max_charge: 1000},
 			next_panel_index: 2,
 			panels: [
 				{type: 0, active: true, efficiency: 50, _x: 192, _y: 576, _id: noone},
-				{type: 1, active: true, efficiency: 55, _x: 288, _y: 576, _id: noone},
+				{type: 0, active: true, efficiency: 55, _x: 288, _y: 576, _id: noone},
 			],
 			grave: [
-				global.Bots.Nigel, // fraus sibling
+				{bot: global.Bots.Fraus, day: 0, type: 0},
 			],
 		},
 		DayQueue: ds_priority_create(),
@@ -65,7 +65,7 @@ function init_globals() {
 		{song: bgmRondo, hour: 0},
 		{song: bgmHouse, hour: 5},
 		{song: bgmHarpy, hour: 10},
-		{song: bgmTreasure, hour: 12},
+		{song: bgmNova, hour: 12},
 		{song: bgmSunnyday, hour: 16},
 		{song: bgmAnthem, hour: 18},
 		{song: bgmFeedback, hour: 21},
@@ -100,6 +100,7 @@ function init_globals() {
 		Camera: noone,
 		Desert: instance_create_layer(0, 0, "Persistent", oDesert),
 		Hud: noone,
+		Bots: noone,
 	};
 	
 	// 0 - 1 of progress
@@ -108,8 +109,13 @@ function init_globals() {
 	// set by camera object create
 	global.gWidth = 0;
 	global.gHeight = 0;
-	
 	global.Interface.Camera = instance_create_layer(0, 0, "Persistent", oCamera);
+	
+	// textbox
+	global.textbox_x1 = 22;
+	global.textbox_y1 = global.gHeight * (3/5);
+	global.textbox_x2 = global.gWidth - 22;
+	global.textbox_y2 = global.gHeight - 22;
 	
 }
 
@@ -131,17 +137,13 @@ function handle_panels() {
 }
 
 function handle_bots() {
+	/*
 	var len = array_length(global.data.Cluster.bots);
 	for (var i = 0; i < len; i ++) {
 		var bot = global.data.Cluster.bots[i];
 		if (bot._id == -1) {
-			var _x = round(random_range(64, room_width - 64 * 2));
-			var _y = round(random_range(64, room_height - 64* 2));
-			while (collision_rectangle(_x, _y, _x + 32, _y + 32, oCollisionBox, false, true) != noone) {
-				_x = round(random_range(64, room_width - 64 * 2));
-				_y = round(random_range(64, room_height - 64* 2));
-			}
-			var inst = instance_create_layer(_x, _y, "Instances", oBot);
+			var inst = instance_create_layer(0, 0, "Instances", oBot);
+			inst.find_place();
 			inst.index = i;
 			global.data.Cluster.bots[i]._id = inst;
 			if (!bot.active) {
@@ -153,6 +155,7 @@ function handle_bots() {
 			}
 		}
 	}	
+	*/
 }
 
 function play_hourly_bgm() {
@@ -224,6 +227,7 @@ function create_solar_panel(_x, _y, type) {
 }
 
 function start_session() {
+	global.Interface.Bots = instance_create_layer(0, 0, "Persistent", oBots);
 	global.Interface.Clock.start_time_session();
 	global.Interface.Hud = instance_create_layer(0, 0, "Persistent", oHud);
 	room_goto_next();
@@ -238,4 +242,4 @@ function hurt_player(damage) {
 	}
 }
 
-demo_started = false;
+intro_sequence = false;

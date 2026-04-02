@@ -1,4 +1,6 @@
 function scr_populate_DayQueue() {
+	ds_priority_clear(global.data.DayQueue);
+	
 	var recurring_events = [
 		{
 			days: [0, 1, 2, 3, 4, 5, 6],
@@ -45,7 +47,8 @@ function scr_populate_DayQueue() {
 	
 	var bot_len = array_length(global.data.Cluster.bots);
 	for (var i = 0; i < bot_len; i ++) {
-		if (global.data.Cluster.bots[i].active == true) {
+		var entry = global.data.Cluster.bots[i];
+		if (entry.active == true) {
 			ds_priority_add(global.data.DayQueue,
 			{
 				_id: scr_bot_activity,

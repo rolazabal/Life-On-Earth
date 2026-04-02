@@ -51,10 +51,10 @@ other_structures = [
 	{index: oStruct3, weight: 1, singleton: true, safe: true},
 ];
 
-res_dict = [];
-struct_dict = [];
-struct_state = [];
-struct_state_index = -1;
+res_dict = []; // resources in spawn order
+struct_dict = []; // structures that can generate
+struct_state = []; // structure states in spawn order
+struct_state_index = -1; // index to spawned struct state
 
 function dict_get_structure(_ind) {
 	var index = struct_dict[_ind];
@@ -62,7 +62,6 @@ function dict_get_structure(_ind) {
 		return base_structures[index];
 	}
 	return other_structures[index - b_len];
-
 }
 
 function structure_get_area(struct) {
@@ -98,6 +97,12 @@ function generate() {
 	}
 	
 	random_set_seed(seed);
+	
+	var block = instance_create_layer(0, 2768, "Instances", oCollisionBox);
+	with (block) {
+		image_xscale = 6;
+		image_yscale = 6;
+	}
 	
 	// remove empty area
 	var r_width = room_width;
@@ -168,7 +173,7 @@ function generate() {
 		// roll resource type
 		var res_i = scr_random_index(res_prob);
 		var resource = resources[res_i];
-		// place resource in map
+		// place resource in room
 		var width = sprite_get_width(resource.type.sprite);
 		var height = sprite_get_height(resource.type.sprite);
 		var y_off = sprite_get_yoffset(resource.type.sprite);
@@ -195,6 +200,8 @@ function generate() {
 		res.index = k ++;
 		res.initialize();
 	}
+	
+	instance_destroy(block);
 	
 	// reset RNG
 	randomize();
@@ -253,6 +260,7 @@ function load() {
 	day = ini_read_real("Info", "day", -1);
 	seed = ini_read_real("Info", "seed", -1);
 
+	// load resources
 	var r_len = ini_read_real("Info", "res_no", 0);
 	if (global.data.Time.days_passed - day < 7 && seed != -1) {
 		for (var i = 0; i < r_len; i ++) {
@@ -260,6 +268,10 @@ function load() {
 			array_push(res_dict, val);
 		}
 	}
+	
+	// load structures
+	
+	// load structure states
 	
 	ini_close();
 }

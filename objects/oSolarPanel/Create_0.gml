@@ -22,6 +22,10 @@ function refresh() {
 }
 
 function repair() {
-	global.data.Cluster.panels[index].efficiency = 100;
+	//global.data.Cluster.panels[index].efficiency = 100;
 	refresh();
+}
+
+function clock_update() {
+	show_debug_message("clock update");
 }

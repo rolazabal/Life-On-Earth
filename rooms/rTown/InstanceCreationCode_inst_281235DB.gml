@@ -1,4 +1,4 @@
-target_x = 240;
-target_y = 256;
-target_room = rShop;
+target_x = 256;
+target_y = 320;
+target_room = rHQ;
 target_dir = global.Directions.N;

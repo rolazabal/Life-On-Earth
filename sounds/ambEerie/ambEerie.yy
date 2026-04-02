@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"ambEerie",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":2,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":2.7241724,
+  "exportDir":"",
+  "name":"ambEerie",
+  "parent":{
+    "name":"ambience",
+    "path":"folders/Audio/ambience.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"ambEerie.ogg",
+  "volume":1.0,
+}

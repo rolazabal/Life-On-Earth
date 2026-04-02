@@ -1,9 +1,8 @@
+if (!active) {
+	exit;	
+}
+
 switch(state) {
-	case States.Fade:
-		if (alarm[2] == -1) {
-			alarm[2] = fade_steps;	
-		}
-		break;
 	case States.Idle:
 		if (find_target() < detect_radius) {
 			//scr_play_sfx(sfxNegative);
@@ -24,7 +23,7 @@ switch(state) {
 			var inst = collision_rectangle(x + b_x, y + b_y, x + b_x + width, y + b_y + height, oPlayer, false, true);
 			if (inst != noone) {
 				inst.knockback(5, dir);
-				alarm[0] = cool_steps;
+				alarm[Alarms.Cooldown.index] = Alarms.Cooldown.steps;
 				state = States.Cooldown;	
 			}
 		}

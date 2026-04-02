@@ -16,7 +16,7 @@ d_days = [
 ];
 
 // time values
-minute_steps = 60 * 60; // minute length in steps
+minute_steps = 60;//60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
@@ -28,6 +28,9 @@ function update_time_display() {
 
 bot_drain_rate = 1;
 net_minute_charge = 0; // for display purpose
+
+listeners = [];
+listen_len = 0;
 
 function process_energy(minutes) {
 	minutes = clamp(minutes, 0, 24 * 60);
@@ -69,6 +72,7 @@ function process_energy(minutes) {
 	net_minute_charge = diff;
 }
 
+/*
 death_chance = 0.25;
 
 function process_bot_death() {
@@ -85,6 +89,7 @@ function process_bot_death() {
 		array_push(global.data.Cluster.grave, bot);
 	}
 }
+*/
 
 function process_events() {
 	while (ds_priority_find_priority(global.data.DayQueue, ds_priority_find_min(global.data.DayQueue)) < global.data.Time.minutes) {
@@ -137,17 +142,19 @@ function start_time_session() {
 	process_events();
 	
 	// allow passage of time
-	var stepsecond_offset = date_get_second(ts) * 60; // seconds into current minute in steps
+	var stepsecond_offset = 0;//date_get_second(ts) * 60; // seconds into current minute in steps
 	alarm[0] = minute_steps - stepsecond_offset;
 }
 
 function init_day(is_simulated) {
+	
 	// roll random for storm
 	
 	// execute milestone scripts
 	process_milestones();
 	// process bots
-	process_bot_death();
+	//process_bot_death();
+	global.Interface.Bots.death();
 	// end if simulated
 	if (is_simulated) {
 		return;	
@@ -162,3 +169,10 @@ function process_milestones() {
 		script_execute_ext(scr._id, scr.params);
 	}
 }
+
+function add_listener(obj_index) {
+	array_push(listeners, obj_index);
+	listen_len ++;
+}
+
+//add_listener(oSolarPanel);

@@ -16,6 +16,12 @@ if (room == rDesert && global.data.Time.minutes % 60 == 0) {
 	oGame.play_hourly_bgm();	
 }
 
-alarm[0] = minute_steps;
-
 global.day_progress = global.data.Time.minutes / day_mins;
+
+for (var i = 0; i < listen_len; i ++) {
+	with (listeners[i])	{
+		clock_update();	
+	}
+}
+
+alarm[0] = minute_steps;

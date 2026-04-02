@@ -16,6 +16,7 @@ goodbyes = [
 options = [
 	"Trade",
 	"Build",
+	"Move",
 	"Repair",
 	"Upgrade",
 	"Bye!"
@@ -23,21 +24,25 @@ options = [
 panels = [
 	oTradePanel,
 	oBuildPanel,
+	oMovePanel,
+	oRepairPanel,
 	noone,
 	noone,
-	noone
 ];
+opt_len = array_length(options);
 
-t_x1 = 0;
-t_y1 = display_get_gui_height() / 2 + 96;
-t_x2 = display_get_gui_width() - 96 * 4;
-t_y2 = t_y1 * 2;
+choice_width = 96;
+
+t_x1 = global.textbox_x1;
+t_y1 = global.textbox_y1;
+t_x2 = global.textbox_x2 - choice_width;
+t_y2 = global.textbox_y2;
 
 t_box = scr_text(t_x1, t_y1, t_x2, t_y2, text_spd, greetings[0], text_effect);
 
 c_x1 = t_x2;
 c_y1 = t_y1;
-c_x2 = display_get_gui_width();
+c_x2 = t_x2 + choice_width;
 c_y2 = t_y2;
 
 c_box = noone;

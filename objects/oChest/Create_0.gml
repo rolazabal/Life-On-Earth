@@ -3,10 +3,10 @@ event_inherited();
 loot = [];
 l_len = 0;
 
-function add_loot(item, weight) {
+function add_loot(item, probability) {
 	var prob_item = {
 		item: item,
-		weight: weight
+		weight: probability
 	}
 	array_push(loot, prob_item);
 }

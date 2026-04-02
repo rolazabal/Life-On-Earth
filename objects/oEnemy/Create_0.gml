@@ -39,6 +39,14 @@ fade_steps = 30;
 
 hp_bar_width = sprite_get_width(sEnemy);
 
+active = true;
+
+Alarms = {
+	Cooldown: {index: 0, steps: 60, store: -1},
+	Knockback: {index: 1, steps: 15, store: -1},
+	Despawn: {index: 2, steps: 30, store: -1}
+};
+
 function find_target() {
 	if (instance_exists(oPlayer)) {
 		t_x = oPlayer.x;
@@ -65,19 +73,20 @@ function apply_spd(_spd, _dir) {
 }
 
 function knockback(_spd, _dir) {
-	if (alarm[1] >= 0) {
+	if (alarm[Alarms.Knockback.index] > -1) {
 		return;
 	}
 	scr_play_sfx(sfxHitMetal);
 	kb_dir = _dir;
 	kb_spd = _spd * 1.5;
 	hp --;
-	alarm[1] = kb_steps;
+	alarm[Alarms.Knockback.index] = Alarms.Knockback.steps;
 	state = States.KB;
 }
 
 function despawn() {
 	spawner.enemy = noone;
+	alarm[Alarms.Despawn.index] = Alarms.Despawn.steps;	
 	state = States.Fade;
 }
 
@@ -89,4 +98,18 @@ function defeat() {
 		instance_create_layer(x, y, "Instances", oMaterialMetal);	
 	}
 	instance_destroy();
+}
+
+function activate() {
+	active = true;
+	alarm[Alarms.Cooldown.index] = Alarms.Cooldown.store;
+	alarm[Alarms.Knockback.index] = Alarms.Knockback.store;
+	alarm[Alarms.Despawn.index] = Alarms.Despawn.store;
+}
+
+function deactivate() {
+	active = false;
+	Alarms.Cooldown.store = alarm[Alarms.Cooldown.index];
+	Alarms.Knockback.store = alarm[Alarms.Knockback.index];
+	Alarms.Despawn.store = alarm[Alarms.Despawn.index];
 }

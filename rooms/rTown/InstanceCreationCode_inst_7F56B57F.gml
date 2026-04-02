@@ -1,1 +1,1 @@
-dialogue = [["{gNorth - Burial site.\n^East - Desert.", 2, 0]];
+dialogue = [["{gNorth - Cemetery.\n^East - Desert.", 2, 0]];
