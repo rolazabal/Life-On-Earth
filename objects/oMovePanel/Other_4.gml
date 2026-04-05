@@ -5,6 +5,8 @@ if (room == rTown) {
 	global.Interface.Camera.find_target();
 	global.Interface.Hud.display_tip(select_tip);
 } else {
+	global.Interface.Camera.set_target(oPlayer);
+	global.Interface.Camera.find_target();
 	room_persistent = false;
 	_delete();
 }

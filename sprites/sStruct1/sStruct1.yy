@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Structure Masks",
-    "path":"folders/Sprites/Structure Masks.yy",
+    "name":"Structure masks",
+    "path":"folders/Sprites/Structure masks.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

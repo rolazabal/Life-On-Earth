@@ -44,7 +44,7 @@ struct_range = [.5, .7];
 // structures
 base_structures = [
 	{index: oStructShrine, weight: 1, singleton: false, safe: false},
-	{index: oStructFarm1, weight: 1, singleton: false, safe: true}
+	{index: oStructFarm1, weight: 1, singleton: true, safe: true}
 ];
 b_len = array_length(base_structures);
 

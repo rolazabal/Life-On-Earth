@@ -6,7 +6,7 @@ function scr_populate_Milestones() {
 		},
 		{
 			day: round(random_range(10, 20)),
-			_script: {_id: scr_move_in}
+			_script: {_id: scr_move_in, params: []}
 		},
 	];
 	

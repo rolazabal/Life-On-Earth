@@ -229,3 +229,22 @@ function do_special_attack() {
 			break;
 	}
 }
+
+function process_hits(hit_box) {
+	var _list = ds_list_create();
+	var _x = x + hit_box.x_off;
+	var _y = y + hit_box.y_off;
+	var _num = collision_rectangle_list(_x, _y, _x + hit_box.width, _y + hit_box.height, oCollisionBox, false, true, _list, false);
+	for (var i = 0; i < _num; i ++) {
+		var inst = _list[| i];
+		switch(inst.object_index) {
+			case oResource:
+				inst.hit();
+				break;
+			case oEnemy:
+				inst.knockback(5, dir);
+				break;
+		}
+	}
+	ds_list_destroy(_list);
+}

@@ -7,6 +7,8 @@ display_set_gui_size(view_w, view_h);
 surface_resize(application_surface, view_w, view_h);
 window_set_size(1068, 768);
 
+target_inst = noone;
+
 margin = 128;
 c_w = view_w + margin * 2;
 c_h = view_h + margin * 2;
@@ -15,6 +17,9 @@ render_queue = ds_priority_create();
 
 culling = true;
 outside = false;
+
+x_off = 0;
+y_off = 0;
 
 function set_shader(_bool) {
 	outside = _bool;
@@ -30,18 +35,22 @@ function enable_culling() {
 	culling = true;	
 }
 
-target_inst = oPlayer;
-
 function set_target(inst) {
+	if (!instance_exists(inst)) {
+		return;	
+	}
 	target_inst = inst;
+	var sprite = inst.sprite_index;
+	x_off = sprite_get_width(sprite) / 2;
+	y_off = sprite_get_height(sprite) / 2;
 }
 
 function find_target() {
 	if (!instance_exists(target_inst)) {
 		return;	
 	}
-	x = target_inst.x;
-	y = target_inst.y;
+	x = target_inst.x + x_off;
+	y = target_inst.y + y_off;
 }
 
 adv = 0.35;
@@ -50,6 +59,6 @@ function update_pos() {
 	if (!instance_exists(target_inst)) {
 		return;	
 	}
-	x = lerp(x, target_inst.x, adv);
-	y = lerp(y, target_inst.y, adv);
+	x = lerp(x, target_inst.x + x_off, adv);
+	y = lerp(y, target_inst.y + y_off, adv);
 }

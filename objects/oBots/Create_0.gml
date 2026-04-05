@@ -5,6 +5,8 @@ update_queue = ds_queue_create();
 
 show_bots = true;
 
+move_in_queue = ds_queue_create();
+
 function create_instance(_name) {
 	var instance = {
 		name: _name,
@@ -16,9 +18,6 @@ function create_instance(_name) {
 }
 
 function process_updates() {
-	if (!show_bots || global.active_cutscene != noone || room != rTown) {
-		return;
-	}
 	while(!ds_queue_empty(update_queue)) {
 		var update = ds_queue_dequeue(update_queue);
 		var index = get_index(instances, update.name);
@@ -61,7 +60,7 @@ function get_index(array, name) {
 	var i = 0;
 	while (i < len) {
 		var cur = array[i];
-		if ((struct_exists(cur, "_id") && cur.name == name) || (!struct_exists(cur, "_id") && cur.bot.name == name)) {
+		if ((struct_exists(cur, "name") && cur.name == name) || (!struct_exists(cur, "name") && cur.bot.name == name)) {
 			ret = i;
 			break;
 		}
@@ -90,7 +89,7 @@ function hide() {
 	}
 }
 
-death_chance = .25;
+death_chance = .02;
 
 function death() {
 	// check if there are bots
@@ -118,6 +117,63 @@ function death() {
 	array_push(global.data.Cluster.grave, grave);
 }
 
-function add_bots(number) {
-	
+function move_in() {
+	var number = array_length(global.data.Cluster.bots) + array_length(global.data.Cluster.grave);
+	if (MAX_POPULATION < number) {
+		return;	
+	}
+	// select bots at random
+	var count = round(random_range(1, 4));
+	var selected = [];
+	var names = struct_get_names(global.Bots);
+	var len = array_length(names);
+	var max_tries = 3;
+	var tries = max_tries;
+	while (count > 0 && tries > 0) {
+		var r = round(random_range(0, len - 1));
+		var bot = global.Bots[$ names[r]];
+		if (!bot.seen) {
+			tries = max_tries;
+			array_push(selected, bot.name);
+			count --;
+		} else {
+			tries --;	
+		}
+	}
+	// add selected bots
+	len = array_length(selected);
+	if (len < 1) {
+		return;	
+	}
+	for (var i = 0; i < len; i ++) {
+		var _bot =  global.Bots[$ selected[i]];
+		_bot.seen = true;
+		var entry = {
+			bot: _bot,
+			active: false
+		};
+		array_push(global.data.Cluster.bots, entry);
+	}
+	// queue cutscene
+	ds_queue_enqueue(move_in_queue, selected);
 }
+
+function save() {
+	// save queued move ins
+}
+
+function load() {
+	// load saved move ins	
+}
+
+function register_bots() {
+	var proc = function(array) {
+		var len = array_length(array);
+		for (var i = 0; i < len; i ++) {
+			var bot = array[i].bot;
+			global.Bots[$ bot.name].seen = true;
+		}
+	};
+}
+
+register_bots();

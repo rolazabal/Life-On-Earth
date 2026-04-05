@@ -4,6 +4,7 @@ switch(room) {
 		scr_play_bgm(bgmTitle);
 		break;
 	case rTown:
+		global.Interface.Camera.set_target(oPlayer);
 		global.Interface.Camera.disable_culling();
 		global.Interface.Camera.set_shader(true);
 		scr_play_bgm(bgmTown);

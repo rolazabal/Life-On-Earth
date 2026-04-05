@@ -22,9 +22,9 @@ function init_globals() {
 			sfx: true,
 		},
 		Resources: {
-			rock: 0,
-			metal: 0,
-			plastic: 0,
+			rock: 100,
+			metal: 100,
+			plastic: 100,
 		},
 		Cluster: {
 			bots: [
@@ -53,6 +53,7 @@ function init_globals() {
 			open: false,
 		},
 		Progress: {
+			has_sword: false,
 			treasure1_struct: false,
 			treasure1_collected: false,
 		}
@@ -63,12 +64,11 @@ function init_globals() {
 	global.cur_bgm = -1;
 	global.hourly_songs = [
 		{song: bgmRondo, hour: 0},
-		{song: bgmHouse, hour: 5},
-		{song: bgmHarpy, hour: 10},
-		{song: bgmNova, hour: 12},
-		{song: bgmSunnyday, hour: 16},
-		{song: bgmAnthem, hour: 18},
-		{song: bgmFeedback, hour: 21},
+		{song: bgmHarpy, hour: 4},
+		{song: bgmNova, hour: 8},
+		{song: bgmSunnyday, hour: 12},
+		{song: bgmAnthem, hour: 16},
+		{song: bgmFeedback, hour: 20},
 	];
 	
 	global.Directions = {

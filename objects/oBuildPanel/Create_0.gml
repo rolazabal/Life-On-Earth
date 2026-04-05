@@ -14,7 +14,7 @@ c_x1 = 0;
 c_y1 = global.Interface.Hud.height;
 c_x2 = global.gWidth - info_width;
 c_y2 = global.textbox_y1;
-c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, ["back", "0", "1"]);
+c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, ["back", "Panel level 1", "Panel level 2", "Panel level 3", "Panel level 4"]);
 
 built_text = "Thanks! ^It'll be ready tomorrow!";
 place_tip = "B: back, A: build here";
@@ -30,7 +30,6 @@ cursor = noone;
 
 function return_to_shop() {
 	global.Interface.Bots.show();
-	global.Interface.Camera.set_target(oPlayer);
 	global.Interface.Hud.display_hp();
 	instance_destroy(cursor);
 	room_goto(rWorkshop);

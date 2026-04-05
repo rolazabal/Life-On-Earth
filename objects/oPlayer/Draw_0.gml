@@ -39,15 +39,15 @@ switch(anim_state) {
 				image_index = 0;
 				break;
 			case global.Directions.N:
-				image_index = 2;
+				image_index = 1;
 				break;
 			case global.Directions.NW:
 			case global.Directions.SW:
 			case global.Directions.W:
-				image_index = 4;
+				image_index = 2;
 				break;
 			case global.Directions.S:
-				image_index = 6;
+				image_index = 3;
 				break;
 		}
 		break;

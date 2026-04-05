@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_set_data",
   "parent":{
-    "name":"events",
-    "path":"folders/Scripts/events.yy",
+    "name":"day events",
+    "path":"folders/Scripts/events/day events.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_move_in",
   "parent":{
-    "name":"events",
-    "path":"folders/Scripts/events.yy",
+    "name":"milestones",
+    "path":"folders/Scripts/events/milestones.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

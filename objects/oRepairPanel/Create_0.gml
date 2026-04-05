@@ -26,6 +26,9 @@ t_box = noone;
 
 cost = noone;
 
+info_width = 128;
+info_x = global.gWidth - info_width;
+
 function fetch_active_panels() {
 	panels = [];
 	var len = array_length(global.data.Cluster.panels);
@@ -41,7 +44,6 @@ function fetch_active_panels() {
 function return_to_shop() {
 	state = States.Transition;
 	global.Interface.Bots.show();
-	global.Interface.Camera.set_target(oPlayer);
 	global.Interface.Hud.display_hp();
 	room_goto(rWorkshop);
 }

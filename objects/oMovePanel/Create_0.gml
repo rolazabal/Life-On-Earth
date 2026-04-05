@@ -38,7 +38,6 @@ function fetch_active_panels() {
 function return_to_shop() {
 	state = States.Transition;
 	global.Interface.Bots.show();
-	global.Interface.Camera.set_target(oPlayer);
 	global.Interface.Hud.display_hp();
 	room_goto(rWorkshop);
 }

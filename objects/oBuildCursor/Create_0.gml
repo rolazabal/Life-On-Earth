@@ -2,8 +2,8 @@ snap = 32;
 buildable = false;
 //type = 0;
 
-x_lim = 480;
-y_lim = 672;
+x_lim = 416;
+y_lim = 576;
 
 img = 0;
 

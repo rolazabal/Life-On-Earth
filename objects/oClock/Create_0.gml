@@ -16,7 +16,7 @@ d_days = [
 ];
 
 // time values
-minute_steps = 60;//60 * 60; // minute length in steps
+minute_steps = 5;//60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
@@ -26,7 +26,7 @@ function update_time_display() {
 	d_hour = string((global.data.Time.minutes - d_min) / 60);
 }
 
-bot_drain_rate = 1;
+bot_drain_rate = 3;
 net_minute_charge = 0; // for display purpose
 
 listeners = [];
@@ -71,25 +71,6 @@ function process_energy(minutes) {
 	global.data.Cluster.battery.charge = new_charge;
 	net_minute_charge = diff;
 }
-
-/*
-death_chance = 0.25;
-
-function process_bot_death() {
-	var death_threshold = global.data.Cluster.battery.max_charge * .10;
-	if (global.data.Cluster.battery.charge > death_threshold) {
-		return;	
-	}
-	var bot_len = array_length(global.data.Cluster.bots);
-	var rng = random_range(0, 1);
-	if (rng < death_chance) {
-		rng = round(random_range(0, bot_len - 1));
-		var bot = global.data.Cluster.bots[rng];
-		array_delete(global.data.Cluster.bots, rng, 1);
-		array_push(global.data.Cluster.grave, bot);
-	}
-}
-*/
 
 function process_events() {
 	while (ds_priority_find_priority(global.data.DayQueue, ds_priority_find_min(global.data.DayQueue)) < global.data.Time.minutes) {
@@ -153,7 +134,6 @@ function init_day(is_simulated) {
 	// execute milestone scripts
 	process_milestones();
 	// process bots
-	//process_bot_death();
 	global.Interface.Bots.death();
 	// end if simulated
 	if (is_simulated) {

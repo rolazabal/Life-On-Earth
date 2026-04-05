@@ -1,5 +1,5 @@
 ref = noone;
-dialogue = [["Oops.", 2, 0]];
+dialogue = [["Super secret message.", 2, 0]];
 
 image_speed = 0;
 
