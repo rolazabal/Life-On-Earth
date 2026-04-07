@@ -18,11 +18,11 @@ if (c_box.active) {
 				array_push(global.data.Inventory, item);
 				scr_play_sfx(sfxPositive);
 				ds_queue_enqueue(oShopMenu.basura, t_box);
-				t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, 1, trade_text, 0);
+				t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, 1, trade_text, 0, false);
 			} else {
 				scr_play_sfx(sfxNegative);
 				ds_queue_enqueue(oShopMenu.basura, t_box);
-				t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, 1, deny_text, 0);		
+				t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, 1, deny_text, 0, false);		
 			}
 		}
 	}

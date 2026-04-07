@@ -11,6 +11,14 @@ function scr_populate_DayQueue() {
 			}
 		},
 		{
+			days: [0, 1, 2, 3, 4, 5, 6],
+			time: 10 * 60,
+			_script: {
+				_id: scr_set_data,
+				params: ["Shop", "house_open", true]
+			}
+		},
+		{
 			days: [1, 2, 3, 4, 5],
 			time: 22 * 60,
 			_script: {
@@ -19,11 +27,27 @@ function scr_populate_DayQueue() {
 			}
 		},
 		{
+			days: [1, 2, 3, 4, 5],
+			time: 23 * 60,
+			_script: {
+				_id: scr_set_data,
+				params: ["Shop", "house_open", false]
+			}
+		},
+		{
 			days: [0, 6],
 			time: 20 * 60,
 			_script: {
 				_id: scr_set_data,
 				params: ["Shop", "open", false]
+			}
+		},
+		{
+			days: [1, 2, 3, 4, 5],
+			time: 21 * 60,
+			_script: {
+				_id: scr_set_data,
+				params: ["Shop", "house_open", false]
 			}
 		},
 	];

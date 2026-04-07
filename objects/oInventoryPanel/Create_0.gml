@@ -33,6 +33,6 @@ function update_desc() {
 	var i_len = array_length(global.data.Inventory);
 	if (i_len > 0) {
 		var desc = global.data.Inventory[c_box.cursor].description;
-		t_box = scr_text(x1, t_box_y, x2, y2, 1, desc, 0);
+		t_box = scr_text(x1, t_box_y, x2, y2, 1, desc, 0, true);
 	}
 }

@@ -162,6 +162,3 @@ function add_listener(obj_index) {
 	array_push(listeners, obj_index);
 	listen_len ++;
 }
-
-//add_listener(oSolarPanel);
-add_listener(oBattery);

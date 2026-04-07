@@ -50,26 +50,14 @@ text = [
 // movement
 dir = global.Directions.S;
 subp = 16;
-Speeds = {
-	Creep: 1 * 16,
-	Walk: 2 * 16,
-	Run: 4 * 16
-};
-spd = Speeds.Walk;
+
 x_spd = 0;
 y_spd = 0;
 x_subspd = 0;
 y_subspd = 0;
 
-// movement patterns
-Patterns = {
-	Lazy: {spd: Speeds.Creep, d_range: [32, 64], t_range: [2, 4]},
-	Explorer: {spd: Speeds.Walk, d_range: [96, 455], t_range: [5, 8]},
-	Coffee: {spd: Speeds.Run, d_range: [10, 16], t_range: [0.2, 2]},
-	Still: {spd: Speeds.Creep, d_range: [2, 16], t_range: [4, 8]}
-};
-var list = struct_get_names(Patterns);
-patt = Patterns[$ list[round(random_range(0, array_length(list) - 1))]];
+spd = 0;
+patt = noone;
 
 // distance counter
 distance = 0;
@@ -82,8 +70,6 @@ function move_char(move_dir, move_spd, move_distance) {
 	spd = move_spd;
 	distance = move_distance;
 }
-
-alarm[0] = round(random_range(patt.t_range[0] * 60, patt.t_range[1] * 60));
 
 function apply_spd(s, d) {
 	x_tot = round(lengthdir_x(s, d)) + x_subspd;
@@ -118,9 +104,12 @@ function disappear() {
 
 function appear(_type) {
 	bot = _type;
+	patt = bot.walk_pattern;
+	spd = patt.spd;
 	find_place();
 	state = States.Appearing;
 	alarm[1] = fade_steps;
+	alarm[0] = round(random_range(patt.t_range[0] * 60, patt.t_range[1] * 60));
 }
 
 function talk() {

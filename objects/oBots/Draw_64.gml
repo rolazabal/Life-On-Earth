@@ -1,3 +1,5 @@
+exit;
+
 if (room != rTown) {
 	exit;	
 }

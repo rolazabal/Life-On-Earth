@@ -116,7 +116,7 @@ function knockback(_spd, _dir) {
 	oGame.hurt_player(1);
 	controllable = false;
 	anim_state = AnimStates.HURT;
-	scr_play_sfx(sfxNegative);
+	scr_play_sfx(sfxHurt);
 }
 
 // animation states

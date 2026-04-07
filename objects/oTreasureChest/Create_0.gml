@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-prog = global.data.Progress;
+t_index = 0;
 
 function open() {
 	var state = get_state();
@@ -11,10 +11,9 @@ function open() {
 	}
 	set_state(true);
 	image_index = !state;
-	// progress variables
-	prog.treasure1_collected = true;
-	prog.treasure1_struct = false;
+	oGame.collect_treasure(t_index);
 	// treasure chest cutscene
-	scene_dialogue([["You found the {ywonderful treasure} inside!", 2, 0]], noone);
+	var treasure = global.Treasures[t_index];
+	scene_dialogue([["You found the " + treasure.name + "!", 2, 0]], noone);
 	scr_play_sfx(sfxPositive);
 }

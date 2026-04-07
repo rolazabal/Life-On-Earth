@@ -27,7 +27,7 @@ resources = [
 		type: {
 			sprite: sPlastic,
 			material: oMaterialPlastic,
-			sfx: sfxHitRock,
+			sfx: sfxHitPlastic,
 			max_hp: 5,
 			yeild: 2
 		},
@@ -38,12 +38,14 @@ res_prob = [.4, .2, .4];
 r_len = array_length(resources);
 
 // partition config
-empty_range = [.5, .6];
+empty_range = [.6, .7];
 struct_range = [.5, .7];
 
 // structures
 base_structures = [
-	{index: oStructShrine, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine1, weight: 2, singleton: false, safe: false},
+	{index: oStructShrine2, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine3, weight: 4, singleton: false, safe: false},
 	{index: oStructFarm1, weight: 1, singleton: true, safe: true}
 ];
 b_len = array_length(base_structures);

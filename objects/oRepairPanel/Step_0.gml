@@ -14,14 +14,13 @@ switch(state) {
 			state = States.Transaction;
 			var trans = oShopMenu.transaction(cost);
 			if (trans) {
-				scr_play_sfx(sfxPositive);
+				scr_play_sfx(sfxUpgrade);
 				panels[panel_index].efficiency = 100;
 				t_box = scr_dialogue([[transaction_text, 2, 0]], false);
 			} else {
 				scr_play_sfx(sfxNegative);
 				t_box = scr_dialogue([[transaction_fail_text, 2, 0]], false);
 			}
-			var panel = panels[panel_index];
 		}
 		break;
 	case States.Transaction:

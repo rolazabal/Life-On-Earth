@@ -4,6 +4,7 @@ function init_globals() {
 	scr_define_bots();
 	scr_define_panels();
 	scr_define_items();
+	scr_define_treasures();
 	
 	// save data object
 	global.data = {
@@ -51,11 +52,18 @@ function init_globals() {
 		Shop: {
 			accumulation: 0,
 			open: false,
+			house_open: true,
 		},
 		Progress: {
-			has_sword: false,
+			collected_treasures: [0, 1, 2],
+			has_sword: true,
 			treasure1_struct: false,
-			treasure1_collected: false,
+			treasure2_struct: false,
+			treasure3_struct: false,
+			treasure4_struct: false,
+			treasure5_struct: false,
+			treasure6_struct: false,
+			treasure7_struct: false,
 		}
 	};
 	
@@ -204,6 +212,24 @@ function create_solar_panel(_x, _y, type) {
 	ds_priority_add(global.data.Milestones, milestone, global.data.Time.days_passed + 1);
 }
 
+function upgrade_solar_panel(index) {
+	var panel = global.data.Cluster.panels[index];
+	if (panel.type > 2) {
+		return;	
+	}
+	panel.type += 1;
+	panel.active = false;
+	panel.efficiency = 100;
+	if (instance_exists(panel._id)) {
+		panel._id.refresh();	
+	}
+	var milestone = {
+		_id: scr_activate_panel,
+		params: [index]
+	};
+	ds_priority_add(global.data.Milestones, milestone, global.data.Time.days_passed + 1);
+}
+
 function start_session() {
 	global.Interface.Bots = instance_create_layer(0, 0, "Persistent", oBots);
 	global.Interface.Clock.start_time_session();
@@ -218,6 +244,31 @@ function hurt_player(damage) {
 	if (global.data.Player.hp < 1) {
 		scene_generic(oSceneGameover);	
 	}
+}
+
+function collect_treasure(index) {
+	var treasure = global.Treasures[index];
+	if (treasure.collected) {
+		return;	
+	}
+	treasure.collected = true;
+	array_push(global.data.Progress.collected_treasures, index);
+}
+
+function toggle_bgm() {
+	global.data.Settings.bgm = !global.data.Settings.bgm;
+	if (global.data.Settings.bgm) {
+		if (global.cur_bgm == -1) {
+			return;
+		}
+		audio_play_sound(global.cur_bgm, 2, true);
+		return;
+	}
+	audio_stop_sound(global.cur_bgm);
+}
+
+function toggle_sfx() {
+	global.data.Settings.sfx = !global.data.Settings.sfx;
 }
 
 intro_sequence = false;

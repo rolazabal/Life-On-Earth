@@ -3,9 +3,11 @@ if (global.active_cutscene == noone) {
 		// process bgm queue
 		while (!ds_queue_empty(global.bgm_queue)) {
 			var song = ds_queue_dequeue(global.bgm_queue);
-			if (ds_queue_empty(global.bgm_queue) && global.data.Settings.bgm && !audio_is_playing(song)) {
-				audio_stop_sound(global.cur_bgm);
-				audio_play_sound(song, 2, true);
+			if (ds_queue_empty(global.bgm_queue) && !audio_is_playing(song)) {
+				if (global.data.Settings.bgm) {
+					audio_stop_sound(global.cur_bgm);
+					audio_play_sound(song, 2, true);
+				}
 				global.cur_bgm = song;
 			}
 		}

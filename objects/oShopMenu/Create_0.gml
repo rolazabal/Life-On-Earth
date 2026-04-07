@@ -26,7 +26,7 @@ panels = [
 	oBuildPanel,
 	oMovePanel,
 	oRepairPanel,
-	noone,
+	oUpgradePanel,
 	noone,
 ];
 opt_len = array_length(options);

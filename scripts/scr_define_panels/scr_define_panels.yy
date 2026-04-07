@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_define_panels",
   "parent":{
-    "name":"structs",
-    "path":"folders/Scripts/structs.yy",
+    "name":"define structs",
+    "path":"folders/Scripts/define structs.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

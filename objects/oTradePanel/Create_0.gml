@@ -43,5 +43,5 @@ function update_desc() {
 	if (c_box.cursor == 0) {
 		return;
 	}
-	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, 1, stock[c_box.cursor - 1].description, 0);
+	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, 1, stock[c_box.cursor - 1].description, 0, true);
 }

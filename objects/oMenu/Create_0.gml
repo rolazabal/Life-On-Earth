@@ -8,7 +8,7 @@ options = [
 panels = [
 	oInventoryPanel,
 	oTreasurePanel,
-	noone,
+	oSettingsPanel,
 	oSavePanel,
 	noone
 ];

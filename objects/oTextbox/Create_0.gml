@@ -22,6 +22,8 @@ Effects = {
 };
 effect = Effects.Shake;
 
+silent = false;
+
 function format(text) {
 	var input_len = string_length(text);
 	pause_spd = base_spd * 5;

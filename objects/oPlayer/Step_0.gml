@@ -42,6 +42,7 @@ if (controllable) {
 		for (var i = 0; i < _num; i ++) {
 			var inst = _list[| i];
 			switch(inst.object_index) {
+				case oSkipp:
 				case oBot:
 					inst.dir = point_direction(0, 0, -lengthdir_x(1, dir), -lengthdir_y(1, dir));
 				case oBattery:
