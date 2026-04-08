@@ -24,4 +24,4 @@ draw_rectangle(box_x, box_y, box_x + box_width, box_y + box_height, false);
 draw_set_color(c_white);
 draw_text(box_x, box_y, header_str);
 
-scr_draw_cost(box_x, box_y + header_height, cost, font);
+scr_draw_cost(box_x, box_y + header_height, cost, font, "Cost");

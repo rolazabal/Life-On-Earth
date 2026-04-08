@@ -62,11 +62,11 @@ function scr_save_game(){
 				var b_len = array_length(global.data.Cluster.bots);
 				ini_write_real(sections[i], "bot_no", b_len);
 				for (var j = 0; j < b_len; j ++) {
-					var bot = global.data.Cluster.bots[j];
+					var entry = global.data.Cluster.bots[j];
 					var section = "Bot_" + string(j);
-					ini_write_string(section, "name", bot.type.name);
+					ini_write_string(section, "name", entry.bot.name);
 					//ini_write_real(section, "type", bot.type);
-					//ini_write_real(section, "active", bot.active);
+					ini_write_real(section, "active", entry.active);
 				}
 				// battery
 				ini_write_real(sections[i], "batt_type", global.data.Cluster.battery.type);
@@ -83,6 +83,19 @@ function scr_save_game(){
 					ini_write_real(section, "active", p.active);
 					ini_write_real(section, "eff", p.efficiency);
 				}
+				// grave
+				var g_len = array_length(global.data.Cluster.grave);
+				ini_write_real(sections[i], "grave_no", g_len);
+				for (var j = 0; j < g_len; j ++) {
+					var g = global.data.Cluster.grave[j];
+					var section = "Grave_" + string(j);
+					ini_write_string(section, "name", g.bot.name);
+					ini_write_real(section, "type", g.type);
+					ini_write_real(section, "day", g.day);
+				}
+				break;
+			case "Progress":
+			
 				break;
 			default:
 				var keys = struct_get_names(global.data[$ sections[i]]);
@@ -95,5 +108,10 @@ function scr_save_game(){
 		}
 	}
 	ini_close();
-	oDesert.save();
+	
+	// desert
+	global.Interface.Desert.save();
+	
+	// move ins
+	global.Interface.Bots.save();
 }

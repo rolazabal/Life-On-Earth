@@ -5,6 +5,6 @@ if (global.down_press) {
 	c_box.select(true);
 }
 if (global.a_press) {
-	var index = c_box.cursor;
-	toggles[index]();
+	toggles[c_box.cursor]();
+	update_choices();
 }

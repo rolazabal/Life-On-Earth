@@ -2,7 +2,7 @@ States = {
 	Select: 0,
 	Place: 1,
 	End: 2,
-	Transition: 3,
+	Transition: 3
 };
 state = States.Select;
 
@@ -18,6 +18,7 @@ c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, ["back", "Panel level 1", "Panel leve
 
 built_text = "Thanks! ^It'll be ready tomorrow!";
 place_tip = "B: back, A: build here";
+deny_text = "Looks like you're short on materials.";
 
 t_x1 = global.textbox_x1;
 t_y1 = global.textbox_y1;

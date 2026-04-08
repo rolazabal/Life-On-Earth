@@ -89,7 +89,7 @@ function hide() {
 	}
 }
 
-death_chance = .02;
+death_chance = .2;
 
 function death() {
 	// check if there are bots
@@ -111,8 +111,8 @@ function death() {
 	array_delete(global.data.Cluster.bots, r, 1);
 	var grave = {
 		bot: _bot,
-		day: global.data.Time.days_passed,
-		type: round(random_range(0, sprite_get_number(sTomb) - 1))
+		type: round(random_range(0, sprite_get_number(sTomb) - 1)),
+		day: global.data.Time.days_passed
 	};
 	array_push(global.data.Cluster.grave, grave);
 }
@@ -163,6 +163,8 @@ function save() {
 }
 
 function load() {
+	// register bots
+	register_bots();
 	// load saved move ins	
 }
 
@@ -174,6 +176,6 @@ function register_bots() {
 			global.Bots[$ bot.name].seen = true;
 		}
 	};
+	proc(global.data.Cluster.bots);
+	proc(global.data.Cluster.grave);
 }
-
-register_bots();

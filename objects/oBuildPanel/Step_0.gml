@@ -1,5 +1,18 @@
 switch(state) {
 	case States.Select:
+		if (instance_exists(t_box)) {
+			if (t_box.complete) {
+				if (global.a_press) {
+					ds_queue_enqueue(oShopMenu.basura, t_box);
+					c_box.activate();
+				}
+			} else {
+				if (global.b_press) {
+					t_box.skip();	
+				}
+			}
+			exit;
+		}
 		if (global.down_press) {
 			c_box.select(true);
 		}
@@ -10,11 +23,18 @@ switch(state) {
 			if (c_box.cursor == 0) {
 				_delete();
 			} else {
-				selected_type = c_box.cursor - 1;
-				room_persistent = true;
-				room_goto(rTown);
 				c_box.deactivate();
-				state = States.Transition;
+				selected_type = c_box.cursor - 1;
+				var cost = global.panel_types[selected_type].cost;
+				var check = oShopMenu.transaction(cost);
+				if (check) {
+					room_persistent = true;
+					room_goto(rTown);
+					state = States.Transition;
+				} else {
+					scr_play_sfx(sfxNegative);
+					t_box = scr_text(c_x1, c_y2, c_x2, global.gHeight, 2, deny_text, 0, false);	
+				}
 			}
 		}
 		break;

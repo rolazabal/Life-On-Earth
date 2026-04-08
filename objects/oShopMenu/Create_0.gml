@@ -38,7 +38,7 @@ t_y1 = global.textbox_y1;
 t_x2 = global.textbox_x2 - choice_width;
 t_y2 = global.textbox_y2;
 
-t_box = scr_text(t_x1, t_y1, t_x2, t_y2, text_spd, greetings[0], text_effect);
+t_box = scr_text(t_x1, t_y1, t_x2, t_y2, text_spd, greetings[0], text_effect, false);
 
 c_x1 = t_x2;
 c_y1 = t_y1;

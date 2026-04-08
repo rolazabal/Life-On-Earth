@@ -1,5 +1,7 @@
+lifespan = 4;
+
 seed = 0;
-day = -7;
+day = -lifespan;
 
 // material definitions
 resources = [
@@ -91,7 +93,7 @@ function clear() {
 function generate() {
 	
 	var diff = global.data.Time.days_passed - day;
-	var recreate = diff < 7;
+	var recreate = diff < lifespan;
 	
 	if (!recreate) {
 		clear();
@@ -263,7 +265,7 @@ function load() {
 
 	// load resources
 	var r_len = ini_read_real("Info", "res_no", 0);
-	if (global.data.Time.days_passed - day < 7 && seed != -1) {
+	if (global.data.Time.days_passed - day < lifespan && seed != -1) {
 		for (var i = 0; i < r_len; i ++) {
 			var val = ini_read_real("resources", string(i), 0);
 			array_push(res_dict, val);

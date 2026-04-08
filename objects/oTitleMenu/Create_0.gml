@@ -15,8 +15,8 @@ state = States.Select;
 
 c_x1 = 0;
 c_y1 = 64;
-c_x2 = display_get_gui_width() / 4;
-c_y2 = display_get_gui_height();
+c_x2 = 128;
+c_y2 = global.gHeight;
 
 confirm_choices = ["Delete all data", "Nevermind"];
 

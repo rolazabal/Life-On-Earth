@@ -108,7 +108,7 @@ function init_globals() {
 		Camera: noone,
 		Desert: instance_create_layer(0, 0, "Persistent", oDesert),
 		Hud: noone,
-		Bots: noone,
+		Bots: instance_create_layer(0, 0, "Persistent", oBots),
 	};
 	
 	// 0 - 1 of progress
@@ -231,7 +231,6 @@ function upgrade_solar_panel(index) {
 }
 
 function start_session() {
-	global.Interface.Bots = instance_create_layer(0, 0, "Persistent", oBots);
 	global.Interface.Clock.start_time_session();
 	global.Interface.Hud = instance_create_layer(0, 0, "Persistent", oHud);
 	room_goto_next();

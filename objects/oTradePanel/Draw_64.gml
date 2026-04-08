@@ -2,6 +2,9 @@ var draw_x = x2 - cost_box_width;
 draw_set_color(c_purple);
 draw_rectangle(draw_x, y1, x2, y2, false);
 
+scr_draw_cost(draw_x, y1, global.data.Resources, fText, "Resources");
+
+/*
 var list = ["rock", "metal", "plastic"];
 var sprites = [sMatRock, sMatMetal, sMatPlastic];
 var len = array_length(list);
@@ -12,11 +15,11 @@ for (var i = 0; i < len; i ++) {
 	var on_hand = global.data.Resources[$ list[i]];
 	draw_sprite_ext(sprites[i], 0, draw_x, y1 + line * line_height, 1, 1, 0, c_white, 1);
 	draw_text(draw_x + sprite_get_width(sprites[i]), y1 + line++ * line_height, string(on_hand));
-}
+}*/
 
 if (c_box.cursor != 0) {
 	var cost = stock[c_box.cursor - 1].cost;
-	scr_draw_cost(draw_x, t_box_y, cost, fText);
+	scr_draw_cost(draw_x, t_box_y, cost, fText, "Cost");
 	/*
 	line = 0;
 	

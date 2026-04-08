@@ -17,7 +17,7 @@ draw_set_color(c_red);
 len = array_length(global.data.Cluster.grave);
 for (var i = 0; i < len; i ++) {
 	var ref = global.data.Cluster.grave[i];
-	//draw_text(128, text_y + space * i, ref.bot.name);
+	draw_text(128, text_y + space * i, ref.bot.name);
 }
 /*
 len = array_length(instances);
@@ -27,12 +27,3 @@ for (var i = 0; i < len; i ++) {
 	//}
 	draw_text(96, text_y + space * i, instances[i].name);	
 }
-/*
-len = array_length(trash);
-for (var i = 0; i < len; i ++) {
-	//if (!instance_exists(instances[i])) {
-	//	continue;	
-	//}
-	draw_text(128, text_y + space * i, string(trash[i]) + " " + string(instance_exists(trash[i])));	
-}
-*/

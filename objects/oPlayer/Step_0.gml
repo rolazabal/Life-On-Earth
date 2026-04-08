@@ -51,9 +51,6 @@ if (controllable) {
 				case oTomb:
 					inst.talk();
 					break;
-				case oSolarPanel:
-					inst.repair();
-					break;
 				case oChest:
 				case oTreasureChest:
 					inst.open();
