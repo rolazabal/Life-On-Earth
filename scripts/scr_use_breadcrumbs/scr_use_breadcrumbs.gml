@@ -3,6 +3,5 @@ function scr_use_breadcrumbs(){
 		return false;	
 	}
 	scene_generic(oSceneBreadcrumbs);
-	oMenu.kill();
-	return true;
+	return 2;
 }

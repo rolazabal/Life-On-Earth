@@ -1,3 +1,5 @@
+image_speed = 0;
+
 States = {
 	Active: 0,
 	Frozen: 1,
@@ -9,44 +11,6 @@ state = States.Active;
 index = -1;
 bot = noone;
 
-// dialogue
-text_spd = 2;
-text = [
-	"Hi, my name is ",
-	"Hi, my name is ",
-	"Hi, my name is ",
-	"Welcome to the {ycluster} ^--that's what we call this town!!!!^ We are supposed to be robots.",
-	"Our lives depend on the electricity stored in the {ybattery},^ which is located in the center of the cluster.",
-	"Unique dialogue!!!!!!!!!!!!!!!!!!!!!",
-	"Hahaha^^^^^\thahahaAhahah((((^^^^.",
-	"I can't.^ It's just too much.^ For starters,^ [[[[ [[[[ [[.^ [[[[ [[[ [[[ [[[[[[,^ [[[ [[[[[.^ [[[[[[[!^ Right?!",
-	"You can gather materials in the {rdesert} East of the cluster.^ But be careful,^ for it is dangerous.",
-	"I like your {bgreen} hair.",
-	"You can {yskip} dialogue with a press of the {yB button}...^ But thats no FUN.",
-	"You are also a robot,^ but a strange one that is unlike us...",
-	"YEAAAAAAAAAAAAAAAAAAAAAAAAH!^ yeah.",
-	"The {gworkshop} is the {rgreen} building.^ There,^ you can trade the materials for items and manage our {ysolar farm}.",
-	"Hey...^^ Press the {ystart button}...^^ You WON'T regret it...^^",
-	"who are you?",
-	"{yRunning shoes}.^ The only ^{yshoes} that run when you...^ That you {yrunning} when the.^ {yWait}.^ When you hold down the ^{yB button}?",
-	"{yRunning shoes}.^ The only ^{yshoes} that run when you...^ That you {yrunning} when the.^ Wait.^ When you hold down the ^{yB button}?",
-	"{yRunning shoes}.^ The only ^{yshoes that} run when you...^ That you {yrunning} when the.^ Wait.^ When you hold down the ^{yB button}?",
-	"You REALLY shouldn't bother people like this.",
-	"You REALLY shouldn't bother people like this.",
-	"Nice to meet you!",
-	"You see that number in the top left corner?^ Oh you do?^ I was just pulling your leg.",
-	"As time passes, our {ysolar panels} degrade and eventually need maintenance.",
-	"Are you prepared for the next storm????^ [That's a mechanic I want to implement,^ just go along with it.]",
-	"I've heard many stories of great treasures found in the desert.^ I find them hard to believe.",
-	"I can't believe it's not placeholder!",
-	"I paused my GAME to be here! ^...wait",
-	"I think that like the world ended like 1000 years ago or something",
-	"I wish this game had a fishing minigame harder than anything else else in it. ^That would be awesome.",
-	"So,^ apparently you're supposed to just find all the treasures and ^NOT eat them. ^Wish I had known that one.",
-	"Tired of us yet?",
-	"who am i"
-];
-
 // movement
 dir = global.Directions.S;
 subp = 16;
@@ -56,36 +20,40 @@ y_spd = 0;
 x_subspd = 0;
 y_subspd = 0;
 
-spd = 0;
 patt = noone;
 
 // distance counter
 distance = 0;
 
-function move_char(move_dir, move_spd, move_distance) {
+// bounding box
+b_x1 = 0;
+b_y1 = 0;
+b_x2 = 0;
+b_y2 = 0;
+
+function move_char(move_dir, move_distance) {
 	if (state != States.Active) {
 		return;	
 	}
 	dir = move_dir;
-	spd = move_spd;
 	distance = move_distance;
 }
 
-function apply_spd(s, d) {
-	x_tot = round(lengthdir_x(s, d)) + x_subspd;
+function apply_spd(d) {
+	x_tot = round(lengthdir_x(patt.spd, d)) + x_subspd;
 	x_subspd = x_tot % subp;
 	x_spd = (x_tot - x_subspd) / subp;
 	nx = x + x_spd;
-	inst = collision_rectangle(nx, y + 16, nx + 32, y + 32, oCollisionBox, false, true);
+	inst = collision_rectangle(nx + b_x1, y + b_y1, nx + b_x2, y + b_y2, oCollisionBox, false, true);
 	if (inst != noone) {
 		x_spd = 0;
 		x_subspd = x_spd;
 	}
-	y_tot = round(lengthdir_y(s, d)) + y_subspd;
+	y_tot = round(lengthdir_y(patt.spd, d)) + y_subspd;
 	y_subspd = y_tot % subp;
 	y_spd = (y_tot - y_subspd) / subp;
 	ny = y + y_spd;
-	inst = collision_rectangle(x, ny + 16, x + 32, ny + 32, oCollisionBox, false, true);
+	inst = collision_rectangle(x + b_x1, ny + b_y1, x + b_x2, ny + b_y2, oCollisionBox, false, true);
 	if (inst != noone) {
 		y_spd = 0;
 		y_subspd = y_spd;
@@ -105,7 +73,12 @@ function disappear() {
 function appear(_type) {
 	bot = _type;
 	patt = bot.walk_pattern;
-	spd = patt.spd;
+	sprite_index = bot.sprite;
+	var y_off = sprite_get_yoffset(sprite_index);
+	b_x1 = sprite_get_bbox_left(sprite_index);
+	b_y1 = sprite_get_bbox_top(sprite_index) - y_off;
+	b_x2 = sprite_get_bbox_right(sprite_index);
+	b_y2 = sprite_get_bbox_bottom(sprite_index) - y_off;
 	find_place();
 	state = States.Appearing;
 	alarm[1] = fade_steps;
@@ -116,11 +89,13 @@ function talk() {
 	if (state != States.Active) {
 		exit;	
 	}
-	var t_len = array_length(text);
-	var r_i = round(random_range(0, t_len - 1));
-	var dialogue = [[text[r_i], text_spd, round(random_range(0, 2))]];
-	if (r_i < 3) {
-		dialogue[0][0] += bot.name + ".";
+	var morale = global.Interface.Bots.morale;
+	var arr = global.Interface.Bots.morale_dialogue[morale];
+	var d_len = array_length(arr);
+	var r = round(random_range(0, d_len));
+	var dialogue = [["My name is " + bot.name + ".", 2, 0]];
+	if (r < d_len) {
+		dialogue = arr[r]; // ya ready kids?
 	}
 	scene_dialogue(dialogue, self);
 }
@@ -136,7 +111,7 @@ function deactivate() {
 function find_place() {
 	x = round(random_range(64, room_width - 64 * 2));
 	y = round(random_range(64, room_height - 64* 2));
-	while (collision_rectangle(x, y, x + 32, y + 32, oCollisionBox, false, true) != noone) {
+	while (collision_rectangle(x + b_x1, y + b_y1, x + b_x2, y + b_y2, oCollisionBox, false, true) != noone) {
 		x = round(random_range(64, room_width - 64 * 2));
 		y = round(random_range(64, room_height - 64* 2));
 	}

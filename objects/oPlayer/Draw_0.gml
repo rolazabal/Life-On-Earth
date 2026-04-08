@@ -1,3 +1,7 @@
+draw_set_font(fDebug);
+draw_set_color(c_white);
+draw_text(x, y - 16, string(alarm[4]) + " - " + string(Alarms.Heat.store));
+
 switch(anim_state) {
 	case AnimStates.WALK:
 		image_speed = (global.b) ? 1.5 : 1;
@@ -21,13 +25,8 @@ switch(anim_state) {
 		}
 		break;
 	case AnimStates.ATTACK1:
-
-		break;
 	case AnimStates.ATTACK2:
-	
-		break;
 	case AnimStates.HURT:
-	
 		break;
 	default:
 		sprite_index = sPlayerIdle;

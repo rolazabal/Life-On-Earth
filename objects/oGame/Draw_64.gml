@@ -1,9 +1,13 @@
 if (room == rTitle) {
-	exit;	
+	//exit;	
 }
 
-//draw_set_font(fText);
-//draw_text(200, 200, string(oDesert.struct_state));
+draw_set_font(fText);
+draw_text(200, 200, string(alarm[0]));
+
+if (global.active_effect != noone) {
+	draw_text(200 + 32, 200, string(global.active_effect.paused) +" : "+ string(global.active_effect.store));	
+}
 
 /*
 hud_x1 = 0;

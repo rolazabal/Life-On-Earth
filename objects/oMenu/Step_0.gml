@@ -1,7 +1,3 @@
-if (killed) {
-	exit;	
-}
-
 if (global.up_press) {
 	c_box.select(false);	
 }

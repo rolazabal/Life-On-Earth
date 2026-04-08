@@ -32,8 +32,6 @@ p_y2 = c_y2;
 p_cur = noone;
 active = true;
 
-killed = false;
-
 function new_panel(_id) {
 	if (instance_exists(p_cur)) {
 		p_cur._delete();	
@@ -55,10 +53,7 @@ function deactivate() {
 	active = false;
 }
 
-// hacky function to allow items to close the menu when used, only works when the current panel is inventory
-// because inventory deletes its sub panels in its cleanup event
-function kill() {
-	killed = true;
-	instance_destroy(c_box);
-	instance_destroy(p_cur);
+function _delete() {
+	ds_queue_enqueue(basura, c_box);
+	instance_destroy();
 }

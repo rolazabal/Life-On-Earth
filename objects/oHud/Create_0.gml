@@ -4,7 +4,7 @@ States = {
 };
 state = States.Normal;
 text = "";
-hp_string = "HP";
+hp_string = " Energy";
 hp_string_width = string_width(hp_string);
 
 hidden = false;

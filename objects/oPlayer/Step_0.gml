@@ -2,14 +2,14 @@ if (!active) {
 	exit;	
 }
 
-if (controllable) {
+if (controllable) {	
 	
-	anim_state = AnimStates.IDLE;	
+	anim_state = AnimStates.IDLE;
 	
 	// movement
 	if ((global.h_in != 0 || global.v_in != 0)) {
 		spd = (global.b) ? Speeds.Run : Speeds.Walk;
-		dir = point_direction(0, 0, global.h_in, global.v_in);
+		dir = round(point_direction(0, 0, global.h_in, global.v_in));
 		var dist = apply_spd(spd, dir);
 		if (dist > 0) {
 			anim_state = AnimStates.WALK;	
@@ -44,7 +44,7 @@ if (controllable) {
 			switch(inst.object_index) {
 				case oSkipp:
 				case oBot:
-					inst.dir = point_direction(0, 0, -lengthdir_x(1, dir), -lengthdir_y(1, dir));
+					inst.dir = round(point_direction(0, 0, -lengthdir_x(1, dir), -lengthdir_y(1, dir)));
 				case oBattery:
 				case oDoor:
 				case oSign:
@@ -58,28 +58,6 @@ if (controllable) {
 			}
 		}
 		ds_list_destroy(_list);
-		/*
-		var inst = collision_rectangle(b_x, b_y, b_x + 16, b_y + 16, oCollisionBox, false, true);
-		if (inst != noone) {
-			switch (inst.object_index) {
-				case oBot:
-					inst.dir = point_direction(0, 0, -lengthdir_x(1, dir), -lengthdir_y(1, dir));
-				case oBattery:
-				case oDoor:
-				case oSign:
-				case oTomb:
-					inst.talk();
-					break;
-				case oSolarPanel:
-					inst.repair();
-					break;
-				case oChest:
-				case oTreasureChest:
-					inst.open();
-					break;
-			}
-		}
-		*/
 	}
 	
 	// menu

@@ -12,7 +12,7 @@ draw_text(0, y1, clock.d_hour + ":" + clock.d_min + " " + clock.d_days[global.we
 
 switch(state) {
 	case States.Normal:
-		draw_text(clock_width - hp_string_width, y1, hp_string);
+		draw_text(clock_width, y1, hp_string);
 		var bar = sHpBar;
 		var bar_width = sprite_get_width(bar);
 		for (var i = 1; i <= global.data.Player.max_hp; i ++) {
@@ -20,7 +20,7 @@ switch(state) {
 			if (global.data.Player.hp < i) {
 				img = 1;
 			}
-			draw_sprite(bar, img, clock_width + bar_width * i, y1);
+			draw_sprite(bar, img, clock_width + hp_string_width + bar_width * i, y1);
 		}
 		break;
 	case States.Tip:

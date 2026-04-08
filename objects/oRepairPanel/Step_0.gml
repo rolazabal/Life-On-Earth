@@ -16,6 +16,7 @@ switch(state) {
 			if (trans) {
 				scr_play_sfx(sfxUpgrade);
 				panels[panel_index].efficiency = 100;
+				panels[panel_index]._id.refresh();
 				t_box = scr_dialogue([[transaction_text, 2, 0]], false);
 			} else {
 				scr_play_sfx(sfxNegative);

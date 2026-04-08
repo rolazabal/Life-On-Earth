@@ -43,7 +43,7 @@ function scr_populate_DayQueue() {
 			}
 		},
 		{
-			days: [1, 2, 3, 4, 5],
+			days: [0, 6],
 			time: 21 * 60,
 			_script: {
 				_id: scr_set_data,

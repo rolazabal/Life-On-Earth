@@ -6,8 +6,11 @@ if (room != rTown) {
 
 draw_set_font(fSmallText);
 draw_set_color(c_green);
-var len = array_length(global.data.Cluster.bots);
+
 var text_y = 20;
+draw_text(168, text_y, string(morale));
+
+var len = array_length(global.data.Cluster.bots);
 var space = 12;
 for (var i = 0; i < len; i ++) {
 	var ref = global.data.Cluster.bots[i];

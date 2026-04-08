@@ -58,7 +58,6 @@ function scr_save_game(){
 				break;
 			case "Cluster":
 				// bots
-				ini_write_real(sections[i], "condition", global.data.Cluster.condition);
 				var b_len = array_length(global.data.Cluster.bots);
 				ini_write_real(sections[i], "bot_no", b_len);
 				for (var j = 0; j < b_len; j ++) {

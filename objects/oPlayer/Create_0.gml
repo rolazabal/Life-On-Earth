@@ -1,5 +1,5 @@
 // state
-active = true;
+active = false;
 controllable = true;
 
 // movement directions
@@ -87,10 +87,22 @@ function apply_spd(_spd, _dir) {
 }
 
 function deactivate() {
+	// store heat damage timer only when in desert
+	if (room == rDesert) {
+		// make sure not to store -1
+		Alarms.Heat.store = clamp(alarm[Alarms.Heat.index], 0, Alarms.Heat.steps);
+	}
+	anim_state = AnimStates.IDLE;
 	active = false;	
 }
 
 function activate() {
+	// load stored value if in desert, reset stored value otherwise
+	if (room == rDesert) {
+		alarm[Alarms.Heat.index] = Alarms.Heat.store;	
+	} else {
+		Alarms.Heat.store = Alarms.Heat.steps;
+	}
 	active = true;	
 }
 
@@ -104,6 +116,7 @@ Alarms = {
 	Attack2: {index: 1, steps: 26},
 	Cooldown: {index: 2, steps: 10},
 	Knockback: {index: 3, steps: 10},
+	Heat: {index: 4, steps: 60 * 60, store: 60 * 60}
 }
 
 function knockback(_spd, _dir) {
@@ -120,13 +133,12 @@ function knockback(_spd, _dir) {
 }
 
 // animation states
-enum AnimStates
-{
-	IDLE,
-	WALK,
-	ATTACK1,
-	ATTACK2,
-	HURT
+AnimStates = {
+	IDLE: 0,
+	WALK: 1,
+	ATTACK1: 2,
+	ATTACK2: 3,
+	HURT: 4
 }
 
 anim_state = AnimStates.IDLE;
@@ -242,7 +254,11 @@ function process_hits(hit_box) {
 				inst.hit();
 				break;
 			case oEnemy:
-				inst.knockback(5, dir);
+				var hit_spd = 5;
+				if (global.active_effect == global.Effects.Buff) {
+					hit_spd = 8;
+				}
+				inst.knockback(hit_spd, dir);
 				break;
 		}
 	}

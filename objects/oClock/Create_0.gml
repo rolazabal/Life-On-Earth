@@ -16,7 +16,7 @@ d_days = [
 ];
 
 // time values
-minute_steps = 5;//60 * 60; // minute length in steps
+minute_steps = 60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
@@ -33,7 +33,7 @@ listeners = [];
 listen_len = 0;
 
 function process_energy(minutes) {
-	minutes = clamp(minutes, 0, 24 * 60);
+	minutes = clamp(minutes, 0, day_mins);
 	if (minutes == 0) {
 		return;	
 	}
@@ -86,7 +86,7 @@ function start_time_session() {
 	ts = date_current_datetime();
 	global.data.Time.i_timestamp = ts;
 	global.week_day = date_get_weekday(global.data.Time.i_timestamp);
-	global.data.Time.minutes = 720;//get_ts_minutes(global.data.Time.i_timestamp);
+	global.data.Time.minutes = get_ts_minutes(global.data.Time.i_timestamp);
 	update_time_display();
 	
 	// load save file
@@ -119,11 +119,12 @@ function start_time_session() {
 	
 	global.day_progress = global.data.Time.minutes / day_mins;
 	
-	// process events
 	process_events();
 	
+	update_listeners();
+	
 	// allow passage of time
-	var stepsecond_offset = 0;//date_get_second(ts) * 60; // seconds into current minute in steps
+	var stepsecond_offset = date_get_second(ts) * 60; // seconds into current minute in steps
 	alarm[0] = minute_steps - stepsecond_offset;
 }
 

@@ -21,10 +21,10 @@ function talk() {
 	scene_dialogue([[text, 2, 0]], noone);
 }
 
-pct = global.data.Cluster.battery.charge / global.data.Cluster.battery.max_charge;
+pct = oGame.get_battery_pct();
 
 global.Interface.Clock.add_listener(object_index);
 
 function clock_update() {
-	pct = global.data.Cluster.battery.charge / global.data.Cluster.battery.max_charge;	
+	pct = oGame.get_battery_pct();
 }

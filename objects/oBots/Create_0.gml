@@ -1,11 +1,13 @@
 instances = [];
-//trash = [];
 
 update_queue = ds_queue_create();
 
 show_bots = true;
 
 move_in_queue = ds_queue_create();
+
+morale_levels = 4;
+morale = morale_levels - 1;
 
 function create_instance(_name) {
 	var instance = {
@@ -33,15 +35,8 @@ function process_updates() {
 			var instance = instances[index];
 			array_delete(instances, index, 1);
 			instance._id.disappear();
-			//array_push(trash, instance._id);
 		}
 	}
-	/*
-	while (!ds_queue_empty(delete_queue)) {
-		var inst = ds_queue_head(delete_queue);
-		instance_destroy(inst);
-	}
-	*/
 }
 
 function set_state(index, isActive) {
@@ -54,6 +49,7 @@ function set_state(index, isActive) {
 	ds_queue_enqueue(update_queue, update);
 }
 
+// get index of bot in either instances, bots, or grave array, by name
 function get_index(array, name) {
 	var ret = -1;
 	var len = array_length(array);
@@ -89,14 +85,22 @@ function hide() {
 	}
 }
 
-death_chance = .2;
-
 function death() {
 	// check if there are bots
 	var len = array_length(global.data.Cluster.bots);
 	if (len < 1) {
 		return;	
 	}
+	// calculate death chance
+	var death_chance = 0;
+	var pct = oGame.get_battery_pct();
+	if (pct <= .75) {
+		death_chance = (1 - pct) - .25;	
+	}
+	if (pct <= .25) {
+		death_chance = (1 - pct) * 2 - 1;
+	}
+	show_debug_message(string(death_chance));
 	// roll for death
 	var r = random_range(0, 1);
 	if (death_chance < r) {
@@ -104,7 +108,7 @@ function death() {
 	}
 	// roll for bot
 	r = round(random_range(0, len - 1));
-	// if instance is active, deactivate it
+	// in case instance is active, deactivate it
 	set_state(r, false);
 	// remove bot and add grave
 	var _bot = global.data.Cluster.bots[r].bot;
@@ -179,3 +183,52 @@ function register_bots() {
 	proc(global.data.Cluster.bots);
 	proc(global.data.Cluster.grave);
 }
+
+function clock_update() {
+	var pct = oGame.get_battery_pct();
+	morale = ceil(pct * morale_levels) - 1;
+	morale = clamp(morale, 0, morale_levels - 1);
+}
+
+global.Interface.Clock.add_listener(object_index);
+
+morale_dialogue = [
+	[ // dire
+		[["You REALLY shouldn't bother people like this.", 2, 1]],
+		[["Happiness seems like a distant memory now.", 2, 0]],
+		[["I long for the days before you were around.", 2, 0]],
+		[["I want to leave this place,^ but I just don't know where I could go.", 2, 1]],
+		[["I believe we should start turning people away.^ It's not nice but,^ honestly,^ what do we have to offer them?", 2, 0]],
+		[["Have you been able to sleep lately?", 2, 1]],
+	],
+	[ // bad
+		[["Are you a tourist?", 2, 0]],
+		[["I am worried about our future...", 2, 0]],
+		[["Some people have no consideration for others,^ do they?", 2, 0]],
+		[["I had a nightmare last night.", 2 , 1]],
+		[["I'm sorry,^ have we met before?", 2, 0]],
+		[["My friend hangs around some bad people.", 2, 0], ["You didn't hear that from me though.", 2, 2]],
+		[["I don't think Dorian will keep giving me free batteries for much longer.", 2, 0]],
+	],
+	[ // okay
+		[["I have never seen a robot with hair.^ Wow.", 2, 2]],
+		[["Are you with the treasurehunters guild?", 2, 0]],
+		[["I've heard many stories of great treasures found in the desert.^ I find them hard to believe.", 2, 0]],
+		[["The solar farm powers our community.^ I don't think people thank Dorian enough,^ though.", 2, 0]],
+		[["Nice to meet you!", 2, 0]],
+		[["Some people are optimists,^ others are pessimists.^ Oh,^ me?^ I am actually a narcissist.", 2, 0]],
+		[["We can't help repeating ourselves sometimes.", 2, 0]],
+		[["I like to watch the sunset.", 2, 0], ["Sorry,^ are you more of a moon person?", 2, 0]],
+		[["As time passes, our {ysolar panels} degrade and eventually need maintenance.", 2, 0]],
+	],
+	[ // good
+		[["Can I have hair like yours?", 2, 0]],
+		[["The head of treasurehunters guild has been away for quite a while.", 2, 0]],
+		[["Do you really think its true that Earth is billions of years old?", 2, 0]],
+		[["How dangerous is it out there?", 2, 0]],
+		[["Happy stuff because we are doing good!", 2, 2]],
+		[["Fishing is such a thrill,^ there's all sorts of garbage in the lagoon!", 2, 2]]
+	]
+];
+
+time_dialogue = [];

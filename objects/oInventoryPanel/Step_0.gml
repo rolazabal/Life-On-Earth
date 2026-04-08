@@ -16,6 +16,11 @@ if (c_box.len > 0) {
 		var used = script_execute(scr); // items may have use conditions that need to be met
 		if (used) {
 			array_delete(global.data.Inventory, index, 1);
+			if (used == 2) {
+				_delete();
+				oMenu._delete();
+				exit;
+			}
 			var len = c_box.len;
 			var start = c_box.draw_i;
 			update_list();

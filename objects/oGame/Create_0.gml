@@ -12,7 +12,7 @@ function init_globals() {
 			max_hp: 6,
 			hp: 6,
 		},
-		Inventory: [global.Items.batteries],
+		Inventory: [global.Items.batteries, global.Items.breadcrumbs, global.Items.buff_juice],
 		Time: {
 			i_timestamp: 0,
 			minutes: 0,
@@ -23,28 +23,28 @@ function init_globals() {
 			sfx: true,
 		},
 		Resources: {
-			rock: 100,
-			metal: 100,
-			plastic: 100,
+			rock: 40,
+			metal: 40,
+			plastic: 0,
 		},
 		Cluster: {
 			bots: [
-				{bot: global.Bots.Skipp, active: false},
-				{bot: global.Bots.Clancy, active: false},
-				{bot: global.Bots.Ismal, active: false},
-				{bot: global.Bots.Nigel, active: false},
-				{bot: global.Bots.Vikaros, active: false},
-				{bot: global.Bots.Bingbob, active: false},
+				{bot: global.Bots.bot2, active: false},
+				{bot: global.Bots.bot3, active: false},
+				{bot: global.Bots.bot4, active: false},
+				{bot: global.Bots.bot5, active: false},
+				{bot: global.Bots.bot6, active: false},
+				{bot: global.Bots.bot7, active: false},
+				{bot: global.Bots.bot8, active: false},
 			],
-			condition: 0.50,
-			battery: {type: 0, charge: 500, max_charge: 1000},
+			battery: {type: 0, charge: 749, max_charge: 1000},
 			next_panel_index: 2,
 			panels: [
 				{type: 0, active: true, efficiency: 50, _x: 192, _y: 576, _id: noone},
 				{type: 0, active: true, efficiency: 55, _x: 288, _y: 576, _id: noone},
 			],
 			grave: [
-				{bot: global.Bots.Fraus, day: 0, type: 0},
+				{bot: global.Bots.bot1, day: 0, type: 0},
 			],
 		},
 		DayQueue: ds_priority_create(),
@@ -52,10 +52,10 @@ function init_globals() {
 		Shop: {
 			accumulation: 0,
 			open: false,
-			house_open: true,
+			house_open: false,
 		},
 		Progress: {
-			collected_treasures: [0, 1, 2],
+			collected_treasures: [0, 1],
 			has_sword: true,
 			treasure1_struct: false,
 			treasure2_struct: false,
@@ -73,8 +73,8 @@ function init_globals() {
 	global.hourly_songs = [
 		{song: bgmRondo, hour: 0},
 		{song: bgmHarpy, hour: 4},
-		{song: bgmNova, hour: 8},
-		{song: bgmSunnyday, hour: 12},
+		{song: bgmSunnyday, hour: 8},
+		{song: bgmNova, hour: 12},
 		{song: bgmAnthem, hour: 16},
 		{song: bgmFeedback, hour: 20},
 	];
@@ -108,7 +108,7 @@ function init_globals() {
 		Camera: noone,
 		Desert: instance_create_layer(0, 0, "Persistent", oDesert),
 		Hud: noone,
-		Bots: instance_create_layer(0, 0, "Persistent", oBots),
+		Bots: noone,
 	};
 	
 	// 0 - 1 of progress
@@ -124,6 +124,13 @@ function init_globals() {
 	global.textbox_y1 = global.gHeight * (3/5);
 	global.textbox_x2 = global.gWidth - 22;
 	global.textbox_y2 = global.gHeight - 22;
+	
+	global.Effects = {
+		Invisible: {steps: 60 * 15, store: -1, paused: false},
+		Buff: {steps: 60 * 15, store: -1, paused: false},
+		HeatResist: {steps: 60 * 15, store: -1, paused: false},
+	};
+	global.active_effect = noone;
 	
 }
 
@@ -231,6 +238,7 @@ function upgrade_solar_panel(index) {
 }
 
 function start_session() {
+	global.Interface.Bots =  instance_create_layer(0, 0, "Persistent", oBots);
 	global.Interface.Clock.start_time_session();
 	global.Interface.Hud = instance_create_layer(0, 0, "Persistent", oHud);
 	room_goto_next();
@@ -268,6 +276,19 @@ function toggle_bgm() {
 
 function toggle_sfx() {
 	global.data.Settings.sfx = !global.data.Settings.sfx;
+}
+
+function get_battery_pct() {
+	return global.data.Cluster.battery.charge / global.data.Cluster.battery.max_charge;
+}
+
+function set_effect(effect) {
+	if (global.active_effect != noone) {
+		return false;	
+	}
+	global.active_effect = effect;
+	alarm[0] = global.active_effect.steps;
+	return true;
 }
 
 intro_sequence = false;

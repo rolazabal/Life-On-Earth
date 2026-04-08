@@ -7,6 +7,7 @@ switch(state) {
 			c_box.select(true);
 		}
 		if (global.a_press) {
+			exit;
 			c_box.deactivate();
 			oMenu.deactivate();
 			var index = c_box.cursor;

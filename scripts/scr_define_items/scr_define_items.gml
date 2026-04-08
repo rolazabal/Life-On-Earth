@@ -3,7 +3,7 @@ function scr_define_items(){
 		batteries: {
 			name: "batteries",
 			cost: {rock: 5},
-			description: "Consuming these restores 2 health points.",
+			description: "Consuming these restores 2 energy points.",
 			use_script: scr_use_batteries
 		},
 		unobtainium: {
@@ -15,7 +15,7 @@ function scr_define_items(){
 		mega_batteries: {
 			name: "mega batteries",
 			cost: {metal: 5},
-			description: "Consuming these restores 4 health points.",
+			description: "Consuming these restores 4 energy points.",
 			use_script: scr_use_mega_batteries
 		},
 		invisible_coat: {
@@ -27,8 +27,8 @@ function scr_define_items(){
 		buff_juice: {
 			name : "buff juice",
 			cost: {rock: 50},
-			description: "Increases your strength temporarily. (actually just batteries).",
-			use_script: scr_use_batteries
+			description: "Increases your strength temporarily.",
+			use_script: scr_use_buff_juice
 		},
 		breadcrumbs: {
 			name: "breadcrumbs",
