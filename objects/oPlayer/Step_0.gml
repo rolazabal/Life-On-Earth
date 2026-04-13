@@ -2,6 +2,11 @@ if (!active) {
 	exit;	
 }
 
+// start heat effect
+if (room == rDesert &&  alarm[Alarms.Heat.index] == -1 && is_hot) {
+	alarm[Alarms.Heat.index] = Alarms.Heat.steps * (1 + (global.active_effect == global.Effects.HeatResist));
+}
+
 if (controllable) {	
 	
 	anim_state = AnimStates.IDLE;

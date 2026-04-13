@@ -15,19 +15,23 @@ function shake() {
 	y_shake = random_range(0, 4);
 }
 
-function hit() {
+function hit(points) {
 	if (alarm[0] > 0) {
 		exit;	
 	}
 	//instance_create_layer(x, y, "Instances", oImpact);
-	yeild = round(random_range(1, 2) * type.yeild);
+	yeild = round(random_range(1, 2) * type.yeild * points);
 	var c_x = sprite_get_width(type.sprite) / 2;
 	var c_y = sprite_get_height(type.sprite) / 2;
 	repeat(yeild) {
 		instance_create_layer(x + c_x, y + c_y, "Instances", type.material);
 	}
-	if (-- global.Interface.Desert.res_dict[index] < 1) {
+	var hp = global.Interface.Desert.res_dict[index] - points;
+	if (hp < 1) {
+		global.Interface.Desert.res_dict[index] = 0;
 		instance_destroy();
+	} else {
+		global.Interface.Desert.res_dict[index] = hp;
 	}
 	scr_play_sfx(type.sfx);
 	alarm[0] = shake_time;	

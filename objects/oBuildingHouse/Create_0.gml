@@ -6,7 +6,6 @@ warp.target_room = rHouse;
 warp.target_x = 240;
 warp.target_y = 256;
 warp.target_dir = global.Directions.N;
-warp.locked = !global.data.Shop.house_open;
 
 global.Interface.Clock.add_listener(object_index);
 

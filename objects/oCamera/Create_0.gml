@@ -53,7 +53,7 @@ function find_target() {
 	y = target_inst.y + y_off;
 }
 
-adv = 0.35;
+adv = 0.25;
 
 function update_pos() {
 	if (!instance_exists(target_inst)) {

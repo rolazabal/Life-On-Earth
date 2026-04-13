@@ -13,14 +13,21 @@ draw_text(0, y1, clock.d_hour + ":" + clock.d_min + " " + clock.d_days[global.we
 switch(state) {
 	case States.Normal:
 		draw_text(clock_width, y1, hp_string);
-		var bar = sHpBar;
-		var bar_width = sprite_get_width(bar);
 		for (var i = 1; i <= global.data.Player.max_hp; i ++) {
 			var img = 0;
 			if (global.data.Player.hp < i) {
 				img = 1;
 			}
-			draw_sprite(bar, img, clock_width + hp_string_width + bar_width * i, y1);
+			draw_sprite(sHpBar, img, clock_width + hp_string_width + hp_bar_width * i, y1);
+		}
+		
+		if (global.active_effect == noone) {
+			exit;	
+		}
+		draw_text(clock_width + hp_display_width, y1, string((global.active_effect.paused) ? global.active_effect.store : oGame.alarm[0]));
+		
+		if (global.active_effect != noone) {
+			draw_sprite(sEffects, global.active_effect.img, global.gWidth - height, 0);
 		}
 		break;
 	case States.Tip:

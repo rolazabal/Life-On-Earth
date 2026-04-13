@@ -15,6 +15,6 @@ if (!onFloor) {
 	scr_play_sfx(sfxCursor);
 	alarm[0] = despawn_steps;
 	
-} else if (alarm[1] < 0 && alarm[0] < despawn_steps / 6) {
+} else if (alarm[1] < 0 && alarm[0] < despawn_steps / 4) {
 	alarm[1] = flicker_steps;
 }

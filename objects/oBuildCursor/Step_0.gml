@@ -1,23 +1,23 @@
 if (global.up_press) {
-	y -= snap;
-	y = clamp(y, y1, y_lim);
-	collision_check();
+	move(false);
+	check_key = Keys.Up;
+	alarm[0] = held_initial_steps;
 }
 
 if (global.down_press) {
-	y += snap;
-	y = clamp(y, y1, y_lim);
-	collision_check();
+	move(false);
+	check_key = Keys.Down;
+	alarm[0] = held_initial_steps;
 }
 
 if (global.right_press) {
-	x += snap;
-	x = clamp(x, x1, x_lim);
-	collision_check();
+	move(true);
+	check_key = Keys.Right;
+	alarm[0] = held_initial_steps;
 }
 
 if (global.left_press) {
-	x -= snap;
-	x = clamp(x, x1, x_lim);
-	collision_check();
+	move(true);
+	check_key = Keys.Left;
+	alarm[0] = held_initial_steps;
 }

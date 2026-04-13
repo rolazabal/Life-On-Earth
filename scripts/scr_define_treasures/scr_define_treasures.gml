@@ -3,44 +3,37 @@ function scr_define_treasures(){
 		{
 			name: "Vase",
 			description: "An artifact created by life forms no longer on Earth. A storage medium of sorts.",
-			collected: false,
-			unlocked: false
+			unlock: "unlock1",
 		},
 		{
 			name: "Blueprints 1",
 			description: "A diagram containing scientific knowledge written by ancient creatures.",
-			collected: false,
-			unlocked: false
+			unlock: "unlock2",
 		},
 		{
-			name: "Space computer",
-			description: "",
-			collected: false,
-			unlocked: false
+			name: "Transmitter",
+			description: "unlock",
+			unlock: "unlock3",
 		},
 		{
 			name: "Blueprints 2",
-			description: "",
-			collected: false,
-			unlocked: false
-		},
-		{
-			name: "Blueprints 3",
-			description: "",
-			collected: false,
-			unlocked: false
+			description: "unlock",
+			unlock: "unlock4",
 		},
 		{
 			name: "Sequencer",
-			description: "",
-			collected: false,
-			unlocked: false
+			description: "unlock",
+			unlock: "unlock5",
+		},
+		{
+			name: "Blueprints 3",
+			description: "unlock",
+			unlock: "unlock6",
 		},
 		{
 			name: "Bundle of hair",
-			description: "",
-			collected: false,
-			unlocked: false
+			description: "unlock",
+			unlock: "unlock7",
 		}
 	];
 }

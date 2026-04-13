@@ -31,5 +31,5 @@ function _delete() {
 
 function update_desc(text) {
 	ds_queue_enqueue(oMenu.basura, t_box);
-	t_box = scr_text(x1, t_box_y, x2, y2, 1, text, 0, false);
+	t_box = scr_text(x1, t_box_y, x2, y2, text, 1, 0, false, false);
 }

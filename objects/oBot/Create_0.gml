@@ -109,10 +109,12 @@ function deactivate() {
 }
 
 function find_place() {
+	var tries = 3;
 	x = round(random_range(64, room_width - 64 * 2));
 	y = round(random_range(64, room_height - 64* 2));
-	while (collision_rectangle(x + b_x1, y + b_y1, x + b_x2, y + b_y2, oCollisionBox, false, true) != noone) {
+	while (tries > 0 && collision_rectangle(x + b_x1, y + b_y1, x + b_x2, y + b_y2, oCollisionBox, false, true) != noone) {
 		x = round(random_range(64, room_width - 64 * 2));
 		y = round(random_range(64, room_height - 64* 2));
+		tries --;
 	}
 }

@@ -10,7 +10,7 @@ function scr_define_bots(){
 	var Speeds = {
 		Creep: 1 * 16,
 		Walk: 2 * 16,
-		Run: 4 * 16
+		Run: 3 * 16
 	};
 
 	var Patterns = {

@@ -48,13 +48,19 @@ base_structures = [
 	{index: oStructShrine1, weight: 2, singleton: false, safe: false},
 	{index: oStructShrine2, weight: 1, singleton: false, safe: false},
 	{index: oStructShrine3, weight: 4, singleton: false, safe: false},
-	{index: oStructFarm1, weight: 1, singleton: true, safe: true}
 ];
 b_len = array_length(base_structures);
 
 other_structures = [
-	{index: oStruct3, weight: 1, singleton: true, safe: true},
+	{index: oStructTown, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
 ];
+o_len = array_length(other_structures);
 
 res_dict = []; // resources in spawn order
 struct_dict = []; // structures that can generate
@@ -77,17 +83,53 @@ function structure_get_area(struct) {
 
 function clear() {
 	res_dict = [];
-	
+	struct_state = [];
+}
+
+function process_structures() {
+	// add base structures
 	struct_dict = [];
 	for (var i = 0; i < b_len; i ++) {
 		array_push(struct_dict, i);
 	}
-	// progress conditionals :(
-	if (global.data.Progress.treasure1_struct) {
-		array_push(struct_dict, b_len + 0);	
+	// conditionally add treasure structures... very confusing
+	var prog = global.data.Progress;
+	var _spawn = array_create(o_len, false);
+	_spawn[0] = true;
+	if (prog.unlock1) {
+			_spawn[0] = false;
+			_spawn[1] = true;
 	}
-	
-	struct_state = [];
+	if (prog.unlock2) {
+		_spawn[1] = false;
+		_spawn[2] = true;
+		_spawn[3] = true;
+	}
+	if (prog.unlock3) {
+		_spawn[2] = false;
+	}
+	if (prog.unlock4) {
+		_spawn[3] = false;
+		if (prog.unlock3) {
+			_spawn[4] = true;
+			_spawn[5] = true;
+		}
+	}
+	if (prog.unlock5) {
+		_spawn[4] = false;
+		_spawn[6] = true;
+	}
+	if (prog.unlock6) {
+		_spawn[5] = false;	
+	}
+	if (prog.unlock7) {
+		_spawn[6] = false;	
+	}
+	for (var i = 0; i < o_len; i ++) {
+		if (_spawn[i]) {
+			array_push(struct_dict, b_len + i + 1);
+		}
+	}
 }
 
 function generate() {
@@ -97,6 +139,7 @@ function generate() {
 	
 	if (!recreate) {
 		clear();
+		process_structures();
 		seed = random(10000);
 		day = global.data.Time.days_passed;
 	}
@@ -148,7 +191,7 @@ function generate() {
 	// add back remainder
 	w_area += alloted_area;
 	
-	// place structures, again change to p queue
+	// place structures
 	struct_state_index = -1;
 	while(array_length(structs) != 0) {
 		var type = array_pop(structs);
@@ -158,9 +201,11 @@ function generate() {
 			var height = sprite_get_height(sprite_index);
 			var s_x = random_range(0, r_width);
 			var s_y = random_range(0, r_height);
-			while(collision_rectangle(s_x, s_y, s_x + width, s_y + height, oCollisionBox, false, false) != noone) {
+			var tries = 5;
+			while(tries > 0 && collision_rectangle(s_x, s_y, s_x + width, s_y + height, oCollisionBox, false, false) != noone) {
 				s_x = random_range(0, r_width);
 				s_y = random_range(0, r_height);
+				tries --;
 			}
 			x = round(s_x);
 			y = round(s_y);

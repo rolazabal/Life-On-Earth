@@ -10,15 +10,19 @@ height = string_height("A");
 treasure = [];
 desc = [];
 
-var t_len = array_length(global.data.Progress.collected_treasures);
+var t_len = array_length(global.Treasures);
 for (var i = 0; i < t_len; i ++) {
-	var t = global.Treasures[global.data.Progress.collected_treasures[i]];
-	array_push(treasure, t.name);
-	if (!t.unlocked) {
-		array_push(desc, "???");
-		continue;
+	var t = global.Treasures[i];
+	if (global.data.Progress[$ t.unlock]) {
+		array_push(treasure, t.name);
+		array_push(desc, t.description);
 	}
-	array_push(desc, t.description);
+}
+t_len = array_length(global.data.Progress.locked_treasures);
+for (var i = 0; i < t_len; i ++) {
+	var t = global.Treasures[global.data.Progress.locked_treasures[i]];
+	array_push(treasure, t.name);
+	array_push(desc, "???");
 }
 
 t_box_y = y2 * (2/3);
@@ -36,5 +40,5 @@ function update_desc() {
 	if (array_length(desc) == 0) {
 		return;	
 	}
-	t_box = scr_text(x1, t_box_y, x2, y2, 1, desc[c_box.cursor], 0, true);
+	t_box = scr_text(x1, t_box_y, x2, y2, desc[c_box.cursor], 1, 0, true, false);
 }

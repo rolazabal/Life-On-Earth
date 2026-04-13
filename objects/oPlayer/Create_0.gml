@@ -25,6 +25,8 @@ b_y1 = 16;
 b_x2 = 23;
 b_y2 = 29;
 
+is_hot = false;
+
 function handle_collision(_num, _list, isHorizontal) {
 	if (_num < 1) {
 		return;	
@@ -87,23 +89,36 @@ function apply_spd(_spd, _dir) {
 }
 
 function deactivate() {
-	// store heat damage timer only when in desert
-	if (room == rDesert) {
-		// make sure not to store -1
-		Alarms.Heat.store = clamp(alarm[Alarms.Heat.index], 0, Alarms.Heat.steps);
-	}
 	anim_state = AnimStates.IDLE;
 	active = false;	
+	
+	if (room != rDesert) {
+		return;
+	}
+	
+	clock_update();
+	// store heat damage timer only when in desert
+	if (is_hot) {
+		// make sure not to store -1
+		Alarms.Heat.store = clamp(alarm[Alarms.Heat.index], 0, Alarms.Heat.steps * 2);
+	}
 }
 
 function activate() {
-	// load stored value if in desert, reset stored value otherwise
-	if (room == rDesert) {
-		alarm[Alarms.Heat.index] = Alarms.Heat.store;	
-	} else {
-		Alarms.Heat.store = Alarms.Heat.steps;
+	active = true;
+	
+	if (room != rDesert) {
+		return;
 	}
-	active = true;	
+	
+	clock_update();
+	// load stored value if in desert, reset stored value otherwise
+	if (is_hot) {
+		alarm[Alarms.Heat.index] = Alarms.Heat.store;
+		return;
+	}
+	
+	Alarms.Heat.store = Alarms.Heat.steps;
 }
 
 img = 0;
@@ -116,7 +131,7 @@ Alarms = {
 	Attack2: {index: 1, steps: 26},
 	Cooldown: {index: 2, steps: 10},
 	Knockback: {index: 3, steps: 10},
-	Heat: {index: 4, steps: 60 * 60, store: 60 * 60}
+	Heat: {index: 4, steps: 3600, store: 3600 * (1 + (global.active_effect == global.Effects.HeatResist))}
 }
 
 function knockback(_spd, _dir) {
@@ -251,16 +266,34 @@ function process_hits(hit_box) {
 		var inst = _list[| i];
 		switch(inst.object_index) {
 			case oResource:
-				inst.hit();
+				if	(global.active_effect != global.Effects.Buff) {
+					inst.hit(1);
+				} else {
+					inst.hit(2);
+				}
 				break;
 			case oEnemy:
-				var hit_spd = 5;
-				if (global.active_effect == global.Effects.Buff) {
-					hit_spd = 8;
+				if (global.active_effect != global.Effects.Buff) {
+					inst.knockback(1, 5, dir);
+				} else {
+					inst.knockback(2, 8, dir);
 				}
-				inst.knockback(hit_spd, dir);
+				break;
+			case oMaterialMetal:
+			case oMaterialRock:
+			case oMaterialPlastic:
+				inst.collect();
 				break;
 		}
 	}
 	ds_list_destroy(_list);
 }
+
+function clock_update() {
+	var mins = global.data.Time.minutes;
+	is_hot = (mins >= 8 * 60 && mins <= 20 * 60);
+}
+
+global.Interface.Clock.add_listener(object_index);
+
+clock_update();

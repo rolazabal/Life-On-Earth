@@ -79,18 +79,14 @@ function process_events() {
 	}
 }
 
-ts = 0;
-
-function start_time_session() {
+function start_time_session(save_val) {
 	// current time values
-	ts = date_current_datetime();
-	global.data.Time.i_timestamp = ts;
-	global.week_day = date_get_weekday(global.data.Time.i_timestamp);
-	global.data.Time.minutes = get_ts_minutes(global.data.Time.i_timestamp);
+	var ts = global.data.Time.i_timestamp;
+	global.week_day = date_get_weekday(ts);
+	global.data.Time.minutes = get_ts_minutes(ts);
 	update_time_display();
 	
-	// load save file
-	var save_val = scr_load_save(ts);
+	// check save values
 	if (save_val != noone) {
 		// process time shift
 		for (i = 0; i < save_val[0]; i ++) {
@@ -116,8 +112,6 @@ function start_time_session() {
 		scr_populate_Milestones();
 		init_day(false);
 	}
-	
-	global.day_progress = global.data.Time.minutes / day_mins;
 	
 	process_events();
 	

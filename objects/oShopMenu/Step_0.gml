@@ -18,7 +18,7 @@ switch(state) {
 							ds_queue_enqueue(basura, c_box);
 							ds_queue_enqueue(basura, t_box);
 							c_box = noone;
-							t_box = scr_text(t_x1, t_y1, c_x2, t_y2, text_spd, goodbyes[0], text_effect, false);
+							t_box = scr_text(t_x1, t_y1, c_x2, t_y2, goodbyes[0], text_spd, text_effect, false, true);
 							state = States.Farewell;
 							break;
 						default:
@@ -29,22 +29,12 @@ switch(state) {
 					}
 				}
 			}
-		} else {
-			if (global.b_press) {
-				t_box.skip();	
-			}
 		}
 		break;
 	case States.Farewell:
-		if (t_box.complete) {
-			if (global.a_press) {
-				instance_destroy(t_box);
-				instance_destroy();
-			}
-		} else {
-			if (global.b_press) {
-				t_box.skip();	
-			}
+		if (t_box.terminated) {
+			instance_destroy(t_box);
+			instance_destroy();
 		}
 		break;
 	default:

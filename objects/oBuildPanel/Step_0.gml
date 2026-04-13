@@ -1,15 +1,9 @@
 switch(state) {
 	case States.Select:
 		if (instance_exists(t_box)) {
-			if (t_box.complete) {
-				if (global.a_press) {
-					ds_queue_enqueue(oShopMenu.basura, t_box);
-					c_box.activate();
-				}
-			} else {
-				if (global.b_press) {
-					t_box.skip();	
-				}
+			if (t_box.terminated) {
+				ds_queue_enqueue(oShopMenu.basura, t_box);
+				c_box.activate();
 			}
 			exit;
 		}
@@ -33,7 +27,7 @@ switch(state) {
 					state = States.Transition;
 				} else {
 					scr_play_sfx(sfxNegative);
-					t_box = scr_text(c_x1, c_y2, c_x2, global.gHeight, 2, deny_text, 0, false);	
+					t_box = scr_text(c_x1, c_y2, c_x2, global.gHeight, deny_text, 2, 0, false, true);	
 				}
 			}
 		}

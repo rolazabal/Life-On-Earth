@@ -12,6 +12,10 @@ switch(state) {
 		}
 		if (global.a_press) {
 			state = States.Transaction;
+			if (panels[panel_index].efficiency > 66) {
+				t_box = scr_dialogue([[no_need_text, 2, 0]], false);
+				exit;
+			}
 			var trans = oShopMenu.transaction(cost);
 			if (trans) {
 				scr_play_sfx(sfxUpgrade);

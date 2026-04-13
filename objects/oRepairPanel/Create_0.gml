@@ -12,6 +12,7 @@ error_text = "You don't have any repairable panels,^ actually.";
 question_text = "Which panel do you want to repair?";
 transaction_fail_text = "You lack the resources for this repair.";
 transaction_text = "Great!^ All fixed!";
+no_need_text = "This panel is doing fine right now,^ no need to repair it!";
 
 panels = [];
 panel_index = 0;

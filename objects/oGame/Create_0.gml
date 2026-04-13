@@ -55,15 +55,15 @@ function init_globals() {
 			house_open: false,
 		},
 		Progress: {
-			collected_treasures: [0, 1],
+			locked_treasures: [0, 1],
 			has_sword: true,
-			treasure1_struct: false,
-			treasure2_struct: false,
-			treasure3_struct: false,
-			treasure4_struct: false,
-			treasure5_struct: false,
-			treasure6_struct: false,
-			treasure7_struct: false,
+			unlock1: false,
+			unlock2: false,
+			unlock3: false,
+			unlock4: false,
+			unlock5: false,
+			unlock6: false,
+			unlock7: false,
 		}
 	};
 	
@@ -112,7 +112,7 @@ function init_globals() {
 	};
 	
 	// 0 - 1 of progress
-	global.day_progress = 0;
+	//global.day_progress = 0;
 	
 	// set by camera object create
 	global.gWidth = 0;
@@ -126,9 +126,9 @@ function init_globals() {
 	global.textbox_y2 = global.gHeight - 22;
 	
 	global.Effects = {
-		Invisible: {steps: 60 * 15, store: -1, paused: false},
-		Buff: {steps: 60 * 15, store: -1, paused: false},
-		HeatResist: {steps: 60 * 15, store: -1, paused: false},
+		Invisible: {steps: 60 * 15, store: -1, paused: false, img: 1},
+		Buff: {steps: 60 * 15, store: -1, paused: false, img: 0},
+		HeatResist: {steps: 3600 * 2, store: -1, paused: false, img: 2},
 	};
 	global.active_effect = noone;
 	
@@ -238,9 +238,17 @@ function upgrade_solar_panel(index) {
 }
 
 function start_session() {
-	global.Interface.Bots =  instance_create_layer(0, 0, "Persistent", oBots);
-	global.Interface.Clock.start_time_session();
+	global.data.Time.i_timestamp = date_current_datetime();
+	// create clock dependent interfaces
 	global.Interface.Hud = instance_create_layer(0, 0, "Persistent", oHud);
+	global.Interface.Bots =  instance_create_layer(0, 0, "Persistent", oBots);
+	// load save
+	var save_val = scr_load_save(global.data.Time.i_timestamp);
+	global.Interface.Clock.start_time_session(save_val);
+	if (save_val == noone) {
+		scene_generic(oSceneIntro);
+		return;
+	}
 	room_goto_next();
 }
 
@@ -254,12 +262,7 @@ function hurt_player(damage) {
 }
 
 function collect_treasure(index) {
-	var treasure = global.Treasures[index];
-	if (treasure.collected) {
-		return;	
-	}
-	treasure.collected = true;
-	array_push(global.data.Progress.collected_treasures, index);
+	array_push(global.data.Progress.locked_treasures, index);
 }
 
 function toggle_bgm() {
@@ -289,6 +292,10 @@ function set_effect(effect) {
 	global.active_effect = effect;
 	alarm[0] = global.active_effect.steps;
 	return true;
+}
+
+function get_day_pct() {
+	return global.data.Time.minutes / global.Interface.Clock.day_mins;
 }
 
 intro_sequence = false;

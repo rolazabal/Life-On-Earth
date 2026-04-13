@@ -6,7 +6,6 @@ warp.target_room = rWorkshop;
 warp.target_x = 160;
 warp.target_y = 288;
 warp.target_dir = global.Directions.N;
-warp.locked = !global.data.Shop.open;
 
 global.Interface.Clock.add_listener(object_index);
 

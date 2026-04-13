@@ -1,17 +1,19 @@
-// state
-complete = false;
-
-// rendering
+// properties
+control = false;
+silent = false;
 font = fText;
 base_color = c_white;
-base_spd = 0;
-pause_spd = 0;
-input = "";
+complete = false;
+terminated = false;
+
+// rendering
 t_arr = [];
 t_len = 0;
 draw_i = -1;
-h_lim = display_get_gui_width() - 128;
-v_lim = display_get_gui_height() - 64;
+h_lim = 0;
+v_lim = 0;
+x_margin = 6;
+y_margin = 3;
 
 // text effects
 angle = 0;
@@ -22,28 +24,29 @@ Effects = {
 };
 effect = Effects.Shake;
 
-silent = false;
-
-function format(text) {
+function format(text, _spd) {
 	var input_len = string_length(text);
-	pause_spd = base_spd * 5;
+	if (input_len < 1) {
+		return false;	
+	}
+	var pause_spd = _spd * 5;
 	depth = -1;
 	var cur_color = base_color;
 	var cur_word = 0; // keep track of last word start index
 	var carry = 0; // indicates new word has started
 	line = 0;
-	line_x = x;
+	line_x = x + x_margin;
 	line_y = y;
 	draw_set_font(font);
-	row_height = string_height("A") * 1.25;
+	row_height = string_height("A");
 	// helper, returns false if the new line does not fit the textbox size
 	var new_line = function(text) {
 		line_y += row_height;
-		if (v_lim < line_y) {
+		if (v_lim - y_margin < line_y + row_height) {
 			show_debug_message(string(object_index) + " warning: line \"" + text + "\" extends beyond vertical limit!");
 			return false;
 		}
-		line_x = x;
+		line_x = x + x_margin;
 		line ++;
 		return true;
 	}
@@ -51,25 +54,11 @@ function format(text) {
 	for (var i = 1; i <= input_len; i ++) {
 		var c = string_char_at(text, i);
 		if (c != "^" && c != "{" && c != "}" && c != "\n") {
-			// current character should be printed
-			// first check for text wrapping
-			if (h_lim < line_x) {
-				if (!new_line(text)) {
-					return;	
-				}
-				// move all characters in current word to new line
-				for (var j = cur_word; j < t_len; j ++) {
-					t_arr[j]._x = line_x;
-					t_arr[j]._y = line_y;
-					t_arr[j].line = line;
-					line_x += t_arr[j].width;
-				}
-			}
-			// add the character
+			// current character at t_len should be printed
 			var char_data = {
 				char: c,
 				color: cur_color,
-				spd: base_spd,
+				spd: _spd,
 				_x: line_x,
 				_y: line_y, 
 				x_off: 0,
@@ -81,10 +70,25 @@ function format(text) {
 			line_x += t_arr[t_len ++].width;
 			// check whether this character either ends a word or starts a new one
 			if (c == " ") {
+				// skip text wrapping for spaces
 				carry = 1;
+				continue;
 			} else if (carry) {
 				cur_word = t_len - 1;
 				carry = 0;
+			}
+			// check for text wrapping
+			if (h_lim - x_margin < line_x) {
+				if (!new_line(text)) {
+					return true;	
+				}
+				// move all characters in current word to new line
+				for (var j = cur_word; j < t_len; j ++) {
+					t_arr[j]._x = line_x;
+					t_arr[j]._y = line_y;
+					t_arr[j].line = line;
+					line_x += t_arr[j].width;
+				}
 			}
 		} else {
 			// character is format
@@ -121,8 +125,21 @@ function format(text) {
 			}
 		}
 	}
+	return true;
 }
-	
+
 function skip() {
 	draw_i = t_len - 1;		
+}
+
+function initialize(str, spd, text_effect, isSilent, controllable) {
+	if (!format(str, spd)) {
+		complete = true;
+		terminated = true;
+		return;
+	}
+	effect = text_effect;
+	silent = isSilent;
+	control = controllable;
+	alarm[0] = t_arr[++draw_i].spd;
 }

@@ -72,14 +72,14 @@ function apply_spd(_spd, _dir) {
 	y = n_y;
 }
 
-function knockback(_spd, _dir) {
+function knockback(points, _spd, _dir) {
 	if (alarm[Alarms.Knockback.index] > -1) {
 		return;
 	}
 	scr_play_sfx(sfxHitMetal);
 	kb_dir = _dir;
 	kb_spd = _spd * 1.5;
-	hp --;
+	hp = clamp(hp - points, 0, max_hp);
 	alarm[Alarms.Knockback.index] = Alarms.Knockback.steps;
 	state = States.KB;
 }

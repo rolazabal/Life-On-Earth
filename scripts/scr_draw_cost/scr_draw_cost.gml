@@ -13,7 +13,7 @@ function scr_draw_cost(_x, _y, cost, font, title_str) {
 		if (struct_exists(cost, list[i])) {
 			var price = cost[$ list[i]];
 			draw_sprite(sprites[i], 0, _x, _y + line * line_height);
-			draw_text(_x + sprite_get_width(sprites[i]), _y + line++ * line_height, string(price));
+			draw_text(_x + sprite_get_width(sprites[i]), _y + line++ * line_height, "x" + string(price));
 		}
 	}
 }

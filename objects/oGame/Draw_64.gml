@@ -1,5 +1,6 @@
+/*
 if (room == rTitle) {
-	//exit;	
+	exit;	
 }
 
 draw_set_font(fText);
@@ -9,7 +10,7 @@ if (global.active_effect != noone) {
 	draw_text(200 + 32, 200, string(global.active_effect.paused) +" : "+ string(global.active_effect.store));	
 }
 
-/*
+
 hud_x1 = 0;
 hud_y1 = 0;
 hud_x2 = display_get_gui_width();

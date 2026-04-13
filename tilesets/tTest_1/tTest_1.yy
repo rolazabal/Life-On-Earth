@@ -2,7 +2,8 @@
   "$GMTileSet":"v1",
   "%Name":"tTest_1",
   "autoTileSets":[
-    {"$GMAutoTileSet":"","%Name":"autotile_1","closed_edge":true,"name":"autotile_1","resourceType":"GMAutoTileSet","resourceVersion":"2.0","tiles":[26,59,56,57,35,51,19,11,32,18,40,10,34,3,2,27,],},
+    {"$GMAutoTileSet":"","%Name":"autotile_1","closed_edge":true,"name":"autotile_1","resourceType":"GMAutoTileSet","resourceVersion":"2.0","tiles":[61,2,3,49,14,60,27,48,15,26,63,51,86,84,87,12,],},
+    {"$GMAutoTileSet":"","%Name":"autotile_2","closed_edge":false,"name":"autotile_2","resourceType":"GMAutoTileSet","resourceVersion":"2.0","tiles":[65,18,19,53,30,64,42,52,31,43,67,55,90,88,91,12,],},
   ],
   "macroPageTiles":{
     "SerialiseHeight":27,
@@ -15,7 +16,7 @@
     "TileDataFormat":1,
   },
   "name":"tTest_1",
-  "out_columns":10,
+  "out_columns":12,
   "out_tilehborder":2,
   "out_tilevborder":2,
   "parent":{
@@ -41,5 +42,5 @@
   "tileWidth":16,
   "tilexoff":0,
   "tileyoff":0,
-  "tile_count":96,
+  "tile_count":144,
 }

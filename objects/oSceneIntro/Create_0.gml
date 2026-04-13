@@ -8,6 +8,9 @@ fade_steps = 60;
 diag = noone;
 
 function initialize() {
+	room_goto_next();
+	end_cutscene();
+	return;
 	fade_out(0);
 	instance_create_layer(0, 0, "Instances", oPlayer);
 	oGame.demo_started = true;

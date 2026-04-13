@@ -21,7 +21,7 @@ function talk() {
 	scene_dialogue([[text, 2, 0]], noone);
 }
 
-pct = oGame.get_battery_pct();
+pct = 0;
 
 global.Interface.Clock.add_listener(object_index);
 
