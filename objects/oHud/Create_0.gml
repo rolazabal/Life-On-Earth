@@ -64,3 +64,10 @@ function pull() {
 function isAnimating() {
 	return animation != noone;	
 }
+
+function effect_time_string(steps) {
+	var seconds = ceil(steps / 60);
+	var minutes = floor(seconds / 60);
+	seconds = seconds % 60;
+	return string(minutes) + ":" + (seconds < 10 ? "0" : "") + string(seconds);
+}

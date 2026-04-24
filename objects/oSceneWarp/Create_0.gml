@@ -14,5 +14,8 @@ function initialize() {
 			alarm[0] = animation_steps;
 		}
 	}
+	with (oEnemy) {
+		deactivate();	
+	}
 	active = true;
 }

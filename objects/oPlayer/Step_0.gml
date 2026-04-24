@@ -4,7 +4,12 @@ if (!active) {
 
 // start heat effect
 if (room == rDesert &&  alarm[Alarms.Heat.index] == -1 && is_hot) {
-	alarm[Alarms.Heat.index] = Alarms.Heat.steps * (1 + (global.active_effect == global.Effects.HeatResist));
+	alarm[Alarms.Heat.index] = Alarms.Heat.steps;
+}
+
+// hurt color effect
+if (alarm[Alarms.Hurt.index] > -1) {
+	image_blend = merge_color(c_white, c_red, alarm[Alarms.Hurt.index] / Alarms.Hurt.steps);
 }
 
 if (controllable) {	

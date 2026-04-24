@@ -3,7 +3,7 @@ options = [
 	"Treasure",
 	"Settings",
 	"Save",
-	"Exit"
+	"Close"
 ];
 panels = [
 	oInventoryPanel,
@@ -31,6 +31,8 @@ p_y2 = c_y2;
 
 p_cur = noone;
 active = true;
+
+accent_color = c_navy;
 
 function new_panel(_id) {
 	if (instance_exists(p_cur)) {

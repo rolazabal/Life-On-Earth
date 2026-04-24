@@ -7,7 +7,6 @@ switch(state) {
 			c_box.select(true);
 		}
 		if (global.a_press) {
-			exit;
 			c_box.deactivate();
 			oMenu.deactivate();
 			var index = c_box.cursor;
@@ -23,12 +22,12 @@ switch(state) {
 		}
 		break;
 	case States.Quit:
-		if (t_box.complete && global.a_press) {
+		if (t_box.terminated) {
 			game_restart();
 		}
 		break;
 	case States.Save:
-		if (t_box.complete && global.a_press) {
+		if (t_box.terminated) {
 			update_desc("");
 			c_box.activate();
 			oMenu.activate();

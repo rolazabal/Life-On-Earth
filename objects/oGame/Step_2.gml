@@ -11,7 +11,7 @@ if (global.active_cutscene == noone) {
 			if (ds_queue_empty(global.bgm_queue) && !audio_is_playing(song)) {
 				if (global.data.Settings.bgm) {
 					audio_stop_sound(global.cur_bgm);
-					audio_play_sound(song, 2, true);
+					global.bgm_radio = audio_play_sound(song, 2, true);
 				}
 				global.cur_bgm = song;
 			}

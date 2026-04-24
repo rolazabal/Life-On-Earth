@@ -18,7 +18,7 @@ switch(state) {
 							ds_queue_enqueue(basura, c_box);
 							ds_queue_enqueue(basura, t_box);
 							c_box = noone;
-							t_box = scr_text(t_x1, t_y1, c_x2, t_y2, goodbyes[0], text_spd, text_effect, false, true);
+							t_box = scr_text(t_x1, t_y1, c_x2, t_y2, goodbyes[round(random_range(0, bye_len - 1))], text_spd, text_effect, false, true);
 							state = States.Farewell;
 							break;
 						default:

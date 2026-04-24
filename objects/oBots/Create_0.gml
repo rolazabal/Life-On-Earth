@@ -163,13 +163,62 @@ function move_in() {
 }
 
 function save() {
+	ini_open(SAVE_FILE);
 	// save queued move ins
+	var dummy_q = ds_queue_create();
+	ds_queue_copy(dummy_q, move_in_queue);
+	var number = ds_queue_size(dummy_q);
+	// write number
+	ini_write_real("MoveIn", "number", number);
+	var i = 0;
+	while(!ds_queue_empty(dummy_q)) {
+		var move_in = ds_queue_dequeue(dummy_q);
+		number = array_length(move_in);
+		// write move in data
+		var section = "MoveIn_" + string(i);
+		ini_write_real(section, "bot_no", number);
+		for (var j = 0; j < number; j ++) {
+			var name = move_in[j];
+			// write name
+			ini_write_string(section, "bot_" + string(j), name);
+		}
+		i ++;
+	}
 }
 
 function load() {
-	// register bots
+	// load saved move ins
+	if (!file_exists(DESERT_FILE)) {
+		return;	
+	}
+	ini_open(DESERT_FILE);
+	
+	var number = ini_read_real("MoveIn", "number", 0);
+	for (var i = 0; i < number; i ++) {
+		var section = "MoveIn_" + string(i);
+		var bot_no = ini_read_real(section, "bot_no", 0);
+		var move_in = [];
+		var check = false;
+		for (var j = 0; j < bot_no; j ++) {
+			var name = ini_read_real(section, "bot_" + string(j), "");
+			if (name == "") {
+				continue;	
+			}
+			check = true;
+			array_push(selected, name);
+			// register this bot as seen
+			var _bot =  global.Bots[$ selected[i]];
+			_bot.seen = true;
+		}
+		if (!check) {
+			continue;
+		}
+		ds_queue_enqueue(move_in_queue, move_in);
+	}
+	
+	ini_close();
+	
 	register_bots();
-	// load saved move ins	
 }
 
 function register_bots() {

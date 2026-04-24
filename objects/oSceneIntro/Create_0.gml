@@ -7,17 +7,16 @@ fade_steps = 60;
 
 diag = noone;
 
+frame1 = 0;
+frame2 = 0;
+
+skipp = noone;
+
+player_y = 300;
+
 function initialize() {
-	room_goto_next();
-	end_cutscene();
-	return;
-	fade_out(0);
-	instance_create_layer(0, 0, "Instances", oPlayer);
-	oGame.demo_started = true;
-	oStructLocalizer.teleport();
-	instance_deactivate_object(oEnemy);
-	oPlayer.deactivate();
+	frame1 = new_overlay(sFrames, 0, 0, 0, 1, 0);
+	alarm[2] = fade_steps;
 	global.Interface.Hud.hide();
-	diag = scr_dialogue([["After much exploration in the desert,^ you have arrived at an ancient ruin said to contain the {ywonderful treasure}.", 2, 0]], false);
-	active = true;	
+	active = true;
 }

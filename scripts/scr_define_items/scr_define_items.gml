@@ -30,10 +30,10 @@ function scr_define_items(){
 			description: "A scorching soda that increases your tolerance to extreme temperatures temporarily.",
 			use_script: scr_use_hot_juice
 		},
-		breadcrumbs: {
-			name: "breadcrumbs",
+		bread_crumbs: {
+			name: "bread crumbs",
 			cost: {rock: 10},
-			description: "These help you find your way back home [desert use only].",
+			description: "These help you find your way back to the cluster. {g[desert use only]",
 			use_script: scr_use_breadcrumbs
 		},
 	};

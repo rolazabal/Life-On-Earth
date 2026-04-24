@@ -18,12 +18,14 @@ seq = 0;
 fade_color = c_white;
 
 function new_overlay(sprite_id, image, x_pos, y_pos, scale, alpha) {
-	overlay.spr_id = sprite_id;
-	overlay.img = image;
-	overlay._x = x_pos;
-	overlay._y = y_pos;
-	overlay.scale = scale;
-	overlay.alpha = alpha;
+	var overlay = {
+		spr_id: sprite_id,
+		img: image,
+		_x: x_pos,
+		_y: y_pos,
+		scale: scale,
+		alpha: alpha,
+	};
 	array_push(overlays, overlay);
 	return array_length(overlays) - 1;
 }

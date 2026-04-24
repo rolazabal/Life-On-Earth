@@ -8,11 +8,15 @@ state = States.Greeting;
 text_spd = 2;
 text_effect = 0;
 greetings = [
-	"Welcome to my workshop.^ What are you here for?",
+	"Hey,^ what can I help you with?",
+	"How's it going?",
 ];
+greet_len = array_length(greetings);
 goodbyes = [
-	"Thanks for stopping by!",
+	"Come back soon!",
+	"Thanks for visiting!",
 ];
+bye_len = array_length(goodbyes);
 options = [
 	"Trade",
 	"Build",
@@ -38,7 +42,7 @@ t_y1 = global.textbox_y1;
 t_x2 = global.textbox_x2 - choice_width;
 t_y2 = global.textbox_y2;
 
-t_box = scr_text(t_x1, t_y1, t_x2, t_y2, greetings[0], text_spd, text_effect, false, true);
+t_box = scr_text(t_x1, t_y1, t_x2, t_y2, greetings[round(random_range(0, greet_len - 1))], text_spd, text_effect, false, true);
 
 c_x1 = t_x2;
 c_y1 = t_y1;

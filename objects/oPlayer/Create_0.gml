@@ -100,7 +100,7 @@ function deactivate() {
 	// store heat damage timer only when in desert
 	if (is_hot) {
 		// make sure not to store -1
-		Alarms.Heat.store = clamp(alarm[Alarms.Heat.index], 0, Alarms.Heat.steps * 2);
+		Alarms.Heat.store = clamp(alarm[Alarms.Heat.index], 0, Alarms.Heat.steps);
 	}
 }
 
@@ -117,7 +117,6 @@ function activate() {
 		alarm[Alarms.Heat.index] = Alarms.Heat.store;
 		return;
 	}
-	
 	Alarms.Heat.store = Alarms.Heat.steps;
 }
 
@@ -131,7 +130,8 @@ Alarms = {
 	Attack2: {index: 1, steps: 26},
 	Cooldown: {index: 2, steps: 10},
 	Knockback: {index: 3, steps: 10},
-	Heat: {index: 4, steps: 3600, store: 3600 * (1 + (global.active_effect == global.Effects.HeatResist))}
+	Heat: {index: 4, steps: 3600, store: 3600 * (1 + (global.active_effect == global.Effects.HeatResist))},
+	Hurt: {index: 5, steps: 15}
 }
 
 function knockback(_spd, _dir) {

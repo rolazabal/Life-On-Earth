@@ -1,14 +1,20 @@
+audio_stop_sound(global.cur_amb);
+global.cur_amb = -1;
+
 switch(room) {
 	case rTitle:
 		global.Interface.Camera.set_shader(false);
 		scr_play_bgm(bgmTitle);
 		break;
 	case rTown:
-		global.Interface.Camera.set_target(oPlayer);
 		global.Interface.Camera.disable_culling();
 		global.Interface.Camera.set_shader(true);
 		scr_play_bgm(bgmTown);
 		handle_panels();
+		if (!global.data.Progress.arrival) {
+			global.Interface.Bots.hide();
+			scene_generic(oSceneTutorial);
+		}
 		break;
 	case rWorkshop:
 		global.Interface.Camera.set_shader(false);
@@ -17,6 +23,7 @@ switch(room) {
 	case rDesert:
 		global.Interface.Camera.enable_culling();
 		global.Interface.Camera.set_shader(true);
+		scr_play_ambience(ambWind);
 		play_hourly_bgm();
 		oDesert.generate();
 		break;
@@ -31,6 +38,13 @@ switch(room) {
 	case rCemetery:
 		global.Interface.Camera.set_shader(true);
 		scr_play_bgm(bgmTown2);
+		break;
+	case rLanding:
+		global.Interface.Camera.set_shader(true);
+		scr_play_ambience(ambWind);
+		break;
+	case rLagoon:
+		scr_play_ambience(ambWind);
 	default:
 		global.Interface.Camera.set_shader(true);
 }

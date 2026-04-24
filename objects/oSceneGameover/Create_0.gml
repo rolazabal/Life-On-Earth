@@ -10,7 +10,11 @@ function initialize() {
 	oPlayer.deactivate();
 	
 	fade_out(fade_steps);
-	//global.Interface.Hud.push();
+	global.Interface.Hud.push();
+	
+	if (global.bgm_radio != noone) {
+		audio_sound_gain(global.bgm_radio, 0, fade_steps * 60);	
+	}
 	
 	active = true;
 }

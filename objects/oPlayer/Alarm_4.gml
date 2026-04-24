@@ -8,6 +8,9 @@ if (!is_hot) {
 	exit;	
 }
 
-oGame.hurt_player(1);
+if (global.active_effect != global.Effects.HeatResist) {
+	scr_play_sfx(sfxHurt);
+	oGame.hurt_player(1);
+}
 
-alarm[Alarms.Heat.index] = Alarms.Heat.steps * (1 + (global.active_effect == global.Effects.HeatResist));
+alarm[Alarms.Heat.index] = Alarms.Heat.steps;

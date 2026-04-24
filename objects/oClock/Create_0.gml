@@ -44,8 +44,8 @@ function process_energy(minutes) {
 		if (panel.efficiency <= 0 || !panel.active) {
 			continue;	
 		}
-		var charge_rate = global.panel_types[panel.type].wear_rate;
-		var wear_rate =  global.panel_types[panel.type].charge_rate;
+		var charge_rate = global.panel_types[panel.type].charge_rate;
+		var wear_rate =  global.panel_types[panel.type].wear_rate;
 		var i_eff = panel.efficiency;
 		var time = minutes;
 		// bound time in case that panel reaches 0 within minutes

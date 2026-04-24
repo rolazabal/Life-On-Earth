@@ -5,7 +5,7 @@ function scr_populate_Milestones() {
 			_script: {_id: scr_set_data, params: ["Progress", "treasure1_struct", true]}
 		},
 		{
-			day: round(random_range(10, 20)),
+			day: round(random_range(4, 7)),
 			_script: {_id: scr_move_in, params: []}
 		},
 	];

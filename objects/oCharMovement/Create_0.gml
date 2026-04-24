@@ -41,7 +41,7 @@ function move_char(move_dir, move_spd, move_distance) {
 	distance = move_distance;
 }
 
-alarm[0] = round(random_range(patt.t_range[0] * 60, patt.t_range[1] * 60));
+//alarm[0] = round(random_range(patt.t_range[0] * 60, patt.t_range[1] * 60));
 
 function apply_spd(s, d) {
 	x_tot = round(lengthdir_x(s, d)) + x_subspd;

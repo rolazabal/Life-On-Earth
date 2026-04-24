@@ -13,9 +13,9 @@ States = {
 };
 state = States.Select;
 
-c_x1 = 0;
-c_y1 = 64;
-c_x2 = 128;
+c_x1 = 128;
+c_y1 = global.gHeight - 64;
+c_x2 = 128 + 80;
 c_y2 = global.gHeight;
 
 confirm_choices = ["Delete all data", "Nevermind"];

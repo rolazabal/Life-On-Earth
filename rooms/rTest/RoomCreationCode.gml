@@ -1,0 +1,1 @@
+global.Interface.Camera.set_shader(false);

@@ -10,12 +10,13 @@
 		
 		if (global.a_press) {
 			var selection = c_box2.cursor;
-			c_box2.deactivate();
+			instance_destroy(c_box2);
 			if (selection == 1) {
-				instance_destroy(c_box2);
 				c_box.activate();
 				state = States.Select;
 			} else {
+				instance_destroy(c_box);
+				instance_destroy();
 				scr_delete_save();
 				oGame.start_session();
 			}
@@ -48,8 +49,10 @@
 					state = States.Guide;
 					break;
 				case 0:
+					instance_destroy(c_box);
+					instance_destroy();
 					oGame.start_session();
 					break;
 			}
 		}
-}
+ }

@@ -23,7 +23,9 @@ add_obj(10* 32, 6* 32, oWornSolarPanel1);
 
 add_obj(1* 32, 8* 32, oWornSolarPanel1);
 add_obj(4* 32, 8* 32, oWornSolarPanel1);
-add_obj(8* 32, 8* 32, oChest);
+
+add_obj(8* 32, 8* 32, oTreasureChest_1);
+
 add_obj(10* 32, 8* 32, oWornSolarPanel1);
 
 add_obj(4* 32, 10* 32, oWornSolarPanel1);

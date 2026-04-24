@@ -10,7 +10,7 @@ deny_text = "Looks like you're short on materials.";
 stock = [
 	global.Items.batteries,
 	global.Items.mega_batteries,
-	global.Items.breadcrumbs,
+	global.Items.bread_crumbs,
 	global.Items.hot_juice,
 	global.Items.buff_juice,
 	global.Items.invisibility_juice
@@ -43,5 +43,5 @@ function update_desc() {
 	if (c_box.cursor == 0) {
 		return;
 	}
-	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, stock[c_box.cursor - 1].description, 1, 0, true, true);
+	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, stock[c_box.cursor - 1].description, 1, 0, true, false);
 }

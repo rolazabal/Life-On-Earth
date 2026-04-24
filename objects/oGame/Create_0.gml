@@ -10,9 +10,9 @@ function init_globals() {
 	global.data = {
 		Player: {
 			max_hp: 6,
-			hp: 6,
+			hp: 1,
 		},
-		Inventory: [global.Items.batteries, global.Items.breadcrumbs, global.Items.buff_juice],
+		Inventory: [],
 		Time: {
 			i_timestamp: 0,
 			minutes: 0,
@@ -23,28 +23,25 @@ function init_globals() {
 			sfx: true,
 		},
 		Resources: {
-			rock: 40,
-			metal: 40,
+			rock: 0,
+			metal: 0,
 			plastic: 0,
 		},
 		Cluster: {
 			bots: [
-				{bot: global.Bots.bot2, active: false},
-				{bot: global.Bots.bot3, active: false},
-				{bot: global.Bots.bot4, active: false},
-				{bot: global.Bots.bot5, active: false},
-				{bot: global.Bots.bot6, active: false},
-				{bot: global.Bots.bot7, active: false},
-				{bot: global.Bots.bot8, active: false},
+				{bot: global.Bots.Angel, active: false},
+				{bot: global.Bots.Maria, active: false},
+				{bot: global.Bots.Carmen, active: false},
+				{bot: global.Bots.Victor, active: false}
 			],
 			battery: {type: 0, charge: 749, max_charge: 1000},
 			next_panel_index: 2,
 			panels: [
-				{type: 0, active: true, efficiency: 50, _x: 192, _y: 576, _id: noone},
-				{type: 0, active: true, efficiency: 55, _x: 288, _y: 576, _id: noone},
+				{type: 0, active: true, efficiency: 80, _x: 192, _y: 576, _id: noone},
+				{type: 0, active: true, efficiency: 88, _x: 288, _y: 576, _id: noone},
 			],
 			grave: [
-				{bot: global.Bots.bot1, day: 0, type: 0},
+				//{bot: global.Bots.bot1, day: 0, type: 0},
 			],
 		},
 		DayQueue: ds_priority_create(),
@@ -55,8 +52,10 @@ function init_globals() {
 			house_open: false,
 		},
 		Progress: {
-			locked_treasures: [0, 1],
-			has_sword: true,
+			locked_treasures: [],
+			has_sword: false,
+			arrival: false,
+			dorian_intro: false,
 			unlock1: false,
 			unlock2: false,
 			unlock3: false,
@@ -70,6 +69,8 @@ function init_globals() {
 	// music
 	global.bgm_queue = ds_queue_create();
 	global.cur_bgm = -1;
+	global.bgm_radio = noone;
+	global.cur_amb = -1;
 	global.hourly_songs = [
 		{song: bgmRondo, hour: 0},
 		{song: bgmHarpy, hour: 4},
@@ -102,6 +103,7 @@ function init_globals() {
 	#macro SAVE_FILE "save.ini"
 	#macro DESERT_FILE "desert.ini"
 	#macro MAX_POPULATION 20
+	#macro VER_STR "beta 2"
 	
 	global.Interface = {
 		Clock: instance_create_layer(0, 0, "Persistent", oClock),
@@ -110,9 +112,6 @@ function init_globals() {
 		Hud: noone,
 		Bots: noone,
 	};
-	
-	// 0 - 1 of progress
-	//global.day_progress = 0;
 	
 	// set by camera object create
 	global.gWidth = 0;
@@ -247,9 +246,9 @@ function start_session() {
 	global.Interface.Clock.start_time_session(save_val);
 	if (save_val == noone) {
 		scene_generic(oSceneIntro);
-		return;
+	} else {
+		scene_generic(oSceneContinue);
 	}
-	room_goto_next();
 }
 
 function hurt_player(damage) {
@@ -258,6 +257,10 @@ function hurt_player(damage) {
 	// check gameover
 	if (global.data.Player.hp < 1) {
 		scene_generic(oSceneGameover);	
+	}
+	
+	with (oPlayer) {
+		alarm[Alarms.Hurt.index] = Alarms.Hurt.steps;	
 	}
 }
 
@@ -279,6 +282,11 @@ function toggle_bgm() {
 
 function toggle_sfx() {
 	global.data.Settings.sfx = !global.data.Settings.sfx;
+	if (global.data.Settings.sfx && global.cur_amb != -1) {
+		scr_play_ambience(global.cur_amb);
+	} else {
+		audio_stop_sound(global.cur_amb);
+	}
 }
 
 function get_battery_pct() {

@@ -45,20 +45,22 @@ struct_range = [.5, .7];
 
 // structures
 base_structures = [
-	{index: oStructShrine1, weight: 2, singleton: false, safe: false},
-	{index: oStructShrine2, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine3, weight: 4, singleton: false, safe: false},
+	{index: oStructShrine1, weight: 16, singleton: false, safe: false},
+	{index: oStructShrine2, weight: 2, singleton: false, safe: false},
+	{index: oStructShrine3, weight: 16, singleton: false, safe: false},
+	{index: oStructShrine4, weight: 1, singleton: false, safe: true},
+	{index: oStructOasis1, weight: 1, singleton: false, safe: true},
 ];
 b_len = array_length(base_structures);
 
 other_structures = [
 	{index: oStructTown, weight: 1, singleton: true, safe: true},
 	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
+	{index: oStructHold1, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm2, weight: 1, singleton: true, safe: true},
+	{index: oStructHold2, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm3, weight: 1, singleton: true, safe: true},
+	{index: oStructHold3, weight: 1, singleton: true, safe: true},
 ];
 o_len = array_length(other_structures);
 
@@ -127,7 +129,7 @@ function process_structures() {
 	}
 	for (var i = 0; i < o_len; i ++) {
 		if (_spawn[i]) {
-			array_push(struct_dict, b_len + i + 1);
+			array_push(struct_dict, b_len + i);
 		}
 	}
 }
@@ -282,7 +284,7 @@ function save() {
 	len = array_length(struct_dict) - b_len;
 	ini_write_real("Info", "struct_no", len);
 	for (var i = 0; i < len; i ++) {
-		ini_write_real("structs", string(i), struct_dict[b_len + i]);
+		ini_write_real("Info", "struct_" + string(i), struct_dict[b_len + i]);
 	}
 	
 	len = array_length(struct_state);
@@ -317,9 +319,36 @@ function load() {
 		}
 	}
 	
-	// load structures
+	// populate structure dictionary
+	// base
+	for (var i = 0; i < b_len; i ++) {
+		array_push(struct_dict, i);
+	}
+	// others
+	var struct_len = ini_read_real("Info", "struct_no", 0);
+	for (var i = 0; i < struct_len; i ++) {
+		var index = ini_read_real("Info", "struct_" + string(i), -1);
+		if (index == -1) {
+			continue;	
+		}
+		array_push(struct_dict, index);
+	}
 	
 	// load structure states
+	var states_len = ini_read_real("Info", "state_no", 0);
+	for (var i = 0; i < states_len; i ++) {
+		var section = "State_" + string(i);
+		var state_len = ini_read_real(section, "len", 0);
+		var state_arr = [];
+		for (var j = 0; j < state_len; j ++) {
+			var state = ini_read_real(section, string(j), -1);
+			if (state == -1) {
+				continue;	
+			}
+			array_push(state_arr, state);
+		}
+		array_push(struct_state, state_arr);
+	}
 	
 	ini_close();
 }

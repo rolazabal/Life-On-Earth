@@ -8,7 +8,7 @@ States = {
 };
 state = States.Select;
 
-select_tip = "B: back, A: upgrade panel";
+select_tip = "X: back, C: upgrade";
 error_text = "You don't have any upgradable panels,^ actually.";
 question_text = "Which panel do you want to upgrade?";
 transaction_fail_text = "You lack the resources for this upgrade.";

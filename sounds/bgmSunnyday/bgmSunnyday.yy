@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":91.111115,
+  "duration":88.888885,
   "exportDir":"",
   "name":"bgmSunnyday",
   "parent":{

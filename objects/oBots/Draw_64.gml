@@ -22,7 +22,7 @@ for (var i = 0; i < len; i ++) {
 	var ref = global.data.Cluster.grave[i];
 	draw_text(128, text_y + space * i, ref.bot.name);
 }
-/*
+
 len = array_length(instances);
 for (var i = 0; i < len; i ++) {
 	//if (!instance_exists(instances[i])) {

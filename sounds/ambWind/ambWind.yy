@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"ambWind",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":797.53845,
+  "exportDir":"",
+  "name":"ambWind",
+  "parent":{
+    "name":"ambience",
+    "path":"folders/Audio/ambience.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"ambWind.ogg",
+  "volume":0.8,
+}

@@ -21,168 +21,168 @@ function scr_define_bots(){
 	};
 	
 	global.Bots = {
-		bot1: {
-			name: "bot1",
+		Jose: {
+			name: "Jose",
 			sprite: sArm,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot2: {
-			name: "bot2",
+		Carmen: {
+			name: "Carmen",
 			sprite: sArm,
 			color: c_aqua,
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
 			seen: 0,
 		},
-		bot3: {
-			name: "bot3",
+		Gladys: {
+			name: "Gladys",
 			sprite: sArm,
 			color: c_olive,
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
 			seen: 0,
 		},
-		bot4: {
-			name: "bot4",
+		Nydia: {
+			name: "Nydia",
 			sprite: sMagic,
 			color: c_teal,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot5: {
-			name: "bot5",
+		Maria: {
+			name: "Maria",
 			sprite: sMagic,
 			color: c_orange,
 			text_spd: 0,
 			walk_pattern: Patterns.Still,
 			seen: 0,
 		},
-		bot6: {
-			name: "bot6",
+		Zulma: {
+			name: "Zulma",
 			sprite: sTank,
 			color: c_silver,
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
 			seen: 0,
 		},
-		bot7: {
-			name: "bot7",
+		Jorge: {
+			name: "Jorge",
 			sprite: sTank,
 			color: c_maroon,
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
 			seen: 0,
 		},
-		bot8: {
-			name: "bot8",
+		Hector: {
+			name: "Hector",
 			sprite: sMagic,
 			color: c_lime,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot9: {
-			name: "bot9",
+		Luis: {
+			name: "Luis",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot10: {
-			name: "bot10",
+		Gilberto: {
+			name: "Gilberto",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot11: {
-			name: "bot11",
+		Nilda: {
+			name: "Nilda",
 			sprite: sArm,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot12: {
-			name: "bot12",
+		Carlos: {
+			name: "Carlos",
 			sprite: sMagic,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot13: {
-			name: "bot13",
+		Victor: {
+			name: "Victor",
 			sprite: sArm,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot14: {
-			name: "bot14",
+		Joseph: {
+			name: "Joseph",
 			sprite: sMagic,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot15: {
-			name: "bot15",
+		Juan: {
+			name: "Juan",
 			sprite: sArm,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot16: {
-			name: "bot16",
+		Miguel: {
+			name: "Miguel",
 			sprite: sMagic,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot17: {
-			name: "bot17",
+		Yolanda: {
+			name: "Yolanda",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot18: {
-			name: "bot18",
+		Angel: {
+			name: "Angel",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot19: {
-			name: "bot19",
+		Edwin: {
+			name: "Edwin",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot20: {
-			name: "bot20",
+		Gina: {
+			name: "Gina",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot21: {
-			name: "bot21",
+		Sonia: {
+			name: "Sonia",
 			sprite: sTank,
 			color: c_white,
 			text_spd: 0,

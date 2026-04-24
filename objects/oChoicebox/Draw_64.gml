@@ -16,3 +16,13 @@ if (active && len > 0) {
 	var rel_c = cursor - draw_i;
 	draw_sprite(spr_cursor, 0, x1, y1 + rel_c * line_height);
 }
+
+if (draw_i != 0) {
+	var mid = x1 + ((x2 - x1) / 2);
+	draw_sprite(sArrow, 0, mid, y1);
+}
+
+if (draw_i + line_no < len) {
+	var mid = x1 + ((x2 - x1) / 2);
+	draw_sprite(sArrow, 1, mid, y2);
+}

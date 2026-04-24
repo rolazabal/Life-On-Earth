@@ -2,10 +2,10 @@ camera = view_camera[0];
 var view_w = camera_get_view_width(camera);
 var view_h = camera_get_view_height(camera);
 display_set_gui_size(view_w, view_h);
-	global.gWidth = display_get_gui_width();
-	global.gHeight = display_get_gui_height();
+global.gWidth = display_get_gui_width();
+global.gHeight = display_get_gui_height();
 surface_resize(application_surface, view_w, view_h);
-window_set_size(1068, 768);
+//window_set_size(1068, 768);
 
 target_inst = noone;
 
@@ -20,6 +20,12 @@ outside = false;
 
 x_off = 0;
 y_off = 0;
+
+wHeight = 0;
+wWidth = 0;
+wRatio = 356 / 256;
+
+update_window_dimensions();
 
 function set_shader(_bool) {
 	outside = _bool;
@@ -61,4 +67,9 @@ function update_pos() {
 	}
 	x = lerp(x, target_inst.x + x_off, adv);
 	y = lerp(y, target_inst.y + y_off, adv);
+}
+
+function update_window_dimensions() {
+	wHeight = window_get_height();
+	wWidth = window_get_width();	
 }

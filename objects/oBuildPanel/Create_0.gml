@@ -14,10 +14,25 @@ c_x1 = 0;
 c_y1 = global.Interface.Hud.height;
 c_x2 = global.gWidth - info_width;
 c_y2 = global.textbox_y1;
-c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, ["back", "Panel level 1", "Panel level 2", "Panel level 3", "Panel level 4"]);
+
+var choices = ["back", "Panel level 1"];
+
+if (global.data.Progress.unlock2) {
+	array_push(choices, "Panel level 2");
+}
+
+if (global.data.Progress.unlock4) {
+	array_push(choices, "Panel level 3");
+}
+
+if (global.data.Progress.unlock6) {
+	array_push(choices, "Panel level 4");
+}
+
+c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, choices);
 
 built_text = "Thanks! ^It'll be ready tomorrow!";
-place_tip = "B: back, A: build here";
+place_tip = "X: back, C: build here";
 deny_text = "Looks like you're short on materials.";
 
 t_x1 = global.textbox_x1;

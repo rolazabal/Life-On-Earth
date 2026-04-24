@@ -48,7 +48,7 @@ Alarms = {
 };
 
 function find_target() {
-	if (instance_exists(oPlayer)) {
+	if (instance_exists(oPlayer) && global.active_effect != global.Effects.Invisible) {
 		t_x = oPlayer.x;
 		t_y = oPlayer.y;
 		return point_distance(x, y, t_x, t_y);

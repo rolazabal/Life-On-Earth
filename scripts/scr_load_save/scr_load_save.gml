@@ -7,7 +7,6 @@ function scr_load_save(ts){
 	}
 
 	ini_open(SAVE_FILE);
-	// load data struct
 		
 	// player
 	var section = "Player";
@@ -161,7 +160,7 @@ function scr_load_save(ts){
 	}
 	// check for time travel penalty
 	var date_diff = time_penalty;
-	if (past_ts >= ts) {
+	if (past_ts > ts) {
 		// time travel penalty
 		show_debug_message("time penalty enacted");
 	} else {
@@ -173,7 +172,52 @@ function scr_load_save(ts){
 		
 	// day queue
 	if (date_diff == 0) {
-		
+		section = "DayQueue";
+		var event_no = ini_read_real(section, "event_no", 0);
+		for (var i = 0; i < event_no; i ++) {
+			section = "Event_" + string(i);
+			var time = ini_read_real(section, "time", 0);
+			var scr_name = ini_read_string(section, "scr", "");
+			if (scr_name == "") {
+				continue;
+			}
+			var param_len = ini_read_real(section, "param_no", 0);
+			var params = [];
+			for (var j = 0; j < param_len; j ++) {
+				var param = ini_read_string(section, "param_" + string(j), "");
+				if (param == "") {
+					continue;	
+				}
+				// add parameter
+				array_push(params, param);
+			}
+			// create value
+			var _script = {
+				_id: asset_get_index(scr_name),
+				params: params
+			};
+			ds_priority_add(global.data.DayQueue, _script, time);
+		}
+	}
+	
+	// progress
+	section = "Progress";
+	var locked_no = ini_read_real(section, "locked_tres_no", 0);
+	for (var i = 0; i < locked_no; i ++) {
+		var tres = ini_read_real(section, "locked_tres_" + string(i), -1);
+		if (tres == -1) {
+			continue;	
+		}
+		array_push(global.data.Progress.locked_treasures, tres);
+	}
+	var names = struct_get_names(global.data.Progress);
+	var len = array_length(names);
+	for (var i = 0; i < len; i ++) {
+		if (names[i] == "locked_treasures") {
+			continue;	
+		}
+		var value = ini_read_real(section, names[i], 0);
+		global.data.Progress[$ names[i]] = value;
 	}
 		
 	global.data.Time.days_passed += date_diff;

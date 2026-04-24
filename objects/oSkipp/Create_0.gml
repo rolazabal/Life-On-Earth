@@ -41,6 +41,9 @@ function activate() {
 }
 
 function talk() {
+	if (!global.data.Progress.has_sword) {
+		scene_generic(oSceneHQ);
+	}
 	var check = false;
 	var dialogue = [];
 	var collected = global.data.Progress.locked_treasures;
@@ -62,7 +65,7 @@ function talk() {
 	// check results
 	if (!check) {
 		// no locked treasures
-		dialogue = [["You can show me any {ytreasures} you find in the desert!", 2, 0]];
+		dialogue = [["The desert changes its layout every couple of days.", 2, 0]];
 	} else {
 		// add opening text
 		array_insert(dialogue, 0, unlock_text);

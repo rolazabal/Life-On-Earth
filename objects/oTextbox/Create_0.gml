@@ -24,6 +24,8 @@ Effects = {
 };
 effect = Effects.Shake;
 
+cursor_width = sprite_get_width(sCursor) / 2;
+
 function format(text, _spd) {
 	var input_len = string_length(text);
 	if (input_len < 1) {

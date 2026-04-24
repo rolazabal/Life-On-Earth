@@ -9,7 +9,9 @@ menu = noone;
 function initialize() {
 	oPlayer.deactivate();
 	//if (instance_exists(oEnemy)) {
-		instance_deactivate_object(oEnemy);	
+	with (oEnemy) {
+		deactivate();	
+	}
 	//}
 	active = true;
 }

@@ -16,6 +16,10 @@ function initialize() {
 	
 	array_push(global.data.Inventory, item);
 	
+	with (oEnemy) {
+		deactivate();	
+	}
+	
 	active = true;
 	
 }

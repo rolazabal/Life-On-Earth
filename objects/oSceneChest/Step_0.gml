@@ -10,6 +10,10 @@ switch(seq) {
 			
 			oPlayer.activate();
 			
+			with (oEnemy) {
+				activate();	
+			}
+			
 			end_cutscene();
 			
 		}

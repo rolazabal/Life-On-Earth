@@ -36,8 +36,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sChar",
-    "path":"sprites/sChar/sChar.yy",
+    "name":"sTank",
+    "path":"sprites/sTank/sTank.yy",
   },
   "spriteMaskId":null,
   "visible":false,

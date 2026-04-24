@@ -5,6 +5,7 @@ if (!active) {
 switch(seq) {
 	case 0:
 		if (effect_time == -1) {
+			scr_play_sfx(sfxDoor);
 			seq ++;	
 		}
 		break;
@@ -25,7 +26,6 @@ switch(seq) {
 		seq ++;
 		break;
 	case 2:
-		scr_play_sfx(sfxDoor);
 		global.Interface.Camera.enable_culling();
 		global.Interface.Camera.find_target();
 		fade_in(fade_steps);

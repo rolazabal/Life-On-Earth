@@ -1,4 +1,5 @@
 index = 0;
+feet = [noone, noone, noone]; // collision objects for type 4 feet
 
 function refresh() {
 	// sprite
@@ -19,6 +20,22 @@ function refresh() {
 	} else {
 		image_index = 2;
 	}
+	
+	if (panel.type != 3) {
+		return;	
+	}
+	
+	if (feet[0] == noone) {
+		feet[0] = instance_create_layer(x + 59, y + 59, "Instances", oSolarPanelFeet);	
+	}
+	
+	if (feet[1] == noone) {
+		feet[1] = instance_create_layer(x + 59, y + 28, "Instances", oSolarPanelFeet);	
+	}
+	
+	if (feet[2] == noone) {
+		feet[2] = instance_create_layer(x, y + 28, "Instances", oSolarPanelFeet);	
+	}
 }
 
 /*
@@ -29,5 +46,5 @@ function repair() {
 */
 
 function clock_update() {
-	show_debug_message("clock update");
+	//show_debug_message("clock update");
 }

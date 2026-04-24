@@ -94,7 +94,20 @@ function scr_save_game(){
 				}
 				break;
 			case "Progress":
-			
+				var keys = struct_get_names(global.data[$ sections[i]]);
+				var k_len = array_length(keys);
+				for (var j = 0; j < k_len; j ++) {
+					if (keys[j] == "locked_treasures") {
+						var l_len = array_length(global.data.Progress.locked_treasures);
+						ini_write_real(sections[i], "locked_tres_no", l_len);
+						for (var k = 0; k < l_len; k ++) {
+							ini_write_real(sections[i], "locked_tres_" + string(k), global.data.Progress.locked_treasures[k]);
+						}
+						continue;
+					}
+					var value = global.data[$ sections[i]][$ keys[j]];
+					ini_write_real(sections[i], keys[j], value);
+				}
 				break;
 			default:
 				var keys = struct_get_names(global.data[$ sections[i]]);

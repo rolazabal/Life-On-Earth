@@ -9,7 +9,7 @@ draw_sprite_stretched_ext(sFade, 0, 0, 0, display_get_gui_width(), display_get_g
 
 // draw overlays on top
 var o_len = array_length(overlays);
-for (var i = o_len - 1; i >= 0; i --) {
+for (var i = 0; i < o_len; i ++) {
 	var o = overlays[i];
 	draw_sprite_ext(o.spr_id, o.img, o._x, o._y, o.scale, o.scale, 0, c_white, o.alpha);
 }
