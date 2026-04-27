@@ -16,8 +16,8 @@
     "path":"folders/Objects/Characters.yy",
   },
   "parentObjectId":{
-    "name":"oCollisionBox",
-    "path":"objects/oCollisionBox/oCollisionBox.yy",
+    "name":"oSign",
+    "path":"objects/oSign/oSign.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -37,8 +37,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sTank",
-    "path":"sprites/sTank/sTank.yy",
+    "name":"sSkipp",
+    "path":"sprites/sSkipp/sSkipp.yy",
   },
   "spriteMaskId":null,
   "visible":false,

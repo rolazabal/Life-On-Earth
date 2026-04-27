@@ -23,7 +23,10 @@ y_off = 0;
 
 wHeight = 0;
 wWidth = 0;
-wRatio = 356 / 256;
+wRatio = view_w / view_h;
+
+dHeight = display_get_height();
+dWidth = display_get_width();
 
 update_window_dimensions();
 

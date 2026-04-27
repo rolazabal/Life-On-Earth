@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-priority = PRIORITY.MEDIUM;
+priority = PRIORITY.LOW;
 
 cur_menu = noone;
 basura = noone;

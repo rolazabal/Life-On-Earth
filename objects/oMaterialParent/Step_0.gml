@@ -5,16 +5,24 @@ if (!onFloor) {
 	y = y + lengthdir_y(adv, dir);
 	v_spd -= grav;
 	v_y += v_spd * v_fac;
-	if (v_y < 0) {
+	if (onFloor || v_y < 0) {
 		v_y = 0;
 		v_spd = v_y;
 	}
 	
-} else if (alarm[0] < 0) {
-	
+	return;
+}
+
+if (alarm[0] < 0) {
 	scr_play_sfx(sfxCursor);
 	alarm[0] = despawn_steps;
-	
 } else if (alarm[1] < 0 && alarm[0] < despawn_steps / 4) {
 	alarm[1] = flicker_steps;
 }
+
+if (!instance_exists(oPlayer) || global.active_effect != global.Effects.Magnet) {
+	return;	
+}
+
+x = lerp(x, oPlayer.x + 8, .1);
+y = lerp(y, oPlayer.y + 8, .1);

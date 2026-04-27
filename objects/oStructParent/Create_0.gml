@@ -20,13 +20,17 @@ function set_sign(text) {
 
 function next_sign() {
 	var len = array_length(signs);
+	
 	if (len == 0) {
 		array_push(signs, "I forgot to set the sign text,^ sorry!");	
 	}
+	
 	var ret = sign_index + 1;
+	
 	if (ret < len) {
 		return ret;	
 	}
+	
 	return sign_index;
 }
 
@@ -34,6 +38,7 @@ function chest_set_loot(inst) {
 	if (chest == noone) {
 		return;	
 	}
+	
 	inst.loot = chest.loot;
 }
 
@@ -41,6 +46,7 @@ function chest_destroy() {
 	if (chest == noone) {
 		return;	
 	}
+	
 	instance_destroy(chest);
 }
 
@@ -50,11 +56,11 @@ function add_obj(_x, _y, index) {
 		_x: _x,
 		_y: _y,
 	};
+	
 	array_push(map, object);
 }
 
 function initialize(recreate) {
-	
 	// create objects
 	var len = array_length(map);
 	var stateful_obj = [];
@@ -75,12 +81,12 @@ function initialize(recreate) {
 	
 	// set up state variables
 	len = array_length(stateful_obj);
-	if (len < 1) {
-		instance_destroy();
-		return;
+	
+	var struct_index = -1;
+	if (len > 0) {
+		struct_index = global.Interface.Desert.get_next_struct_state();
 	}
 	
-	var struct_index = global.Interface.Desert.get_next_struct_state();
 	for (var i = 0; i < len; i ++) {
 		stateful_obj[i].struct_index = struct_index;
 		stateful_obj[i].state_index = i;
@@ -95,5 +101,4 @@ function initialize(recreate) {
 	}
 	
 	instance_destroy();
-	
 }

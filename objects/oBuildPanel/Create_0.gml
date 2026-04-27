@@ -15,7 +15,7 @@ c_y1 = global.Interface.Hud.height;
 c_x2 = global.gWidth - info_width;
 c_y2 = global.textbox_y1;
 
-var choices = ["back", "Panel level 1"];
+var choices = ["Panel level 1"];
 
 if (global.data.Progress.unlock2) {
 	array_push(choices, "Panel level 2");

@@ -89,6 +89,7 @@ function talk() {
 	if (state != States.Active) {
 		exit;	
 	}
+	dir = round(point_direction(0, 0, -lengthdir_x(1, oPlayer.dir), -lengthdir_y(1, oPlayer.dir)));
 	var morale = global.Interface.Bots.morale;
 	var arr = global.Interface.Bots.morale_dialogue[morale];
 	var d_len = array_length(arr);

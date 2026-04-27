@@ -121,7 +121,7 @@ switch(seq) {
 		break;
 	case 11:
 		if (!instance_exists(diag)) {
-			diag = scr_dialogue([["Hey!!^^", 4, 2]], true);
+			diag = scr_dialogue([["Hey!!^^", 3, 2]], true);
 			seq ++;
 		}
 		break;

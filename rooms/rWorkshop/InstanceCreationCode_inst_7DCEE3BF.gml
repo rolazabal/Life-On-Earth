@@ -1,2 +1,3 @@
+sprite_index = sDorian;
 dir = global.Directions.S;
-deactivate();
+active = false;

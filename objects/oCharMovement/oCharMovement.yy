@@ -36,8 +36,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sTank",
-    "path":"sprites/sTank/sTank.yy",
+    "name":"sSkipp",
+    "path":"sprites/sSkipp/sSkipp.yy",
   },
   "spriteMaskId":null,
   "visible":false,

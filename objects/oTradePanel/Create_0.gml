@@ -13,12 +13,13 @@ stock = [
 	global.Items.bread_crumbs,
 	global.Items.hot_juice,
 	global.Items.buff_juice,
+	global.Items.attract_juice,
 	global.Items.invisibility_juice
 ];
 
 var names = [];
 var len = array_length(stock);
-array_push(names, "back");
+//array_push(names, "back");
 for (var i = 0; i < len; i ++) {
 	array_push(names, stock[i].name);	
 }
@@ -40,8 +41,8 @@ function _delete() {
 
 function update_desc() {
 	ds_queue_enqueue(oShopMenu.basura, t_box);
-	if (c_box.cursor == 0) {
+	/*if (c_box.cursor == 0) {
 		return;
-	}
-	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, stock[c_box.cursor - 1].description, 1, 0, true, false);
+	}*/
+	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, stock[c_box.cursor].description, 1, 0, true, false);
 }

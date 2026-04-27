@@ -36,5 +36,11 @@ function scr_define_items(){
 			description: "These help you find your way back to the cluster. {g[desert use only]",
 			use_script: scr_use_breadcrumbs
 		},
+		attract_juice: {
+			name: "attractive juice",
+			cost: {metal: 20},
+			description: "",
+			use_script: scr_use_attract_juice
+		},
 	};
 }

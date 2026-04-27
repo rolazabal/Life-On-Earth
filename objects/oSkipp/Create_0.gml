@@ -43,6 +43,7 @@ function activate() {
 function talk() {
 	if (!global.data.Progress.has_sword) {
 		scene_generic(oSceneHQ);
+		return;
 	}
 	var check = false;
 	var dialogue = [];

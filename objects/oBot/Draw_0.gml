@@ -1,6 +1,3 @@
-//draw_set_font(fDebug);
-//draw_set_color(c_white);
-//draw_text(x, y - 16, bot.name + " " + string(state));
 image_alpha = 1;
 
 switch(state) {

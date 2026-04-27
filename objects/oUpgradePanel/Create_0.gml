@@ -35,7 +35,8 @@ function fetch_valid_panels() {
 	var len = array_length(global.data.Cluster.panels);
 	for (var i = 0; i < len; i ++) {
 		var cur = global.data.Cluster.panels[i];
-		if (cur.active && cur.type < 3) {
+		var type = global.data.Progress.unlock2 + global.data.Progress.unlock4 + global.data.Progress.unlock6;
+		if (cur.active && cur.type < type) {
 			array_push(panels, i);	
 		}
 	}

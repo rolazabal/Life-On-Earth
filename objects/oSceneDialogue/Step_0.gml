@@ -5,13 +5,16 @@ if (!active) {
 switch(seq) {
 	case 0:
 		if (!instance_exists(d_box)) {
-			
 			oPlayer.activate();
+			
 			if (target_npc != noone) {
 				target_npc.activate();	
 			}
 			
-			end_cutscene();
+			with (oEnemy) {
+				activate();	
+			}
 			
+			end_cutscene();
 		}
 }

@@ -12,7 +12,7 @@ text1 = [
 	["Here!^ Take this sword-axe thingy.^ You can use it to break up materials into smaller,^ portable chunks.", 2, 0],
 ];
 text2 = [
-	["Also,^ take these {ybatteries},^ you can use them to restore energy points.^ Being in the desert while the sun is out is exhausting!", 2, 0]
+	["Also,^ take these {ybatteries}.^ When the sun is out, you'll loose energy periodically in the desert.^ You can restore energy points with batteries.", 2, 0]
 ];
 text3 = [
 	["{gPress space to open the menu.", 2, 0]

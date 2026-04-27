@@ -9,26 +9,27 @@ switch(state) {
 		}
 		if (global.down_press) {
 			c_box.select(true);
+			selected_type = c_box.cursor;
 		}
 		if (global.up_press) {
 			c_box.select(false);	
+			selected_type = c_box.cursor;
+		}
+		if (global.b_press) {
+			_delete();
+			exit;
 		}
 		if (global.a_press) {
-			if (c_box.cursor == 0) {
-				_delete();
+			c_box.deactivate();
+			var cost = global.panel_types[selected_type].cost;
+			var check = oShopMenu.transaction(cost);
+			if (check) {
+				room_persistent = true;
+				room_goto(rTown);
+				state = States.Transition;
 			} else {
-				c_box.deactivate();
-				selected_type = c_box.cursor - 1;
-				var cost = global.panel_types[selected_type].cost;
-				var check = oShopMenu.transaction(cost);
-				if (check) {
-					room_persistent = true;
-					room_goto(rTown);
-					state = States.Transition;
-				} else {
-					scr_play_sfx(sfxNegative);
-					t_box = scr_text(c_x1, c_y2, c_x2, global.gHeight, deny_text, 2, 0, false, true);	
-				}
+				scr_play_sfx(sfxNegative);
+				t_box = scr_text(c_x1, c_y2, c_x2, global.gHeight, deny_text, 2, 0, false, true);	
 			}
 		}
 		break;

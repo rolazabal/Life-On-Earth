@@ -8,5 +8,6 @@ function talk() {
 			["Hey,^ a new robot!^ My name's Dorian,^ I'm a mechanic.^ My passion is turning rocks, metals, and plastics into useful contraptions.", 2, 0],
 			["Speaking of which,^ do you have any?", 2, 0],
 		], noone);
+		scene_generic(oSceneShop);
 	}
 }

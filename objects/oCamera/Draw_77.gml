@@ -12,7 +12,8 @@ shader_set_uniform_f(shader_get_uniform(shDayNight, "day_progress"), prog_sine);
 
 surface_resize(application_surface, wHeight * wRatio, wHeight);
 
-var x_off = 0;//(wHeight * (wRatio - 1)) / 2;
+var surface_y =  dHeight / 2 - wHeight / 2;
+var surface_x = dWidth / 2 - (wHeight * wRatio) / 2;
 
-draw_surface(application_surface, x_off - 2, 0);
+draw_surface(application_surface, surface_x, surface_y);
 shader_reset();

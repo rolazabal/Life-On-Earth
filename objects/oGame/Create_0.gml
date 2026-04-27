@@ -126,8 +126,9 @@ function init_globals() {
 	
 	global.Effects = {
 		Invisible: {steps: 60 * 15, store: -1, paused: false, img: 1},
-		Buff: {steps: 60 * 15, store: -1, paused: false, img: 0},
+		Buff: {steps: 60 * 30, store: -1, paused: false, img: 0},
 		HeatResist: {steps: 3600 * 2, store: -1, paused: false, img: 2},
+		Magnet: {steps: 60 * 60, store: -1, paused: false, img: 3}
 	};
 	global.active_effect = noone;
 	

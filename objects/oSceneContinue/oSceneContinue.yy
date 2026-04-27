@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Cutscenes",
-    "path":"folders/Objects/Controllers/Cutscenes.yy",
+    "path":"folders/Objects/Cutscenes.yy",
   },
   "parentObjectId":{
     "name":"oSceneParent",

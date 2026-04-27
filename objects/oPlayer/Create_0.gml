@@ -266,11 +266,7 @@ function process_hits(hit_box) {
 		var inst = _list[| i];
 		switch(inst.object_index) {
 			case oResource:
-				if	(global.active_effect != global.Effects.Buff) {
-					inst.hit(1);
-				} else {
-					inst.hit(2);
-				}
+				inst.hit(1 + (global.active_effect == global.Effects.Buff));
 				break;
 			case oEnemy:
 				if (global.active_effect != global.Effects.Buff) {

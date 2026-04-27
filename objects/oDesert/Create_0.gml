@@ -40,15 +40,15 @@ res_prob = [.4, .2, .4];
 r_len = array_length(resources);
 
 // partition config
-empty_range = [.6, .7];
-struct_range = [.5, .7];
+empty_range = [.5, .6];
+struct_range = [.4, .5];
 
 // structures
 base_structures = [
-	{index: oStructShrine1, weight: 16, singleton: false, safe: false},
+	{index: oStructShrine1, weight: 1, singleton: false, safe: false},
 	{index: oStructShrine2, weight: 2, singleton: false, safe: false},
 	{index: oStructShrine3, weight: 16, singleton: false, safe: false},
-	{index: oStructShrine4, weight: 1, singleton: false, safe: true},
+	{index: oStructShrine4, weight: 16, singleton: false, safe: true},
 	{index: oStructOasis1, weight: 1, singleton: false, safe: true},
 ];
 b_len = array_length(base_structures);
@@ -157,7 +157,7 @@ function generate() {
 	// remove empty area
 	var r_width = room_width;
 	var r_height = room_height;
-	var total_area = (r_width / 32) * (r_height / 32);
+	var total_area = ((r_width - 64) / 32) * ((r_height - 64) / 32);
 	var w_area = total_area - random_range(total_area * empty_range[0], total_area * empty_range[1]);
 	var alloted_area = random_range(w_area * struct_range[0], w_area * struct_range[1]);
 	w_area -= alloted_area;
@@ -178,13 +178,16 @@ function generate() {
 	}
 	
 	// make this a priority queue with area
-	var structs = [];
+	//var structs = [];
+	var structs = ds_priority_create();
 	var min_area = structure_get_area(base_structures[0]);
 	while (alloted_area > min_area) {
 		var s_i = scr_random_index(probability);
 		var s = dict_get_structure(s_i);
-		array_push(structs, s);
-		alloted_area -= structure_get_area(s);
+		var area = structure_get_area(s);
+		//array_push(structs, s);
+		ds_priority_add(structs, s, area);
+		alloted_area -= area;
 		if (s.singleton) {
 			probability[s_i] = 0;
 		}
@@ -195,15 +198,16 @@ function generate() {
 	
 	// place structures
 	struct_state_index = -1;
-	while(array_length(structs) != 0) {
-		var type = array_pop(structs);
+	while(!ds_priority_empty(structs)) {
+		//var type = array_pop(structs);
+		var type = ds_priority_delete_max(structs);
 		var inst = instance_create_layer(100, 100, "Instances", type.index);
 		with(inst) {
 			var width = sprite_get_width(sprite_index);
 			var height = sprite_get_height(sprite_index);
 			var s_x = random_range(0, r_width);
 			var s_y = random_range(0, r_height);
-			var tries = 5;
+			var tries = 10;
 			while(tries > 0 && collision_rectangle(s_x, s_y, s_x + width, s_y + height, oCollisionBox, false, false) != noone) {
 				s_x = random_range(0, r_width);
 				s_y = random_range(0, r_height);
@@ -215,6 +219,8 @@ function generate() {
 		inst.safe = type.safe;
 		inst.initialize(recreate);
 	}
+	
+	ds_priority_destroy(structs);
 	
 	// place resources
 	var d_len = array_length(res_dict);
@@ -229,23 +235,20 @@ function generate() {
 		var y_off = sprite_get_yoffset(resource.type.sprite);
 		var r_x = random_range(0, r_width);
 		var r_y = random_range(0, r_height);
-		var clob = collision_rectangle(r_x, r_y + y_off, r_x + width, r_y + height, oCollisionBox, false, true);
-		var attempt = 0;
-		while (clob != noone && attempt ++ < 3) {
+		var tries = 3;
+		while (tries > 0 && collision_rectangle(r_x, r_y + y_off, r_x + width, r_y + height, oCollisionBox, false, true) != noone) {
 			r_x = random_range(0, r_width);
 			r_y = random_range(0, r_height);
-			clob = collision_rectangle(r_x, r_y + y_off, r_x + width, r_y + height, oCollisionBox, false, true);
+			tries --;
 		}
-		r_x = round(r_x);
-		r_y = round(r_y);
 		w_area -= resource.area;
-		if (attempt > 2) {
+		if (tries < 1) {
 			continue;
 		}
 		if (!recreate) {
 			array_push(res_dict, resource.type.max_hp);
 		}
-		var res = instance_create_layer(r_x, r_y, "Instances", oResource);
+		var res = instance_create_layer(round(r_x), round(r_y), "Instances", oResource);
 		res.type = resource.type;
 		res.index = k ++;
 		res.initialize();

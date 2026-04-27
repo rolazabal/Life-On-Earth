@@ -14,6 +14,9 @@ function initialize() {
 	
 	d_box = scr_dialogue(dialogue, false);
 	
-	active = true;
+	with (oEnemy) {
+		deactivate();	
+	}
 	
+	active = true;
 }

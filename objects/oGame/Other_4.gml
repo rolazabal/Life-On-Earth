@@ -17,6 +17,11 @@ switch(room) {
 		}
 		break;
 	case rWorkshop:
+		if (array_length(global.data.Cluster.bots) < 1) {
+			with (oCharPath) {
+				instance_destroy();	
+			}
+		}
 		global.Interface.Camera.set_shader(false);
 		scr_play_bgm(bgmShop);
 		break;
@@ -25,13 +30,23 @@ switch(room) {
 		global.Interface.Camera.set_shader(true);
 		scr_play_ambience(ambWind);
 		play_hourly_bgm();
-		oDesert.generate();
+		global.Interface.Desert.generate();
 		break;
 	case rHouse:
+		if (array_length(global.data.Cluster.bots) < 1) {
+			with (oCharMovement) {
+				instance_destroy();	
+			}
+		}
 		global.Interface.Camera.set_shader(false);
 		scr_play_bgm(bgmHouse);
 		break;
 	case rHQ:
+		if (array_length(global.data.Cluster.bots) < 1) {
+			with (oSkipp) {
+				instance_destroy();	
+			}
+		}
 		global.Interface.Camera.set_shader(false);
 		scr_play_bgm(bgmTreasure);
 		break;
