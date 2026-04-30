@@ -142,6 +142,7 @@ switch(seq) {
 		break;
 	case 14:
 		if (skipp.distance == 0) {
+			scr_play_sfx(sfxDoor);
 			instance_destroy(skipp);
 			oPlayer.controllable = true;
 			global.Interface.Bots.show();

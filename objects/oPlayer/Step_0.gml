@@ -46,7 +46,7 @@ if (controllable) {
 		var _num = collision_rectangle_list(b_x, b_y, b_x + 16, b_y + 16, oCollisionBox, false, true, _list, false);
 		for (var i = 0; i < _num; i ++) {
 			var inst = _list[| i];
-			if (inst.object_index == oSign || object_is_ancestor(inst.object_index, oSign)) {
+			if (inst.object_index == oSign || object_is_ancestor(inst.object_index, oSign) || inst.object_index == oDoor) {
 				inst.talk();
 				interacted = true;
 			}

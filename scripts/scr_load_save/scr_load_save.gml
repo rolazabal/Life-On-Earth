@@ -220,7 +220,7 @@ function scr_load_save(ts){
 		global.data.Progress[$ names[i]] = value;
 	}
 		
-	global.data.Time.days_passed += date_diff;
+	//global.data.Time.days_passed += date_diff;
 	// overwrite initial timestamp
 	ini_write_real("Time", "i_timestamp", ts);
 	var file_minutes = ini_read_real("Time", "minutes", -1);

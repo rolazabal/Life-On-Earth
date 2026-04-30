@@ -56,7 +56,15 @@ switch(room) {
 		break;
 	case rLanding:
 		global.Interface.Camera.set_shader(true);
+		audio_stop_sound(bgmTown);
 		scr_play_ambience(ambWind);
+		break;
+	case rCredits:
+		global.Interface.Camera.set_shader(false);
+		global.Interface.Camera.disable_culling();
+		global.Interface.Camera.set_target(oCredits);
+		global.Interface.Hud.hide();
+		scr_play_bgm(bgmWin);
 		break;
 	case rLagoon:
 		scr_play_ambience(ambWind);

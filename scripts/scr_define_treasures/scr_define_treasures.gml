@@ -12,7 +12,7 @@ function scr_define_treasures(){
 		},
 		{
 			name: "Transmitter",
-			description: "unlock",
+			description: "",
 			unlock: "unlock3",
 		},
 		{
@@ -32,7 +32,7 @@ function scr_define_treasures(){
 		},
 		{
 			name: "Bundle of hair",
-			description: "unlock",
+			description: "A bundle of synthetic green hair. Originates from a human manufacturing plant.",
 			unlock: "unlock7",
 		}
 	];

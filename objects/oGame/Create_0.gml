@@ -142,7 +142,8 @@ function handle_panels() {
 	for (var i = 0; i < global.data.Cluster.next_panel_index; i ++) {
 		var panel = global.data.Cluster.panels[i];
 		if (panel._id == noone) {
-			var n_y = panel._y + sprite_get_yoffset(global.panel_types[panel.type].sprite);
+			// this line could cause issues with upgrades
+			var n_y = panel._y;// + sprite_get_yoffset(global.panel_types[panel.type].sprite);
 			var inst = instance_create_layer(panel._x, n_y, "Instances", oSolarPanel);
 			inst.index = i;
 			inst.refresh();
@@ -178,20 +179,20 @@ function inputs() {
 	// held
 	global.h_in = (h_axis == 0) ? (keyboard_check(vk_right) - keyboard_check(vk_left)) : h_axis;
 	global.v_in = (v_axis == 0) ? (keyboard_check(vk_down) - keyboard_check(vk_up)) : v_axis;
-	global.b = keyboard_check(ord("X")) || gamepad_button_check(0, gp_face1);
+	global.b = keyboard_check(ord("M")) || gamepad_button_check(0, gp_face1);
 	// pressed
 	global.up_press = keyboard_check_pressed(vk_up) || (up_latch && v_axis < 0);
 	global.down_press = keyboard_check_pressed(vk_down) || (down_latch && v_axis > 0);
 	global.right_press = keyboard_check_pressed(vk_right) || (right_latch && h_axis > 0);
 	global.left_press = keyboard_check_pressed(vk_left) || (left_latch && h_axis < 0);
-	global.b_press = keyboard_check_pressed(ord("X")) || gamepad_button_check_pressed(0, gp_face1);
-	global.a_press = keyboard_check_pressed(ord("C")) || gamepad_button_check_pressed(0, gp_face2);
-	global.y_press = keyboard_check_pressed(ord("Z")) || gamepad_button_check_pressed(0, gp_face3);
-	global.x_press = keyboard_check_pressed(ord("S")) || gamepad_button_check_pressed(0, gp_face4);
-	global.l_press = gamepad_button_check_pressed(0, gp_shoulderl);
-	global.r_press = gamepad_button_check_pressed(0, gp_shoulderr);
-	global.start_press = keyboard_check_pressed(vk_space) || gamepad_button_check_pressed(0, gp_start);
-	global.select_press = gamepad_button_check_pressed(0, vk_tab);
+	global.b_press = keyboard_check_pressed(ord("M")) || gamepad_button_check_pressed(0, gp_face1);
+	global.a_press = keyboard_check_pressed(ord("N")) || gamepad_button_check_pressed(0, gp_face2);
+	//global.y_press = keyboard_check_pressed(ord("Z")) || gamepad_button_check_pressed(0, gp_face3);
+	//global.x_press = keyboard_check_pressed(ord("S")) || gamepad_button_check_pressed(0, gp_face4);
+	//global.l_press = gamepad_button_check_pressed(0, gp_shoulderl);
+	//global.r_press = gamepad_button_check_pressed(0, gp_shoulderr);
+	global.start_press = keyboard_check_pressed(ord("X")) || gamepad_button_check_pressed(0, gp_start);
+	//global.select_press = gamepad_button_check_pressed(0, vk_tab);
 	// axis stuff
 	up_latch = !(v_axis < 0);
 	down_latch = !(v_axis > 0);

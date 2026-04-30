@@ -5,4 +5,3 @@ if (room = rTown) {
 }
 global.Interface.Camera.set_target(oPlayer);
 global.Interface.Camera.find_target();
-global.Interface.Bots.show();

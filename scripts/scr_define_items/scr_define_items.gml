@@ -39,7 +39,7 @@ function scr_define_items(){
 		attract_juice: {
 			name: "attractive juice",
 			cost: {metal: 20},
-			description: "",
+			description: "A juice for people with L names, e.g. Luigi, Linguini, Lettuce, etc.",
 			use_script: scr_use_attract_juice
 		},
 	};

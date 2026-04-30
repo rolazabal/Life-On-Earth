@@ -50,6 +50,9 @@ function set_target(inst) {
 	}
 	target_inst = inst;
 	var sprite = inst.sprite_index;
+	if (sprite == -1) {
+		return;	
+	}
 	x_off = sprite_get_width(sprite) / 2;
 	y_off = sprite_get_height(sprite) / 2;
 }

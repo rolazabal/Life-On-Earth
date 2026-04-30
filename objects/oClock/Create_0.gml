@@ -95,6 +95,7 @@ function start_time_session(save_val) {
 				process_energy(minute_diff);
 				continue;
 			}
+			global.data.Time.days_passed ++;
 			init_day(true);
 			process_energy(day_mins);
 		}
@@ -104,6 +105,7 @@ function start_time_session(save_val) {
 			var mins = global.data.Time.minutes - save_val[1];
 			process_energy(mins);
 		} else {
+			global.data.Time.days_passed ++;
 			init_day(false);
 			process_energy(global.data.Time.minutes);
 		}
@@ -122,8 +124,7 @@ function start_time_session(save_val) {
 	alarm[0] = minute_steps - stepsecond_offset;
 }
 
-function init_day(is_simulated) {
-	
+function init_day(is_simulated) {	
 	// roll random for storm
 	
 	// execute milestone scripts
