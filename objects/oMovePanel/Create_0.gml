@@ -7,8 +7,8 @@ States = {
 };
 state = States.Select;
 
-select_tip = "X: back, C: select panel";
-place_tip = "X: back, C: move here";
+select_tip = "blue: back, yellow: select";
+place_tip = "blue: back, yellow: confirm";
 error_text = "You don't have any movable panels,^ actually.";
 question_text = "Which panel do you want to move?";
 

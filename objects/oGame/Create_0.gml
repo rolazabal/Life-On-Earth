@@ -23,9 +23,9 @@ function init_globals() {
 			sfx: true,
 		},
 		Resources: {
-			rock: 0,
-			metal: 0,
-			plastic: 0,
+			rock: 10000000,
+			metal: 10000000000,
+			plastic: 10000000000000,
 		},
 		Cluster: {
 			bots: [
@@ -52,10 +52,10 @@ function init_globals() {
 			house_open: false,
 		},
 		Progress: {
-			locked_treasures: [],
-			has_sword: false,
-			arrival: false,
-			dorian_intro: false,
+			locked_treasures: [0, 1, 2,3,4,5,6],
+			has_sword: true,
+			arrival: true,
+			dorian_intro: true,
 			unlock1: false,
 			unlock2: false,
 			unlock3: false,

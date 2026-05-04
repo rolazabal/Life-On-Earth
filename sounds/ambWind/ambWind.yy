@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":797.53845,
+  "duration":822.0577,
   "exportDir":"",
   "name":"ambWind",
   "parent":{

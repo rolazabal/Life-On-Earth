@@ -66,6 +66,7 @@
   "name":"Life On Earth",
   "resources":[
     {"id":{"name":"fDebug","path":"fonts/fDebug/fDebug.yy",},},
+    {"id":{"name":"fLargeText","path":"fonts/fLargeText/fLargeText.yy",},},
     {"id":{"name":"fSmallText","path":"fonts/fSmallText/fSmallText.yy",},},
     {"id":{"name":"fText","path":"fonts/fText/fText.yy",},},
     {"id":{"name":"fTitle","path":"fonts/fTitle/fTitle.yy",},},
@@ -118,6 +119,7 @@
     {"id":{"name":"oSceneBreadcrumbs","path":"objects/oSceneBreadcrumbs/oSceneBreadcrumbs.yy",},},
     {"id":{"name":"oSceneChest","path":"objects/oSceneChest/oSceneChest.yy",},},
     {"id":{"name":"oSceneContinue","path":"objects/oSceneContinue/oSceneContinue.yy",},},
+    {"id":{"name":"oSceneCredits","path":"objects/oSceneCredits/oSceneCredits.yy",},},
     {"id":{"name":"oSceneDialogue","path":"objects/oSceneDialogue/oSceneDialogue.yy",},},
     {"id":{"name":"oSceneGameover","path":"objects/oSceneGameover/oSceneGameover.yy",},},
     {"id":{"name":"oSceneHQ","path":"objects/oSceneHQ/oSceneHQ.yy",},},
@@ -264,6 +266,7 @@
     {"id":{"name":"sHQ","path":"sprites/sHQ/sHQ.yy",},},
     {"id":{"name":"sImpact","path":"sprites/sImpact/sImpact.yy",},},
     {"id":{"name":"sIndoorsTile","path":"sprites/sIndoorsTile/sIndoorsTile.yy",},},
+    {"id":{"name":"sLinn","path":"sprites/sLinn/sLinn.yy",},},
     {"id":{"name":"sMagic","path":"sprites/sMagic/sMagic.yy",},},
     {"id":{"name":"sMatMetal","path":"sprites/sMatMetal/sMatMetal.yy",},},
     {"id":{"name":"sMatPlastic","path":"sprites/sMatPlastic/sMatPlastic.yy",},},

@@ -1,9 +1,9 @@
-heading_font = fTitle;
+heading_font = fLargeText;
 reg_font = fText;
 
 credits = [
 	{
-		heading: "Concept, Art, Music, Programming",
+		heading: "Concept, Art, Music,\nProgramming",
 		names: [
 			"Ricardo Olazabal"
 		]
@@ -13,6 +13,7 @@ credits = [
 		names: [
 			"Avery",
 			"Ares",
+			"Alessandro",
 			"Alex",
 			"Anokhi",
 			"Alexa",
@@ -20,10 +21,12 @@ credits = [
 			"Derek",
 			"David",
 			"Daniel",
-			"Ella",
+			"Elsa",
+			"Ethan",
 			"Elizabeth",
 			"Hanna",
 			"Katelyn",
+			"Knox",
 			"Jeffrey",
 			"Jalen",
 			"Rey",
@@ -32,6 +35,7 @@ credits = [
 	{
 		heading: "Special Thanks",
 		names: [
+			"Kerry",
 			"Sara Spalding",
 			"FriendlyCosmonaut",
 			"You!"

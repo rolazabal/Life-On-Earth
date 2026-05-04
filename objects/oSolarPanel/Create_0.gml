@@ -21,6 +21,10 @@ function refresh() {
 		image_index = 2;
 	}
 	
+	if (panel.type == 2) {
+		y = panel._y + 32;
+	}
+	
 	if (panel.type != 3) {
 		return;	
 	}
@@ -47,4 +51,5 @@ function repair() {
 
 function clock_update() {
 	//show_debug_message("clock update");
+	refresh();
 }

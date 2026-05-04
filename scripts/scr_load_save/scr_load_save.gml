@@ -67,9 +67,9 @@ function scr_load_save(ts){
 		
 	// resources
 	section = "Resources";
-	var file_rock = ini_read_real(section, "rock", -1);
-	var file_metal = ini_read_real(section, "metal", -1);
-	var file_plastic = ini_read_real(section, "plastic", -1);
+	var file_rock = ini_read_real(section, "rock", 0);
+	var file_metal = ini_read_real(section, "metal", 0);
+	var file_plastic = ini_read_real(section, "plastic", 0);
 	global.data.Resources.rock = file_rock;
 	global.data.Resources.metal = file_metal;
 	global.data.Resources.plastic = file_plastic;
@@ -202,6 +202,8 @@ function scr_load_save(ts){
 	
 	// progress
 	section = "Progress";
+	
+	global.data.Progress.locked_treasures = [];
 	var locked_no = ini_read_real(section, "locked_tres_no", 0);
 	for (var i = 0; i < locked_no; i ++) {
 		var tres = ini_read_real(section, "locked_tres_" + string(i), -1);
@@ -210,6 +212,7 @@ function scr_load_save(ts){
 		}
 		array_push(global.data.Progress.locked_treasures, tres);
 	}
+	
 	var names = struct_get_names(global.data.Progress);
 	var len = array_length(names);
 	for (var i = 0; i < len; i ++) {

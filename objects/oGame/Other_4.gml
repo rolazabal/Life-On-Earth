@@ -9,20 +9,28 @@ switch(room) {
 	case rTown:
 		global.Interface.Camera.disable_culling();
 		global.Interface.Camera.set_shader(true);
-		scr_play_bgm(bgmTown);
 		handle_panels();
+		if (array_length(global.data.Cluster.bots) < 1) {
+			scr_play_bgm(ambEerie);
+			exit;
+		}
+		scr_play_bgm(bgmTown);
 		if (!global.data.Progress.arrival) {
 			global.Interface.Bots.hide();
 			scene_generic(oSceneTutorial);
 		}
 		break;
 	case rWorkshop:
+		global.Interface.Camera.set_shader(false);
 		if (array_length(global.data.Cluster.bots) < 1) {
 			with (oCharPath) {
 				instance_destroy();	
 			}
+			with (oSignInvisible) {
+				instance_destroy();	
+			}
+			exit;
 		}
-		global.Interface.Camera.set_shader(false);
 		scr_play_bgm(bgmShop);
 		break;
 	case rDesert:
@@ -33,21 +41,23 @@ switch(room) {
 		global.Interface.Desert.generate();
 		break;
 	case rHouse:
+		global.Interface.Camera.set_shader(false);
 		if (array_length(global.data.Cluster.bots) < 1) {
-			with (oCharMovement) {
+			with (oLinn) {
 				instance_destroy();	
 			}
+			exit;
 		}
-		global.Interface.Camera.set_shader(false);
 		scr_play_bgm(bgmHouse);
 		break;
 	case rHQ:
+		global.Interface.Camera.set_shader(false);
 		if (array_length(global.data.Cluster.bots) < 1) {
 			with (oSkipp) {
 				instance_destroy();	
 			}
+			exit;
 		}
-		global.Interface.Camera.set_shader(false);
 		scr_play_bgm(bgmTreasure);
 		break;
 	case rCemetery:

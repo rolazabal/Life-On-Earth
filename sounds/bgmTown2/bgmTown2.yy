@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"bgmTown2.ogg",
-  "volume":0.65,
+  "volume":0.44,
 }

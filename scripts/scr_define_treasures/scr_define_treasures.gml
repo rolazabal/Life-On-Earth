@@ -6,33 +6,33 @@ function scr_define_treasures(){
 			unlock: "unlock1",
 		},
 		{
-			name: "Blueprints 1",
+			name: "Blueprints I",
 			description: "A diagram containing scientific knowledge written by ancient creatures.",
 			unlock: "unlock2",
 		},
 		{
 			name: "Transmitter",
-			description: "",
+			description: "A piece of machinery destined for orbit around Earth. It's purpose is unkown.",
 			unlock: "unlock3",
 		},
 		{
-			name: "Blueprints 2",
-			description: "unlock",
+			name: "Blueprints II",
+			description: "A schematic explaining how to predict the sun's location in the sky.",
 			unlock: "unlock4",
 		},
 		{
 			name: "Sequencer",
-			description: "unlock",
+			description: "A device presumably used to digitize genetic code. Wait, what the heck is a gene.",
 			unlock: "unlock5",
 		},
 		{
-			name: "Blueprints 3",
-			description: "unlock",
+			name: "Blueprints III",
+			description: "Writings on optimizing solar energy extraction.",
 			unlock: "unlock6",
 		},
 		{
 			name: "Bundle of hair",
-			description: "A bundle of synthetic green hair. Originates from a human manufacturing plant.",
+			description: "A bundle of synthetic green hair. Originates from a human-operated manufacturing plant.",
 			unlock: "unlock7",
 		}
 	];

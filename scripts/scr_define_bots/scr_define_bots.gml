@@ -189,8 +189,8 @@ function scr_define_bots(){
 			walk_pattern: Patterns.Coffee,
 			seen: 0,
 		},
-		bot22: {
-			name: "bot22",
+		Alessandro: {
+			name: "Alessandro",
 			sprite: sMagic,
 			color: c_red,
 			text_spd: 0,

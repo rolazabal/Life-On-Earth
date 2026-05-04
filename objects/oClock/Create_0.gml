@@ -57,9 +57,10 @@ function process_energy(minutes) {
 		var area = time * (f_eff + ((i_eff - f_eff) / 2));
 		panel_charge += area * charge_rate;
 		global.data.Cluster.panels[j].efficiency = f_eff;
+		/*
 		if (instance_exists(panel._id)) {
 			panel._id.refresh();	
-		}
+		}*/
 	}
 	// bots
 	var bot_len = array_length(global.data.Cluster.bots);
@@ -158,3 +159,5 @@ function add_listener(obj_index) {
 	array_push(listeners, obj_index);
 	listen_len ++;
 }
+
+add_listener(oSolarPanel);

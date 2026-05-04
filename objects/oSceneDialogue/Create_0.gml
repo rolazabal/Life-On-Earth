@@ -4,12 +4,17 @@ event_inherited();
 dialogue = [];
 target_npc = noone;
 
+priority = PRIORITY.MEDIUM;
+
 function initialize() {
 	
 	oPlayer.deactivate();
 	// deactive target npc if set (set by player object)
-	if (target_npc != noone) {
-		target_npc.deactivate();	
+	with (target_npc) {
+		deactivate();
+		if (object_index == oBot || object_is_ancestor(object_index, oBot)) {
+			dir = round(point_direction(0, 0, -lengthdir_x(1, oPlayer.dir), -lengthdir_y(1, oPlayer.dir)));	
+		}
 	}
 	
 	d_box = scr_dialogue(dialogue, false);

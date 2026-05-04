@@ -1,4 +1,4 @@
-title = "Items [press C to use an item]";
+title = "Items [yellow: use an item]";
 x1 = 0;
 y1 = global.Interface.Hud.height;
 x2 = global.gWidth;

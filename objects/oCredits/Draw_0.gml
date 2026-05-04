@@ -5,7 +5,7 @@ draw_set_valign(fa_center);
 var draw_y = global.gHeight / 2;
 var space_mult = 3;
 
-draw_set_font(heading_font);
+draw_set_font(fTitle);
 draw_text(draw_x, draw_y, "Life On Earth");
 
 for (var i = 0; i < c_len; i ++) {

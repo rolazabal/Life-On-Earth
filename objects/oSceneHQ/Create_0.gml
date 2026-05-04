@@ -15,7 +15,7 @@ text2 = [
 	["Also,^ take these {ybatteries}.^ When the sun is out, you'll loose energy periodically in the desert.^ You can restore energy points with batteries.", 2, 0]
 ];
 text3 = [
-	["{gPress space to open the menu.", 2, 0]
+	["{gPress {bleft blue{g to open the menu.", 2, 0]
 ];
 diag = noone;
 

@@ -10,22 +10,25 @@ treasure_dialogue = [
 	[
 		["Did you notice this writing on the surface?^ It's typical of those creatures I was telling you about.", 2, 0],
 		["Our language is strikingly similar to theirs...^^ .^.^.^^ Hm.^.^.^^ Yeah.^.^.^^ This is some science-y stuff for sure!", 2, 0],
-		["You know,^ I think {yDorian} would love this.^ I'll send them a scan right away!", 2, 2]
+		["You know,^ I think Dorian would love this.^ I'll send them a scan right away!", 2, 2],
+		["{gYou have unlocked {ysolar panel II{g in Dorian's workshop.", 2, 2],
 	],
 	[
 		["Transmitter", 2, 0]
 	],
 	[
-		["upgrade 2", 2, 0]
+		["upgrade 2", 2, 0],
+		["{gYou have unlocked {ysolar panel III{g in Dorian's workshop.", 2, 2],
 	],
 	[
-		["Sequencer", 2, 0]
+		["Sequencer. Maybe someone used this to become a robot, i dont really know...", 2, 0]
 	],
 	[
-		["upgrade 3", 2, 0]
+		["upgrade 3", 2, 0],
+		["{gYou have unlocked {ysolar panel IV{g in Dorian's workshop.", 2, 2],
 	],
 	[
-		["hair", 2, 0]
+		["hair... it seems like you were manufactured by humans lol.", 2, 0]
 	]
 ];
 
@@ -61,6 +64,10 @@ function talk() {
 		var d_len = array_length(treasure_dialogue[index]);
 		for (var i = 0; i < d_len; i ++) {
 			array_push(dialogue, treasure_dialogue[index][i]);
+		}
+		// credits check
+		if (index == 6) {
+			scene_generic(oSceneCredits);
 		}
 	}
 	// check results

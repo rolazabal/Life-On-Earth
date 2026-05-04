@@ -43,6 +43,7 @@
   ],
   "ResourceOrderSettings":[
     {"name":"fDebug","order":1,"path":"fonts/fDebug/fDebug.yy",},
+    {"name":"fLargeText","order":4,"path":"fonts/fLargeText/fLargeText.yy",},
     {"name":"fSmallText","order":3,"path":"fonts/fSmallText/fSmallText.yy",},
     {"name":"fTitle","order":2,"path":"fonts/fTitle/fTitle.yy",},
     {"name":"oBlock","order":8,"path":"objects/oBlock/oBlock.yy",},
@@ -86,6 +87,7 @@
     {"name":"oSceneBreadcrumbs","order":12,"path":"objects/oSceneBreadcrumbs/oSceneBreadcrumbs.yy",},
     {"name":"oSceneChest","order":8,"path":"objects/oSceneChest/oSceneChest.yy",},
     {"name":"oSceneContinue","order":15,"path":"objects/oSceneContinue/oSceneContinue.yy",},
+    {"name":"oSceneCredits","order":18,"path":"objects/oSceneCredits/oSceneCredits.yy",},
     {"name":"oSceneDialogue","order":7,"path":"objects/oSceneDialogue/oSceneDialogue.yy",},
     {"name":"oSceneGameover","order":9,"path":"objects/oSceneGameover/oSceneGameover.yy",},
     {"name":"oSceneHQ","order":16,"path":"objects/oSceneHQ/oSceneHQ.yy",},
@@ -212,6 +214,7 @@
     {"name":"sHQ","order":2,"path":"sprites/sHQ/sHQ.yy",},
     {"name":"sImpact","order":6,"path":"sprites/sImpact/sImpact.yy",},
     {"name":"sIndoorsTile","order":1,"path":"sprites/sIndoorsTile/sIndoorsTile.yy",},
+    {"name":"sLinn","order":5,"path":"sprites/sLinn/sLinn.yy",},
     {"name":"sMagic","order":2,"path":"sprites/sMagic/sMagic.yy",},
     {"name":"sMatMetal","order":1,"path":"sprites/sMatMetal/sMatMetal.yy",},
     {"name":"sMatPlastic","order":2,"path":"sprites/sMatPlastic/sMatPlastic.yy",},

@@ -7,7 +7,7 @@ States = {
 };
 state = States.Select;
 
-select_tip = "X: back, C: repair";
+select_tip = "blue: back, yellow: repair";
 error_text = "You don't have any repairable panels,^ actually.";
 question_text = "Which panel do you want to repair?";
 transaction_fail_text = "You lack the resources for this repair.";
@@ -62,7 +62,7 @@ function select_next_panel(isNext) {
 			panel_index = len - 1;
 		}
 	}
-	cost = global.panel_types[panels[panel_index].type].cost;
+	cost = global.panel_types[panels[panel_index].type].repair_cost;
 	global.Interface.Camera.set_target(panels[panel_index]._id);
 }
 
@@ -72,6 +72,6 @@ if (len < 1) {
 	t_box = scr_dialogue([[error_text, 2, 0]], false);
 } else {
 	state = States.Question;
-	cost = global.panel_types[panels[panel_index].type].cost;
+	cost = global.panel_types[panels[panel_index].type].repair_cost;
 	t_box = scr_dialogue([[question_text, 2, 0]], false);
 }

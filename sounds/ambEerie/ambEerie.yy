@@ -10,7 +10,7 @@
   "compression":2,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":797.53845,
+  "duration":2.7241724,
   "exportDir":"",
   "name":"ambEerie",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"ambEerie.ogg",
-  "volume":0.04,
+  "volume":0.35,
 }

@@ -8,7 +8,7 @@ States = {
 };
 state = States.Select;
 
-select_tip = "X: back, C: upgrade";
+select_tip = "blue: back, yellow: upgrade";
 error_text = "You don't have any upgradable panels,^ actually.";
 question_text = "Which panel do you want to upgrade?";
 transaction_fail_text = "You lack the resources for this upgrade.";
@@ -64,7 +64,7 @@ function select_next_panel(isNext) {
 		}
 	}
 	var p = global.data.Cluster.panels[panels[panel_index]];
-	cost = global.panel_types[p.type].cost;
+	cost = global.panel_types[p.type].upgrade_cost;
 	global.Interface.Camera.set_target(p._id);
 }
 
@@ -75,6 +75,6 @@ if (len < 1) {
 } else {
 	state = States.Question;
 	var panel = global.data.Cluster.panels[panels[panel_index]];
-	cost = global.panel_types[panel.type].cost;
+	cost = global.panel_types[panel.type].upgrade_cost;
 	t_box = scr_dialogue([[question_text, 2, 0]], false);
 }
