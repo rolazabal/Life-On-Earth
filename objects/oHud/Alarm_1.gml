@@ -1,0 +1,1 @@
+health_color = (health_color == c_white) ? c_red : c_white;

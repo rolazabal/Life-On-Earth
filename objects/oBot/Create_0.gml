@@ -89,14 +89,27 @@ function talk() {
 	if (state != States.Active) {
 		exit;	
 	}
-	var morale = global.Interface.Bots.morale;
-	var arr = global.Interface.Bots.morale_dialogue[morale];
-	var d_len = array_length(arr);
-	var r = round(random_range(0, d_len));
-	var dialogue = [["My name is " + bot.name + ".", 2, 0]];
-	if (r < d_len) {
-		dialogue = arr[r]; // ya ready kids?
+	
+	var dialogue = [];
+	
+	// check for lost item
+	if (global.data.Cluster.lost_item != noone
+	&& global.data.Cluster.lost_item == bot.name
+	&& array_contains(global.data.Inventory, global.Items.lost_item)) {
+		/*
+		global.data.Cluster.lost_item = noone;
+		
+		var index = array_get_index(global.data.Inventory, global.Items.lost_item);
+		array_delete(global.data.Inventory, index, 1);
+		*/
+		global.Interface.Game.return_lost_item();
+		
+		var r = round(random_range(0, array_length(global.Interface.Bots.lost_item_dialogue) - 1));
+		dialogue = array_concat(dialogue, global.Interface.Bots.lost_item_dialogue[r]);
 	}
+	
+	dialogue = array_concat(dialogue, global.Interface.Bots.get_dialogue(bot.name));
+
 	scene_dialogue(dialogue, self);
 }
 

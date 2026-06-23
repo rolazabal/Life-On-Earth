@@ -1,4 +1,5 @@
 if (room == rTown) {
+	global.Interface.Hud.set_opaque(false);
 	state = States.Place;
 	global.Interface.Bots.hide();
 	cursor = instance_create_layer(64, 64, "Instances", oBuildCursor);
@@ -14,6 +15,7 @@ if (room == rTown) {
 		scr_play_sfx(sfxUpgrade);
 		t_box = scr_dialogue([[built_text, 2, 0]], false);
 	} else {
+		global.Interface.Hud.set_opaque(true);
 		c_box.activate();
 		state = States.Select;	
 	}

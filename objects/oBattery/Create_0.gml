@@ -7,7 +7,7 @@ x2 = x1 + length;
 y2 = y1 + length;
 
 function talk() {
-	var text = "{gBattery discharge time: ";
+	var text = "{yBattery discharge time: ";
 	if (oClock.net_minute_charge >= 0) {
 		text += "???";
 	} else {

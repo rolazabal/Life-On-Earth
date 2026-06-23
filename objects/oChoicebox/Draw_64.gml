@@ -1,5 +1,8 @@
-draw_set_color(c_black);
-draw_rectangle(x1, y1, x2, y2, false);
+//draw_set_color(c_black);
+//draw_rectangle(x1, y1, x2, y2, false);
+
+draw_sprite_ext(sNine, 0, x1, y1, (x2 - x1) / 64, (y2 - y1) / 64, 0, c_white, 1);
+
 draw_set_font(font);
 draw_set_color(color);
 
@@ -19,10 +22,10 @@ if (active && len > 0) {
 
 if (draw_i != 0) {
 	var mid = x1 + ((x2 - x1) / 2);
-	draw_sprite(sArrow, 0, mid, y1);
+	draw_sprite(sArrow, 0, mid, y1 + sprite_get_height(sArrow));
 }
 
 if (draw_i + line_no < len) {
 	var mid = x1 + ((x2 - x1) / 2);
-	draw_sprite(sArrow, 1, mid, y2);
+	draw_sprite(sArrow, 1, mid, y2 - sprite_get_height(sArrow));
 }

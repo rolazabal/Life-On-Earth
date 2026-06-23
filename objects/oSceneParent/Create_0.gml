@@ -65,3 +65,21 @@ function end_cutscene() {
 function initialize() {
 	active = true;	
 }
+
+function deac(arr) {
+	var len = array_length(arr);
+	for (var i = 0; i < len; i ++) {
+		with(arr[i]) {
+			deactivate();	
+		}
+	}
+}
+
+function reac(arr) {
+	var len = array_length(arr);
+	for (var i = 0; i < len; i ++) {
+		with(arr[i]) {
+			activate();	
+		}
+	}
+}

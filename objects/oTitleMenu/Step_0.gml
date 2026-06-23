@@ -1,14 +1,12 @@
  switch(state) {
 	case States.Reset:
-		if (global.up_press) {
-			c_box2.select(false);
-		}
-		
-		if (global.down_press) {
-			c_box2.select(true);	
+		if(global.b_press) {
+			c_box2.cursor = 1;
+			global.a_press = true;
 		}
 		
 		if (global.a_press) {
+			scr_play_sfx(sfxConfirm);
 			var selection = c_box2.cursor;
 			instance_destroy(c_box2);
 			if (selection == 1) {
@@ -20,6 +18,7 @@
 				scr_delete_save();
 				oGame.start_session();
 			}
+			exit;
 		}
 		break;
 	case States.Guide:
@@ -28,21 +27,32 @@
 			c_box.activate();	
 		}
 		break;
+	case States.Settings:
+		if (global.b_press) {
+			panel._delete();
+			state = States.Select;
+			c_box.activate();
+		}
+		break;
 	default:
-		if (global.up_press) {
-			c_box.select(false);
-		}
-		
-		if (global.down_press) {
-			c_box.select(true);	
-		}
-	
 		if (global.a_press) {
+			scr_play_sfx(sfxConfirm);
 			var selection = c_box.cursor;
 			c_box.deactivate();
+			// we do a little trolling
+			if (selection == 2) {
+				if (new_game) {
+					selection = 3;
+				}
+			} else if (selection == 3) {
+				if (new_game) {
+					selection = 4;
+				}
+			}
 			switch(selection) {
 				case 2:
-					c_box2 = scr_choice(c_x2, c_y1, c_x2 + confirm_box_width, c_y1 + confirm_box_height, confirm_choices);
+					c_box2 = scr_choice(c_x2 - 16, c_y1, global.gWidth, c_y2, confirm_choices);
+					c_box2.cursor ++;
 					state = States.Reset;
 					break;
 				case 1:
@@ -53,6 +63,17 @@
 					instance_destroy();
 					oGame.start_session();
 					break;
+				case 3:
+					state = States.Settings;
+					panel = instance_create_layer(0, 0, "Persistent", oSettingsPanel);
+					panel.menu = id;
+					panel.y2 = c_y1;
+					break; // settings
+				case 4:
+					game_end();
+					break;
 			}
 		}
  }
+ 
+ angle = (angle + .05) % 360;

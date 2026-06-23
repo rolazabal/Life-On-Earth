@@ -6,12 +6,14 @@ priority = PRIORITY.MEDIUM;
 fade_steps = 7;
 menu = noone;
 
+unwanted = [oEnemy, oMaterialMetal, oMaterialPlastic, oMaterialRock, oFlame];
+
 function initialize() {
 	oPlayer.deactivate();
-	//if (instance_exists(oEnemy)) {
-	with (oEnemy) {
-		deactivate();	
-	}
-	//}
+	
+	deac(unwanted);
+	
+	fade_out(fade_steps);
+	
 	active = true;
 }

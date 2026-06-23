@@ -3,7 +3,7 @@ if (!active) {
 }
 
 if (global.start_press && seq < 8) {
-	seq = 8;
+	//seq = 8;
 }
 
 switch(seq) {
@@ -89,6 +89,7 @@ switch(seq) {
 	case 10:
 		if (!instance_exists(diag)) {
 			//global.Interface.Hud.pull();
+			global.cur_bgm = -1;
 			room_goto(rLanding);
 			seq ++;
 		}

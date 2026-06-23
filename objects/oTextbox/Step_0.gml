@@ -3,7 +3,7 @@ if (control) {
 		skip();	
 	}
 	if (complete && !terminated && global.a_press) {
-		terminated = true;	
+		terminated = true;
 	}
 }
 

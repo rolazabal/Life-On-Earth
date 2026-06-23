@@ -14,6 +14,6 @@ function open() {
 	oGame.collect_treasure(t_index);
 	// treasure chest cutscene
 	var treasure = global.Treasures[t_index];
-	scene_dialogue([["You found the " + treasure.name + "!", 2, 0]], noone);
+	scene_dialogue([["You found the {y" + treasure.name + "}!", 2, 0]], noone);
 	scr_play_sfx(sfxPositive);
 }

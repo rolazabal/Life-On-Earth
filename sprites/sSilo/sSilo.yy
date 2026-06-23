@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Misc",
-    "path":"folders/Sprites/Misc.yy",
+    "name":"Desert",
+    "path":"folders/Sprites/Desert.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

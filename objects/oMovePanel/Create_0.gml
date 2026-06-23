@@ -7,8 +7,10 @@ States = {
 };
 state = States.Select;
 
-select_tip = "blue: back, yellow: select";
-place_tip = "blue: back, yellow: confirm";
+var lingo = global.control_lingo;
+select_tip = lingo.b_button + ": back, " + lingo.a_button + ": select";
+place_tip = lingo.b_button + ": back, " + lingo.a_button + ": place";
+
 error_text = "You don't have any movable panels,^ actually.";
 question_text = "Which panel do you want to move?";
 

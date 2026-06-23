@@ -19,7 +19,7 @@ switch(seq) {
 			exit;
 		}
 		var _x = oWarp.x + 64;
-		var _y = oWarp.y;
+		var _y = oWarp.y + 80;
 		oPlayer.x = _x;
 		oPlayer.y = _y;
 		oPlayer.dir = global.Directions.W;
@@ -33,10 +33,8 @@ switch(seq) {
 		break;
 	case 3:
 		if (effect_time == -1) {
-			oPlayer.activate();
-			with(oEnemy) {
-				activate();	
-			}
+			reac(unwanted);
+			
 			end_cutscene();
 		}
 		break;

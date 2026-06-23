@@ -32,7 +32,7 @@ function scr_define_items(){
 		},
 		bread_crumbs: {
 			name: "cluster locator",
-			cost: {rock: 10},
+			cost: {metal: 30},
 			description: "This device helps you find your way back to the cluster. {g[desert use only]",
 			use_script: scr_use_breadcrumbs
 		},
@@ -41,6 +41,36 @@ function scr_define_items(){
 			cost: {metal: 20},
 			description: "Just one sip of this juice temporarily turns you into a material magnet.",
 			use_script: scr_use_attract_juice
+		},
+		bomb: {
+			name: "bomb",
+			cost: {rock: 0},
+			description: "Clears the resources on-screen. {g[desert use only]",
+			use_script: scr_use_bomb
+		},
+		battery: {
+			name: "watch battery",
+			cost: {rock: 1},
+			description: "Consuming this restores 1 energy point.",
+			use_script: scr_use_battery
+		},
+		attruff_juice: {
+			name: "attruff juice",
+			cost: {rock: 0, metal: 0, plastic: 0},
+			description: "",
+			use_script: noone
+		},
+		ultra_battery: {
+			name: "ultra battery",
+			cost: {rock: 0},
+			description: "",
+			use_script: noone
+		},
+		lost_item: {
+			name: "lost item",
+			cost: {rock: 0},
+			description: "",
+			use_script: noone
 		},
 	};
 }

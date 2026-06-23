@@ -19,8 +19,8 @@ function scr_load_save(ts){
 	if (file_hp == -1) {
 		return noone;	
 	}
-	global.data.Player.hp = file_hp;
-		
+	global.data.Player.hp = clamp(file_hp, 1, global.player_max_health);
+	
 	// inventory
 	global.data.Inventory = [];
 	section = "Inventory"
@@ -57,14 +57,7 @@ function scr_load_save(ts){
 		};
 		ds_priority_add(global.data.Milestones, _script, m_day);
 	}
-		
-	// settings
-	section = "Settings";
-	var file_bgm = ini_read_real(section, "bgm", 1);
-	var file_sfx = ini_read_real(section, "sfx", 1);
-	global.data.Settings.bgm = file_bgm;
-	global.data.Settings.sfx = file_sfx;
-		
+	
 	// resources
 	section = "Resources";
 	var file_rock = ini_read_real(section, "rock", 0);
@@ -90,9 +83,9 @@ function scr_load_save(ts){
 		
 	// battery
 	section = "Cluster";
-	var file_type = ini_read_real(section, "batt_type", -1);
+	//var file_type = ini_read_real(section, "batt_type", -1);
 	var file_charge = ini_read_real(section, "batt_chrg", -1);
-	global.data.Cluster.battery.type = file_type;
+	//global.data.Cluster.battery.type = file_type;
 	global.data.Cluster.battery.charge = file_charge;
 		
 	// panels
@@ -171,6 +164,7 @@ function scr_load_save(ts){
 	}
 		
 	// day queue
+	/*
 	if (date_diff == 0) {
 		section = "DayQueue";
 		var event_no = ini_read_real(section, "event_no", 0);
@@ -197,6 +191,41 @@ function scr_load_save(ts){
 				params: params
 			};
 			ds_priority_add(global.data.DayQueue, _script, time);
+		}
+	}
+	*/
+	if (date_diff == 0) {
+		section = "DayQueue";
+		
+		var event_no = ini_read_real(section, "event_no", 0);
+		for (var i = 0; i < event_no; i ++) {
+			section = "Event_" + string(i);
+			
+			var time = ini_read_real(section, "time", 0);
+			var scr_name = ini_read_string(section, "scr", "");
+			if (scr_name == "") {
+				continue;	
+			}
+			
+			var param_no = ini_read_real(section, "param_no", 0);
+			var params = [];
+			for (var j = 0; j < param_no; j++) {
+				var param = ini_read_string(section, "param_" + string(j), "");
+				if (param == "") {
+					continue;	
+				}
+				
+				array_push(params, param);
+			}
+			
+			var event = {
+				time: time,
+				_id: asset_get_index(scr_name),
+				params: params
+			};
+			
+			global.Interface.Game.add_event(event);
+			//ds_list_add(global.data.DayQueue, event); this should be custom script function
 		}
 	}
 	

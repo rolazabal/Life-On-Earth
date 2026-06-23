@@ -7,7 +7,9 @@ States = {
 };
 state = States.Select;
 
-select_tip = "blue: back, yellow: repair";
+var lingo = global.control_lingo;
+select_tip = lingo.b_button + ": back, " + lingo.a_button + ": repair";
+
 error_text = "You don't have any repairable panels,^ actually.";
 question_text = "Which panel do you want to repair?";
 transaction_fail_text = "You lack the resources for this repair.";

@@ -1,3 +1,5 @@
+global.Interface.Hud.set_opaque(true);
+
 States = {
 	Select: 0,
 	Place: 1,
@@ -30,9 +32,17 @@ if (global.data.Progress.unlock6) {
 }
 
 c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, choices);
+c_box.parent = id;
+
+function choice_update() {
+	selected_type = c_box.cursor;
+}
 
 built_text = "Thanks! ^It'll be ready tomorrow!";
-place_tip = "blue: back, yellow: build";
+
+var lingo = global.control_lingo;
+place_tip = lingo.b_button + ": back, " + lingo.a_button + ": build";
+
 deny_text = "Looks like you're short on materials.";
 
 t_x1 = global.textbox_x1;
@@ -52,6 +62,7 @@ function return_to_shop() {
 }
 
 function _delete() {
+	global.Interface.Hud.set_opaque(false);
 	ds_queue_enqueue(oShopMenu.basura, c_box);
 	ds_queue_enqueue(oShopMenu.basura, self);	
 }

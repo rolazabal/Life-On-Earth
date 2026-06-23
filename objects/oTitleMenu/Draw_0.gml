@@ -3,7 +3,10 @@ draw_sprite(sEarth, 0, room_width / 2, room_height / 2);
 draw_set_font(fTitle);
 draw_set_color(c_yellow);
 draw_set_halign(fa_center);
-draw_text(room_width / 2, 16, "Life On Earth");
+
+var y_off = round(5 * sin(angle));
+
+draw_text(room_width / 2, 16 + y_off, "Life On Earth");
 draw_set_halign(fa_left);
 
 draw_set_color(c_aqua);

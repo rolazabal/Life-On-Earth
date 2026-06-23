@@ -56,6 +56,9 @@ switch(room) {
 			with (oSkipp) {
 				instance_destroy();	
 			}
+			with (oSignInvisible) {
+				instance_destroy();	
+			}
 			exit;
 		}
 		scr_play_bgm(bgmTreasure);

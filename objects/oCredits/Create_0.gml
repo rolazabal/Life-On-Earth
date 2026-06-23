@@ -11,33 +11,36 @@ credits = [
 	{
 		heading: "Playtesters",
 		names: [
-			"Avery",
-			"Ares",
+			"Akash",
 			"Alessandro",
 			"Alex",
-			"Anokhi",
 			"Alexa",
-			"Akash",
-			"Derek",
-			"David",
+			"Andrew",
+			"Anokhi",
+			"Ares",
+			"Avery",
 			"Daniel",
+			"Daniel",
+			"David",
+			"Derek",
+			"Elizabeth",
 			"Elsa",
 			"Ethan",
-			"Elizabeth",
 			"Hanna",
 			"Katelyn",
 			"Knox",
 			"Jeffrey",
 			"Jalen",
 			"Rey",
+			"Will",
 		]
 	},
 	{
 		heading: "Special Thanks",
 		names: [
+			"FriendlyCosmonaut",
 			"Kerry",
 			"Sara Spalding",
-			"FriendlyCosmonaut",
 			"You!"
 		]
 	}
@@ -46,3 +49,6 @@ credits = [
 c_len = array_length(credits);
 
 draw_x = global.gWidth / 2;
+
+padding = global.gHeight / 2;
+draw_y = global.gHeight + padding;

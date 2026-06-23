@@ -3,6 +3,7 @@
   "%Name":"oConsole",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"oConsole",
@@ -12,8 +13,8 @@
     "path":"folders/Objects/Desert.yy",
   },
   "parentObjectId":{
-    "name":"oCollisionBox",
-    "path":"objects/oCollisionBox/oCollisionBox.yy",
+    "name":"oSign",
+    "path":"objects/oSign/oSign.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

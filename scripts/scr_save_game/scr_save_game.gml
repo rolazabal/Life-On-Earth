@@ -1,10 +1,15 @@
-function scr_save_game(){
+function scr_save_game() {
 	show_debug_message("Save to " + SAVE_FILE);
+	
 	file_delete(SAVE_FILE);
+	
 	ini_open(SAVE_FILE);
+	
 	ini_write_real("Time", "f_timestamp", date_current_datetime());
+	
 	var sections = struct_get_names(global.data);
 	var s_len = array_length(sections);
+	
 	for (var i = 0; i < s_len; i ++) {
 		switch(sections[i]) {
 			case "Inventory":
@@ -36,25 +41,23 @@ function scr_save_game(){
 				ds_priority_destroy(dummy);
 				break;
 			case "DayQueue":
-				var q_len = ds_priority_size(global.data.DayQueue);
+				var q_len = ds_list_size(global.data.DayQueue);
 				ini_write_real(sections[i], "event_no", q_len);
-				var dummy = ds_priority_create();
-				ds_priority_copy(dummy, global.data.DayQueue);
-				var j = 0;
-				while (j < q_len) {
-					var event = ds_priority_find_min(dummy);
-					var time = ds_priority_find_priority(dummy, event);
-					ds_priority_delete_value(dummy, event);
-					var section = "Event_" + string(j ++);
-					ini_write_real(section, "time", time);
+				
+				for (var j = 0; j < q_len; j ++) {
+					var event = ds_list_find_value(global.data.DayQueue, j);
+					
+					var section = "Event_" + string(j);
+					ini_write_real(section, "time", event.time);
 					ini_write_string(section, "scr", script_get_name(event._id));
+					
 					var p_len = array_length(event.params);
 					ini_write_real(section, "param_no", p_len);
-					for (var k = 0; k < p_len; k ++) {
-						ini_write_string(section, "param_" + string(k), string(event.params[k]));
+					
+					for (var k = 0; k < p_len; k++) {
+						ini_write_string(section, "param_" + string(k), string(event.params[k]));	
 					}
 				}
-				ds_priority_destroy(dummy);
 				break;
 			case "Cluster":
 				// bots
@@ -68,7 +71,7 @@ function scr_save_game(){
 					ini_write_real(section, "active", entry.active);
 				}
 				// battery
-				ini_write_real(sections[i], "batt_type", global.data.Cluster.battery.type);
+				//ini_write_real(sections[i], "batt_type", global.data.Cluster.battery.type);
 				ini_write_real(sections[i], "batt_chrg", global.data.Cluster.battery.charge);
 				// panels
 				var p_len = array_length(global.data.Cluster.panels);
@@ -92,6 +95,9 @@ function scr_save_game(){
 					ini_write_real(section, "type", g.type);
 					ini_write_real(section, "day", g.day);
 				}
+				// lost item
+				ini_write_real(sections[i], "lost_item", global.data.Cluster.lost_item != noone);
+				ini_write_string(sections[i], "item_owner", global.data.Cluster.lost_item);
 				break;
 			case "Progress":
 				var keys = struct_get_names(global.data[$ sections[i]]);
@@ -109,6 +115,8 @@ function scr_save_game(){
 					ini_write_real(sections[i], keys[j], value);
 				}
 				break;
+			case "Settings":
+				break;
 			default:
 				var keys = struct_get_names(global.data[$ sections[i]]);
 				var k_len = array_length(keys);
@@ -119,11 +127,10 @@ function scr_save_game(){
 				break;
 		}
 	}
-	ini_close();
 	
+	ini_close();
 	// desert
 	global.Interface.Desert.save();
-	
 	// move ins
 	global.Interface.Bots.save();
 }

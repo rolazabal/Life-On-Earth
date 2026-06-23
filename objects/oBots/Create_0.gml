@@ -9,6 +9,9 @@ move_in_queue = ds_queue_create();
 morale_levels = 4;
 morale = morale_levels - 1;
 
+// lost item
+item = noone;
+
 function create_instance(_name) {
 	var instance = {
 		name: _name,
@@ -233,10 +236,53 @@ function register_bots() {
 	proc(global.data.Cluster.grave);
 }
 
+lost_item_chance = 0.05;
+
 function clock_update() {
+	// update morale
 	var pct = oGame.get_battery_pct();
 	morale = ceil(pct * morale_levels) - 1;
 	morale = clamp(morale, 0, morale_levels - 1);
+
+	// roll for lost item
+	var b_len = array_length(global.data.Cluster.bots);
+
+	if (global.data.Cluster.lost_item != noone || b_len < 1) {
+		return;
+	}
+
+	if (random_range(0, 1) > lost_item_chance) {
+		return;
+	}
+	
+	var r = round(random_range(0, b_len - 1));
+	var bot = global.data.Cluster.bots[r].bot;
+	new_lost_item(bot);
+}
+
+function init_random_bots() {
+	var names = struct_get_names(global.Bots);
+	var len = array_length(names);
+	var b_indexes = [];
+	for (var i = 0; i < 4; i ++) {
+		var index = round(random_range(0, len - 1));
+		while (array_contains(b_indexes, index)) {
+			index = round(random_range(0, len - 1));
+		}
+		
+		array_push(b_indexes, index);
+		var _bot = global.Bots[$ names[index]];
+		_bot.seen = true;
+		var entry = {
+			bot: _bot,
+			active: false
+		};
+		array_push(global.data.Cluster.bots, entry);
+	}	
+}
+
+function new_lost_item(bot) {
+	global.data.Cluster.lost_item = bot.name;
 }
 
 global.Interface.Clock.add_listener(object_index);
@@ -249,6 +295,7 @@ morale_dialogue = [
 		[["I want to leave this place,^ but I just don't know where I could go.", 2, 1]],
 		[["I believe we should start turning people away.^ It's not nice but,^ honestly,^ what do we have to offer them?", 2, 0]],
 		[["Have you been able to sleep lately?", 2, 1]],
+		[["...", 4, 0]],
 	],
 	[ // bad
 		[["Are you a tourist?", 2, 0]],
@@ -257,7 +304,9 @@ morale_dialogue = [
 		[["I had a nightmare last night.", 2 , 1]],
 		[["I'm sorry,^ have we met before?", 2, 0]],
 		[["My friend hangs around some bad people.", 2, 0], ["You didn't hear that from me though.", 2, 2]],
-		[["I don't think Dorian will keep giving me free batteries for much longer.", 2, 0]],
+		[["I can't keep asking Dorian for batteries everyday, can I?^ Please let things get better soon.", 2, 0]],
+		[["You ever notice how...^ Hm...^ Nevermind.^ I lost my train of thought.", 2, 0]],
+		[["As it turns out,^ I am capable inaction in the face of danger.", 2, 0]],
 	],
 	[ // okay
 		[["I have never seen a robot with hair.^ Wow.", 2, 2]],
@@ -268,16 +317,150 @@ morale_dialogue = [
 		[["Some people are optimists,^ others are pessimists.^ Oh,^ me?^ I am actually a narcissist.", 2, 0]],
 		[["We can't help repeating ourselves sometimes.", 2, 0]],
 		[["I like to watch the sunset.", 2, 0], ["Sorry,^ are you more of a moon person?", 2, 0]],
-		[["As time passes, our {ysolar panels} degrade and eventually need maintenance.", 2, 0]],
+		[["As time passes, our solar panels degrade and eventually need maintenance.", 2, 0]],
 	],
 	[ // good
 		[["Can I have hair like yours?", 2, 0]],
 		[["The head of treasurehunters guild has been away for quite a while.", 2, 0]],
 		[["Do you really think its true that Earth is billions of years old?", 2, 0]],
 		[["How dangerous is it out there?", 2, 0]],
-		[["Happy stuff because we are doing good!", 2, 2]],
-		[["Fishing is such a thrill,^ there's all sorts of garbage in the lagoon!", 2, 2]]
+		[["So what if others think I am somehow defective?^ I know myself.", 2, 2]],
+		[["Fishing is such a thrill,^ there's all sorts of garbage in the lagoon!", 2, 2]],
+		[["It's a good day for a stroll,^ don't you think?", 2, 2]],
+		[["I met the silliest robot the other day...^ Don't get me started on them.", 2, 2]],
 	]
 ];
 
-time_dialogue = [];
+time_dialogue = [
+	[ // dawn
+		[["They say the early job gets the RAM.", 2, 2]],
+		[["Good morning!", 2, 0]],
+		[["Any plans for today?", 2, 0]],
+	],
+	[ // day
+		[["The sun shines brightest during the day?", 2, 2]],
+		[["I hope your day goes by nicely.", 2, 0]],
+	],
+	[ // night
+		[["The stars inspire me.", 2, 2]],
+		[["This is the perfect time to be outside.", 2, 0]],
+	],
+	[ // dusk
+		[["It's scary at this hour,^ no?", 2, 2]],
+		[["Sometimes things don't go according to plan.^ That's okay.", 2, 0]],
+	],
+];
+
+fisher_dialogue = [
+	[["I am a fisher-bot!", 2, 0]],
+	[["Hey,^ see you this Sunday at the lagoon!^ That's when we fisher-bots host our fishing tournament.", 2, 2]],
+	[["I often dream of a trout swimming in a river...^^^ Except those don't exist in our world.^ Haha...^^^ ?", 2, 0]],
+	[["I think the fishing tournament should start^ way earlier than 8!^ Some of us are 24^ hour^ fishers??", 2, 1]],
+];
+
+lore_dialogue = [
+	[["Lore 1", 2, 0]],
+	[["Lore 2", 2, 0]],
+	[["Lore 3", 2, 0]],
+	[["Lore 4", 2, 0]],
+];
+
+name_dialogue = [
+	[["No one suspected % to win.^ That's me,^ I am %.", 2, 2]],
+	[["Hi,^ my name is %.^ Nice to meet you.", 2, 2]],
+	[["I am a robot named %,^ I am proud of this name.", 2, 0]]
+];
+
+lost_item_description = "There's a note on the back; \"belongs to %.\"";
+
+lost_item_dialogue = [
+	[["Omigosh thank you for finding this.^ I thought it was lost forever.", 2, 0]],
+	[["Thanks!^ Please don't tell anyone that this belongs to me.^ Well it actually belongs to a friend.^ But don't tell anyone that it's theirs.", 2, 0]],
+];
+
+// called by bots in talk function, get dialogue line for this bot
+// TODO: make array lengths variables as they do not change in runtime
+function get_dialogue(name) {
+	var bot = global.Bots[$ name];
+	
+	// if morale is good or better, 5 % chance of lore advance
+	
+	// if fisher, morale and fishing 50 / 50
+	
+	// if name and reserve, 50 / 50
+	
+	var this = global.data.Time.days_passed - global.data.Progress.last_lore_day;
+	
+	if (morale > 2 && this > 0 && random_range(0, 1) <= .05) {
+		update_lore_text(this);
+		return lore_dialogue[global.data.Progress.lore_text];
+	}
+	
+	var buckets = [2/3, 1/6, 1/6];
+	
+	var r_i = scr_random_index(buckets);
+	
+	switch(r_i) {
+		case 0:
+			if (bot.fisher && random_range(0, 1) <= 0.5) {
+				var len = array_length(fisher_dialogue);
+				var r = round(random_range(0, len - 1))
+				return fisher_dialogue[r];
+			}
+		
+			var len = array_length(morale_dialogue[morale]);
+			var r = round(random_range(0, len - 1));
+			return morale_dialogue[morale][r];
+		case 1:
+			var delta = (global.Interface.Clock.day_mins - global.data.Time.minutes) / global.Interface.Clock.day_mins;
+			
+			var arr = time_dialogue[clamp(floor(delta * 4), 0, 3)];
+			var len = array_length(arr);
+			var r = round(random_range(0, len - 1));
+			
+			return arr[r];
+		case 2:
+			if (morale > 2 && !reserve_empty() && random_range(0, 1) <= 0.5) {
+				return [["Gift", 2, 2]];
+			}
+			
+			var len = array_length(name_dialogue);
+			var r = round(random_range(0, len - 1));
+				
+			var dialogue = [];
+			dialogue = array_concat(dialogue, name_dialogue[r]);
+			
+			var d_len = array_length(dialogue);
+			for (var i = 0; i < d_len; i ++) {
+				var line = dialogue[i];
+				line[0] = string_replace_all(line[0], "%", bot.name);
+			}
+				
+			return dialogue;
+	}
+}
+
+function reserve_empty() {
+	return false;	
+}
+
+lore_decrement_span = 7;
+
+lore_increment_span = 5;
+
+function update_lore_text(delta) {
+	// ste last lore day, determine whether we increment or decrement lore
+	global.data.Progress.last_lore_day = global.data.Time.days_passed;
+	
+	if (delta >= lore_decrement_span) {
+		global.data.Progress.lore_text --;
+	}
+	
+	if (delta <= lore_increment_span) {
+		global.data.Progress.lore_text ++;
+	}
+	
+	global.data.Progress.lore_text = clamp(global.data.Progress.lore_text, 0, array_length(lore_dialogue) - 1);
+	
+	return;
+}

@@ -11,5 +11,16 @@ function initialize(_ref) {
 }
 
 function talk() {
+	if (global.data.Cluster.lost_item != noone
+	&& ref != noone && global.data.Cluster.lost_item == ref.bot.name) {
+		global.Interface.Game.return_lost_item();
+		
+		var lost_item_dialogue = [
+			["...", 4, 0],
+			["You left the lost item beside " + ref.bot.name + ".", 2, 0]
+		];
+		dialogue = array_concat(dialogue, lost_item_dialogue);
+	}
+	
 	scene_dialogue(dialogue, noone);
 }

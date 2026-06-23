@@ -1,12 +1,4 @@
 if (c_box.len > 0) {
-	if (global.up_press) {
-		c_box.select(false);
-		update_desc();
-	}
-	if (global.down_press) {
-		c_box.select(true);
-		update_desc();
-	}
 	if (global.a_press) {
 		var index = c_box.cursor;
 		var scr = global.data.Inventory[index].use_script;

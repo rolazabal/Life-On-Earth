@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":48.0,
+  "duration":60.0,
   "exportDir":"",
   "name":"bgmFeedback",
   "parent":{

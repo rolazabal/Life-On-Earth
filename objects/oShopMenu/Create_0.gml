@@ -10,11 +10,14 @@ text_effect = 0;
 greetings = [
 	"Hey,^ what can I help you with?",
 	"How's it going?",
+	"What're you in here for?",
+	"What can I start you with?"
 ];
 greet_len = array_length(greetings);
 goodbyes = [
-	"Come back soon!",
+	"See ya 'round!",
 	"Thanks for visiting!",
+	"Your support is everything."
 ];
 bye_len = array_length(goodbyes);
 options = [
@@ -66,24 +69,24 @@ function new_panel(_id) {
 }
 
 function transaction(cost) {
-		var c_list = variable_struct_get_names(cost);
-		var len = array_length(c_list);
-		var new_res = {
-			rock: global.data.Resources.rock,
-			metal: global.data.Resources.metal,
-			plastic: global.data.Resources.plastic
-		};
-		var can_buy = true;
-		for (var i = 0; i < len && can_buy; i ++) {
-			var amount = cost[$ c_list[i]];
-			new_res[$ c_list[i]] -= amount;
-			global.data.Shop.accumulation += amount;
-			if (new_res[$ c_list[i]] < 0) {
-				can_buy = false;
-			}
+	var c_list = variable_struct_get_names(cost);
+	var len = array_length(c_list);
+	var new_res = {
+		rock: global.data.Resources.rock,
+		metal: global.data.Resources.metal,
+		plastic: global.data.Resources.plastic
+	};
+	var can_buy = true;
+	for (var i = 0; i < len && can_buy; i ++) {
+		var amount = cost[$ c_list[i]];
+		new_res[$ c_list[i]] -= amount;
+		global.data.Shop.accumulation += amount;
+		if (new_res[$ c_list[i]] < 0) {
+			can_buy = false;
 		}
-		if (can_buy) {
-			global.data.Resources = new_res;
-		}
-		return can_buy;
+	}
+	if (can_buy) {
+		global.data.Resources = new_res;
+	}
+	return can_buy;
 }

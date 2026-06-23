@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sStructHold1",
-    "path":"sprites/sStructHold1/sStructHold1.yy",
+    "name":"sStructHold3",
+    "path":"sprites/sStructHold3/sStructHold3.yy",
   },
   "spriteMaskId":null,
   "visible":false,

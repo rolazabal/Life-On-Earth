@@ -1,4 +1,4 @@
-title = "Items [yellow: use an item]";
+title = "Items [" + global.control_lingo.a_button + ": use an item]";
 x1 = 0;
 y1 = global.Interface.Hud.height;
 x2 = global.gWidth;
@@ -25,6 +25,7 @@ function update_list() {
 		array_push(item_names, global.data.Inventory[i].name);	
 	}
 	c_box = scr_choice(x1, y1 * 2, x2, t_box_y, item_names);
+	c_box.parent = id;
 	update_desc();
 }
 
@@ -35,4 +36,8 @@ function update_desc() {
 		var desc = global.data.Inventory[c_box.cursor].description;
 		t_box = scr_text(x1, t_box_y, x2, y2, desc, 1, 0, true, false);
 	}
+}
+
+function choice_update() {
+	update_desc();
 }

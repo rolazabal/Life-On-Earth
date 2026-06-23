@@ -14,7 +14,12 @@ hidden = false;
 y1 = 0;
 height = 20;
 width = global.gWidth;
-clock_width = width / 2;
+//clock_width = width / 2;
+
+health_color = c_white;
+health_warn = false;
+
+opaque = false;
 
 function hide() {
 	hidden = true;	
@@ -70,4 +75,8 @@ function effect_time_string(steps) {
 	var minutes = floor(seconds / 60);
 	seconds = seconds % 60;
 	return string(minutes) + ":" + (seconds < 10 ? "0" : "") + string(seconds);
+}
+
+function set_opaque(isOpaque) {
+	opaque = isOpaque;
 }

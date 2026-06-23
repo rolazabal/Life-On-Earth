@@ -1,3 +1,3 @@
 if (state == States.Guide) {
-	draw_sprite(sGuide, 0, 0, 0);
+	draw_sprite(sGuide, (global.control_lingo == global.ControlLingos.Arcade) ? 0 : 1, 0, 0);
 }

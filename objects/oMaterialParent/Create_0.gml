@@ -27,10 +27,20 @@ v_fac = .5;
 
 onFloor = false;
 
+attract_speed = .2;
+
 function collect() {
 	if (!onFloor) {
 		return;	
 	}
 	scr_play_sfx(sfxPickup);
 	instance_destroy();	
+}
+
+function deactivate() {
+	
+}
+
+function activate() {
+	
 }

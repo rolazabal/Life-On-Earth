@@ -13,7 +13,7 @@ draw_i = -1;
 h_lim = 0;
 v_lim = 0;
 x_margin = 6;
-y_margin = 3;
+y_margin = 2;
 
 // text effects
 angle = 0;
@@ -38,7 +38,7 @@ function format(text, _spd) {
 	var carry = 0; // indicates new word has started
 	line = 0;
 	line_x = x + x_margin;
-	line_y = y;
+	line_y = y + y_margin;
 	draw_set_font(font);
 	row_height = string_height("A");
 	// helper, returns false if the new line does not fit the textbox size

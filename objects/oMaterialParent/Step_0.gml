@@ -24,5 +24,5 @@ if (!instance_exists(oPlayer) || global.active_effect != global.Effects.Magnet) 
 	return;	
 }
 
-x = lerp(x, oPlayer.x + 8, .1);
-y = lerp(y, oPlayer.y + 8, .1);
+x = lerp(x, oPlayer.x + 8, attract_speed);
+y = lerp(y, oPlayer.y + 8, attract_speed);

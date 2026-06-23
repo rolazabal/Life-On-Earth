@@ -23,7 +23,6 @@
   "height":256,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"0174bba7-98b1-4edd-b63d-e861b17fb50a","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"0174bba7-98b1-4edd-b63d-e861b17fb50a","opacity":47.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":false,},
     {"$GMImageLayer":"","%Name":"a4092ca8-2142-4ce7-8d5d-80c35ef9faa1","blendMode":0,"displayName":"default","isLocked":false,"name":"a4092ca8-2142-4ce7-8d5d-80c35ef9faa1","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sFrames",

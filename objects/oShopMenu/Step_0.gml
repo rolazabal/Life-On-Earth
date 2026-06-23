@@ -4,13 +4,12 @@ switch(state) {
 			if (c_box == noone) {
 				c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, options);	
 			} else if (c_box.active) {
-				if (global.up_press) {
-					c_box.select(false);
-				}
-				if (global.down_press) {
-					c_box.select(true);	
+				if (global.b_press) {
+					c_box.cursor = opt_len - 1;
+					global.a_press = true;
 				}
 				if (global.a_press) {
+					scr_play_sfx(sfxConfirm);
 					var selection = c_box.cursor;
 					c_box.deactivate();
 					switch(options[selection]) {

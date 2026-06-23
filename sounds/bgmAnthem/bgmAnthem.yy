@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":93.55932,
+  "duration":96.0,
   "exportDir":"",
   "name":"bgmAnthem",
   "parent":{

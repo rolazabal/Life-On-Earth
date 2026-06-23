@@ -15,6 +15,8 @@ switch(seq) {
 			scr_play_sfx(sfxPickup);
 			diag = scr_dialogue(text3, false);
 			seq ++;
+			
+			scr_save_game();
 		}
 		break;
 	case 2:

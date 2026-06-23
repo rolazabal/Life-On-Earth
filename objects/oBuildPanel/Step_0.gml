@@ -7,14 +7,6 @@ switch(state) {
 			}
 			exit;
 		}
-		if (global.down_press) {
-			c_box.select(true);
-			selected_type = c_box.cursor;
-		}
-		if (global.up_press) {
-			c_box.select(false);	
-			selected_type = c_box.cursor;
-		}
 		if (global.b_press) {
 			_delete();
 			exit;
@@ -22,7 +14,7 @@ switch(state) {
 		if (global.a_press) {
 			c_box.deactivate();
 			var cost = global.panel_types[selected_type].cost;
-			var check = oShopMenu.transaction(cost);
+			var check = global.Interface.Game.can_afford_cost(cost);
 			if (check) {
 				room_persistent = true;
 				room_goto(rTown);
@@ -36,6 +28,9 @@ switch(state) {
 	case States.Place:
 		if (global.a_press) {
 			if (cursor.buildable) {
+				var cost = global.panel_types[selected_type].cost;
+				global.Interface.Game.deduct_cost(cost, true);
+				
 				oGame.create_solar_panel(cursor.x, cursor.y, selected_type);
 				instance_destroy(cursor);
 				return_to_shop();

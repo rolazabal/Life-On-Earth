@@ -1,5 +1,8 @@
-draw_set_color(c_black);
-draw_rectangle(x, y, h_lim, v_lim, false);
+//draw_set_color(c_black);
+//draw_rectangle(x, y, h_lim, v_lim, false);
+
+draw_sprite_ext(sNine, 0, x, y, (h_lim - x) / 64, (v_lim - y) / 64, 0, c_white, 1);
+
 draw_set_font(font);
 
 for (var i = 0; i <= draw_i; i ++) {

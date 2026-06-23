@@ -12,8 +12,8 @@
     "path":"folders/Objects/Desert/Stateful Objects.yy",
   },
   "parentObjectId":{
-    "name":"oChest",
-    "path":"objects/oChest/oChest.yy",
+    "name":"oTreasureChest",
+    "path":"objects/oTreasureChest/oTreasureChest.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

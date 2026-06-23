@@ -15,6 +15,10 @@ function shake() {
 	y_shake = random_range(0, 4);
 }
 
+function get_hp() {
+	return global.Interface.Desert.res_dict[index];
+}
+
 function hit(points) {
 	if (alarm[0] > 0) {
 		exit;	
@@ -26,7 +30,7 @@ function hit(points) {
 	repeat(yeild) {
 		instance_create_layer(x + c_x, y + c_y, "Instances", type.material);
 	}
-	var hp = global.Interface.Desert.res_dict[index] - points;
+	var hp = get_hp() - points;
 	if (hp < 1) {
 		global.Interface.Desert.res_dict[index] = 0;
 		instance_destroy();

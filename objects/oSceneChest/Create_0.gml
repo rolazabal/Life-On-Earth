@@ -11,7 +11,7 @@ function initialize() {
 	
 	oPlayer.deactivate();
 	
-	dialogue = [["You found " + item.name + " inside the chest!", 2, 0]];
+	dialogue = [["You found {y" + item.name + "} inside the chest!", 2, 0]];
 	d_box = scr_dialogue(dialogue, false);
 	
 	array_push(global.data.Inventory, item);

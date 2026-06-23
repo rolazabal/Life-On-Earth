@@ -32,6 +32,13 @@ treasure_dialogue = [
 	]
 ];
 
+normal_dialogue = [
+	[["Nothing has a fixed location in the desert.^ It's strong winds and shifting sands make sure of this.", 2, 0]],
+	[["It's easy to get lost in the desert if you're not careful.^ Try to keep track of the places you've been to.", 2, 0]],
+	[["The headquarters is always open for business!", 2, 0]],
+	[["If you are attacked,^ do not be afraid to fight back!^ Swing your sword-axe with all your might!!", 2, 2]]
+];
+
 // facing
 dir = global.Directions.S;
 
@@ -73,7 +80,8 @@ function talk() {
 	// check results
 	if (!check) {
 		// no locked treasures
-		dialogue = [["The desert changes its layout every couple of days.", 2, 0]];
+		var len = array_length(normal_dialogue);
+		dialogue = normal_dialogue[round(random_range(0, len - 1))];
 	} else {
 		// add opening text
 		array_insert(dialogue, 0, unlock_text);

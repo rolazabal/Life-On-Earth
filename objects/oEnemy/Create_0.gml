@@ -47,6 +47,8 @@ Alarms = {
 	Despawn: {index: 2, steps: 30, store: -1}
 };
 
+radio = noone;
+
 function find_target() {
 	if (instance_exists(oPlayer) && global.active_effect != global.Effects.Invisible) {
 		t_x = oPlayer.x;
@@ -97,6 +99,8 @@ function defeat() {
 	repeat (yeild) {
 		instance_create_layer(x, y, "Instances", oMaterialMetal);	
 	}
+	//audio_stop_sound(radio);
+	
 	instance_destroy();
 }
 
@@ -112,4 +116,6 @@ function deactivate() {
 	Alarms.Cooldown.store = alarm[Alarms.Cooldown.index];
 	Alarms.Knockback.store = alarm[Alarms.Knockback.index];
 	Alarms.Despawn.store = alarm[Alarms.Despawn.index];
+	
+	audio_stop_sound(radio);
 }

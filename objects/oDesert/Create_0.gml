@@ -45,22 +45,24 @@ struct_range = [.4, .5];
 
 // structures
 base_structures = [
-	{index: oStructShrine1, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine2, weight: 2, singleton: false, safe: false},
-	{index: oStructShrine3, weight: 16, singleton: false, safe: false},
-	{index: oStructShrine4, weight: 16, singleton: false, safe: true},
+	{index: oStructShrine1, weight: 1, singleton: false, safe: false},// 4 pillar enemy
+	{index: oStructShrine2, weight: 1, singleton: false, safe: false},// 2 chest
+	{index: oStructShrine3, weight: 6, singleton: false, safe: false}, //1 chest
+	{index: oStructShrine4, weight: 10, singleton: false, safe: true}, // 4 pillar
 	{index: oStructOasis1, weight: 1, singleton: false, safe: true},
+	{index: oStructOasis2, weight: 3, singleton: false, safe: true},
 ];
 b_len = array_length(base_structures);
 
 other_structures = [
-	{index: oStructTown, weight: 1, singleton: true, safe: true},
+	{index: oStructTown, weight: 20, singleton: true, safe: true},
 	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
 	{index: oStructHold1, weight: 1, singleton: true, safe: true},
 	{index: oStructFarm2, weight: 1, singleton: true, safe: true},
 	{index: oStructHold2, weight: 1, singleton: true, safe: true},
 	{index: oStructFarm3, weight: 1, singleton: true, safe: true},
 	{index: oStructHold3, weight: 1, singleton: true, safe: true},
+	{index: oStructNomad, weight: 1, singleton: true, safe: true},
 ];
 o_len = array_length(other_structures);
 
@@ -94,6 +96,8 @@ function process_structures() {
 	for (var i = 0; i < b_len; i ++) {
 		array_push(struct_dict, i);
 	}
+	
+	array_push(struct_dict, b_len + 7);
 	// conditionally add treasure structures... very confusing
 	var prog = global.data.Progress;
 	var _spawn = array_create(o_len, false);
@@ -178,14 +182,12 @@ function generate() {
 	}
 	
 	// make this a priority queue with area
-	//var structs = [];
 	var structs = ds_priority_create();
 	var min_area = structure_get_area(base_structures[0]);
 	while (alloted_area > min_area) {
 		var s_i = scr_random_index(probability);
 		var s = dict_get_structure(s_i);
 		var area = structure_get_area(s);
-		//array_push(structs, s);
 		ds_priority_add(structs, s, area);
 		alloted_area -= area;
 		if (s.singleton) {
@@ -274,6 +276,8 @@ function save() {
 		file_delete(DESERT_FILE);	
 	}
 	ini_open(DESERT_FILE);
+	
+	ini_write_string("Info", "version", VER_STR);
 	
 	ini_write_real("Info", "day", day);
 	ini_write_real("Info", "seed", seed);

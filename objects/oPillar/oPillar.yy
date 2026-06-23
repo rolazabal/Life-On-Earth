@@ -9,8 +9,8 @@
   "name":"oPillar",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Desert",
+    "path":"folders/Objects/Desert.yy",
   },
   "parentObjectId":{
     "name":"oCollisionBox",

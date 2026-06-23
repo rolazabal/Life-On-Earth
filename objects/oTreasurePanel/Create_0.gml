@@ -42,3 +42,7 @@ function update_desc() {
 	}
 	t_box = scr_text(x1, t_box_y, x2, y2, desc[c_box.cursor], 1, 0, true, false);
 }
+
+function choice_update() {
+	update_desc();
+}

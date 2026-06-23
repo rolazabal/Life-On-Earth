@@ -15,8 +15,8 @@
     "path":"folders/Objects/Town.yy",
   },
   "parentObjectId":{
-    "name":"oCollisionBox",
-    "path":"objects/oCollisionBox/oCollisionBox.yy",
+    "name":"oSign",
+    "path":"objects/oSign/oSign.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

@@ -1,0 +1,37 @@
+event_inherited();
+
+draw_set_color(c_white);
+draw_set_font(fText);
+
+switch(state) {
+	case States.game:
+		draw_text(draw_x, draw_y - 32, "score: " + string(points));
+
+		for (var i = 0; i < b_len; i++) {
+			var cur = buttons[i];
+	
+			draw_sprite(sButton, global[$ cur.key_held], draw_x + cur._x, draw_y + cur._y);
+			draw_text(draw_x + cur._x - 8, draw_y + cur._y - 8, cur.text);
+		}
+
+		if (track_pos != -1 && !was_hit && track_pos < level.track_len) {
+			var pct = clamp(alarm[alarm_index] - ring_step_offset, 0, level.track[track_pos].steps) / (level.track[track_pos].steps - ring_step_offset);
+			var butt = buttons[level.track[track_pos].index];
+
+			draw_sprite_ext(sButtonRing, 0, draw_x + butt._x, draw_y + butt._y, 1 + pct, 1 + pct, 0, c_yellow, 1);
+		}
+		// draw messages
+		var m_len = array_length(messages);
+		for (var i = 0; i < m_len; i ++) {
+			var m = messages[i];
+	
+			draw_set_color(m.color);
+			draw_text(m._x, m._y, m.text);
+		}
+		break;
+	case States.done:
+		var pct = points / (level.track_len * Awards.perfect.amt);
+	
+		draw_text(draw_x, draw_y, string(pct * 100) + "%");
+		break;
+}

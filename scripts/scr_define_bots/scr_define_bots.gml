@@ -27,7 +27,8 @@ function scr_define_bots(){
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Carmen: {
 			name: "Carmen",
@@ -35,7 +36,8 @@ function scr_define_bots(){
 			color: c_aqua,
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Gladys: {
 			name: "Gladys",
@@ -43,7 +45,8 @@ function scr_define_bots(){
 			color: c_olive,
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Nydia: {
 			name: "Nydia",
@@ -51,7 +54,8 @@ function scr_define_bots(){
 			color: c_teal,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Maria: {
 			name: "Maria",
@@ -59,7 +63,8 @@ function scr_define_bots(){
 			color: c_orange,
 			text_spd: 0,
 			walk_pattern: Patterns.Still,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Zulma: {
 			name: "Zulma",
@@ -67,7 +72,8 @@ function scr_define_bots(){
 			color: c_silver,
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Jorge: {
 			name: "Jorge",
@@ -75,7 +81,8 @@ function scr_define_bots(){
 			color: c_maroon,
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Hector: {
 			name: "Hector",
@@ -83,47 +90,53 @@ function scr_define_bots(){
 			color: c_lime,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Luis: {
 			name: "Luis",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Still,
+			seen: false,
+			fisher: false
 		},
 		Gilberto: {
 			name: "Gilberto",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Lazy,
+			seen: false,
+			fisher: false
 		},
 		Nilda: {
 			name: "Nilda",
 			sprite: sArm,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Explorer,
+			seen: false,
+			fisher: false
 		},
 		Carlos: {
 			name: "Carlos",
 			sprite: sMagic,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Lazy,
+			seen: false,
+			fisher: false
 		},
 		Victor: {
 			name: "Victor",
 			sprite: sArm,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Explorer,
+			seen: false,
+			fisher: false
 		},
 		Joseph: {
 			name: "Joseph",
@@ -131,55 +144,62 @@ function scr_define_bots(){
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Juan: {
 			name: "Juan",
 			sprite: sArm,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Still,
+			seen: false,
+			fisher: false
 		},
 		Miguel: {
 			name: "Miguel",
 			sprite: sMagic,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Explorer,
+			seen: false,
+			fisher: false
 		},
 		Yolanda: {
 			name: "Yolanda",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Lazy,
+			seen: false,
+			fisher: false
 		},
 		Angel: {
 			name: "Angel",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Explorer,
+			seen: false,
+			fisher: false
 		},
 		Edwin: {
 			name: "Edwin",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Explorer,
+			seen: false,
+			fisher: false
 		},
 		Gina: {
 			name: "Gina",
 			sprite: sTank,
 			color: c_green,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Still,
+			seen: false,
+			fisher: false
 		},
 		Sonia: {
 			name: "Sonia",
@@ -187,7 +207,8 @@ function scr_define_bots(){
 			color: c_white,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 		Alessandro: {
 			name: "Alessandro",
@@ -195,63 +216,71 @@ function scr_define_bots(){
 			color: c_red,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
-		bot23: {
-			name: "bot23",
+		James: {
+			name: "James",
 			sprite: sArm,
 			color: c_white,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Lazy,
+			seen: false,
+			fisher: false
 		},
-		bot24: {
-			name: "bot24",
+		Mary: {
+			name: "Mary",
 			sprite: sTank,
 			color: c_blue,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Lazy,
+			seen: false,
+			fisher: false
 		},
-		bot25: {
-			name: "bot25",
+		Michael: {
+			name: "Michael",
 			sprite: sMagic,
 			color: c_purple,
 			text_spd: 0,
-			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			walk_pattern: Patterns.Still,
+			seen: false,
+			fisher: false
 		},
-		bot26: {
-			name: "bot26",
+		Patricia: {
+			name: "Patricia",
 			sprite: sMagic,
 			color: c_red,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
-		bot27: {
-			name: "bot27",
+		Jeff: {
+			name: "Jeff",
 			sprite: sArm,
 			color: c_orange,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
-		bot28: {
-			name: "bot28",
+		Jennifer: {
+			name: "Jennifer",
 			sprite: sArm,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
-		bot29: {
-			name: "bot29",
+		Robert: {
+			name: "Robert",
 			sprite: sArm,
 			color: c_green,
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
-			seen: 0,
+			seen: false,
+			fisher: false
 		},
 	};
 }

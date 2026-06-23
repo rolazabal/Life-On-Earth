@@ -15,7 +15,8 @@ text2 = [
 	["Also,^ take these {ybatteries}.^ When the sun is out, you'll loose energy periodically in the desert.^ You can restore energy points with batteries.", 2, 0]
 ];
 text3 = [
-	["{gPress {bleft blue{g to open the menu.", 2, 0]
+	["{gUse the " + global.control_lingo.start + " to open the menu.", 2, 0],
+	["{gAlso,^ don't forget to save your progress as you play.^ Have fun!", 2, 0],
 ];
 diag = noone;
 

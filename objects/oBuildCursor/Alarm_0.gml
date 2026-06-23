@@ -28,7 +28,7 @@ switch(check_key) {
 }
 
 if (held) {
-	alarm[0] = held_steps;
+	alarm[0] = global.held_steps;
 } else {
 	check_key = noone;	
 }

@@ -1,5 +1,7 @@
 process_energy(1);
 
+process_events();
+
 if (++ global.data.Time.minutes > day_mins) {
 	// process new day stuff
 	global.data.Time.days_passed ++;
@@ -10,7 +12,6 @@ if (++ global.data.Time.minutes > day_mins) {
 }
 
 update_time_display();
-process_events();
 
 if (room == rDesert && global.data.Time.minutes % 60 == 0) {
 	oGame.play_hourly_bgm();	

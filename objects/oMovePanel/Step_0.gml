@@ -23,6 +23,7 @@ switch(state) {
 	case States.Place:
 		if (global.a_press) {
 			if (cursor.buildable) {
+				scr_play_sfx(sfxPlace);
 				var panel = panels[panel_index]._id;
 				panel.x = cursor.x;
 				panel.y = cursor.y;

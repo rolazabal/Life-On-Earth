@@ -1,15 +1,13 @@
 function init_globals() {
-	
 	// define structs
 	scr_define_bots();
 	scr_define_panels();
 	scr_define_items();
 	scr_define_treasures();
-	
 	// save data object
 	global.data = {
 		Player: {
-			max_hp: 6,
+			max_hp: 4, // start at 4 max is 6
 			hp: 1,
 		},
 		Inventory: [],
@@ -21,20 +19,27 @@ function init_globals() {
 		Settings: {
 			bgm: true,
 			sfx: true,
+			fullscr: true,
+			lang_eng: true,
 		},
 		Resources: {
-			rock: 10000000,
-			metal: 10000000000,
-			plastic: 10000000000000,
+			rock: 0,
+			metal: 0,
+			plastic: 0,
+		},
+		Reserve: {
+			rock: 500,
+			metal: 500,
+			plastic: 500,
 		},
 		Cluster: {
 			bots: [
-				{bot: global.Bots.Angel, active: false},
+				/*{bot: global.Bots.Angel, active: false},
 				{bot: global.Bots.Maria, active: false},
 				{bot: global.Bots.Carmen, active: false},
-				{bot: global.Bots.Victor, active: false}
+				{bot: global.Bots.Victor, active: false}*/
 			],
-			battery: {type: 0, charge: 749, max_charge: 1000},
+			battery: {charge: 749, max_charge: 1000},
 			next_panel_index: 2,
 			panels: [
 				{type: 0, active: true, efficiency: 80, _x: 192, _y: 576, _id: noone},
@@ -43,8 +48,10 @@ function init_globals() {
 			grave: [
 				//{bot: global.Bots.bot1, day: 0, type: 0},
 			],
+			fishing: true,
+			lost_item: noone,
 		},
-		DayQueue: ds_priority_create(),
+		DayQueue: ds_list_create(),//ds_priority_create(),
 		Milestones: ds_priority_create(),
 		Shop: {
 			accumulation: 0,
@@ -52,10 +59,10 @@ function init_globals() {
 			house_open: false,
 		},
 		Progress: {
-			locked_treasures: [0, 1, 2,3,4,5,6],
-			has_sword: true,
-			arrival: true,
-			dorian_intro: true,
+			locked_treasures: [],
+			has_sword: false,
+			arrival: false,
+			dorian_intro: false,
 			unlock1: false,
 			unlock2: false,
 			unlock3: false,
@@ -63,9 +70,11 @@ function init_globals() {
 			unlock5: false,
 			unlock6: false,
 			unlock7: false,
+			lore_text: -1,
+			last_lore_day: 0,
+			fishing: 0, // wins
 		}
 	};
-	
 	// music
 	global.bgm_queue = ds_queue_create();
 	global.cur_bgm = -1;
@@ -73,13 +82,12 @@ function init_globals() {
 	global.cur_amb = -1;
 	global.hourly_songs = [
 		{song: bgmRondo, hour: 0},
-		{song: bgmHarpy, hour: 4},
-		{song: bgmSunnyday, hour: 8},
-		{song: bgmNova, hour: 12},
-		{song: bgmAnthem, hour: 16},
-		{song: bgmFeedback, hour: 20},
+		{song: bgmHarpy, hour: 4 * 60},
+		{song: bgmSunnyday, hour: 8 * 60},
+		{song: bgmNova, hour: 12 * 60},
+		{song: bgmAnthem, hour: 16 * 60},
+		{song: bgmFeedback, hour: 20 * 60},
 	];
-	
 	global.Directions = {
 		E: point_direction(0, 0, 1, 0),
 		NE: point_direction(0, 0, 1, -1),
@@ -90,7 +98,6 @@ function init_globals() {
 		S: point_direction(0, 0, 0, 1),
 		SE: point_direction(0, 0, 1, 1)
 	};
-	
 	// cutscenes
 	global.cutscene_queue = ds_priority_create();
 	global.active_cutscene = noone;
@@ -102,8 +109,9 @@ function init_globals() {
 	
 	#macro SAVE_FILE "save.ini"
 	#macro DESERT_FILE "desert.ini"
+	#macro SETTINGS_FILE "settings.ini"
 	#macro MAX_POPULATION 20
-	#macro VER_STR "beta 2"
+	#macro VER_STR "beta 3"
 	
 	global.Interface = {
 		Clock: instance_create_layer(0, 0, "Persistent", oClock),
@@ -111,13 +119,14 @@ function init_globals() {
 		Desert: instance_create_layer(0, 0, "Persistent", oDesert),
 		Hud: noone,
 		Bots: noone,
+		Game: object_index,
 	};
-	
+	// load settings
+	scr_read_settings();
 	// set by camera object create
 	global.gWidth = 0;
 	global.gHeight = 0;
 	global.Interface.Camera = instance_create_layer(0, 0, "Persistent", oCamera);
-	
 	// textbox
 	global.textbox_x1 = 22;
 	global.textbox_y1 = global.gHeight * (3/5);
@@ -132,11 +141,44 @@ function init_globals() {
 	};
 	global.active_effect = noone;
 	
+	global.ControlLingos = {
+		Arcade: {
+			a_button: "yellow",
+			b_button: "blue",
+			y_button: "",
+			x_button: "",
+			directional: "joystick",
+			start: "left joystick"
+		},
+		Gamepad: {
+			a_button: "a",
+			b_button: "b",
+			y_button: "y",
+			x_button: "x",
+			directional: "d-pad",
+			start: "start button"
+		},
+		Keyboard: {
+			a_button: "z",
+			b_button: "x",
+			y_button: "n",
+			x_button: "m",
+			directional: "arrow keys",
+			start: "c key"
+		},
+	};
+	global.control_lingo = global.ControlLingos.Keyboard;
+	
+	// hold menu config
+	global.held_initial_steps = 30;
+	global.held_steps = 5;
+	
+	// move ins
+	global.move_in_day_min = 3;
+	global.move_in_day_max = 5;
+	
+	global.player_max_health = 6;
 }
-
-randomize();
-
-init_globals();
 
 function handle_panels() {
 	for (var i = 0; i < global.data.Cluster.next_panel_index; i ++) {
@@ -153,12 +195,11 @@ function handle_panels() {
 }
 
 function play_hourly_bgm() {
-	// change to just calculate index of current hour into 24 length array
 	var len = array_length(global.hourly_songs);
 	var i = 0;
 	while (i < len - 1) {
 		i ++;
-		var s_min = global.hourly_songs[i].hour * 60;
+		var s_min = global.hourly_songs[i].hour;
 		if (global.data.Time.minutes < s_min) {
 			i --;
 			break;
@@ -179,20 +220,24 @@ function inputs() {
 	// held
 	global.h_in = (h_axis == 0) ? (keyboard_check(vk_right) - keyboard_check(vk_left)) : h_axis;
 	global.v_in = (v_axis == 0) ? (keyboard_check(vk_down) - keyboard_check(vk_up)) : v_axis;
-	global.b = keyboard_check(ord("M")) || gamepad_button_check(0, gp_face1);
+	
+	var b_button = ord("X");//ord("M");
+	var a_button = ord("Z");//ord("N");
+	
+	global.b = keyboard_check(b_button) || gamepad_button_check(0, gp_face1);
+	global.a = keyboard_check(a_button) || gamepad_button_check(0, gp_face2);
+	global.pad_x = keyboard_check(ord("M")) || gamepad_button_check(0, gp_face4);
+	global.pad_y = keyboard_check(ord("N")) || gamepad_button_check(0, gp_face3);
 	// pressed
 	global.up_press = keyboard_check_pressed(vk_up) || (up_latch && v_axis < 0);
 	global.down_press = keyboard_check_pressed(vk_down) || (down_latch && v_axis > 0);
 	global.right_press = keyboard_check_pressed(vk_right) || (right_latch && h_axis > 0);
 	global.left_press = keyboard_check_pressed(vk_left) || (left_latch && h_axis < 0);
-	global.b_press = keyboard_check_pressed(ord("M")) || gamepad_button_check_pressed(0, gp_face1);
-	global.a_press = keyboard_check_pressed(ord("N")) || gamepad_button_check_pressed(0, gp_face2);
-	//global.y_press = keyboard_check_pressed(ord("Z")) || gamepad_button_check_pressed(0, gp_face3);
-	//global.x_press = keyboard_check_pressed(ord("S")) || gamepad_button_check_pressed(0, gp_face4);
-	//global.l_press = gamepad_button_check_pressed(0, gp_shoulderl);
-	//global.r_press = gamepad_button_check_pressed(0, gp_shoulderr);
-	global.start_press = keyboard_check_pressed(ord("X")) || gamepad_button_check_pressed(0, gp_start);
-	//global.select_press = gamepad_button_check_pressed(0, vk_tab);
+	global.b_press = keyboard_check_pressed(b_button) || gamepad_button_check_pressed(0, gp_face1);
+	global.a_press = keyboard_check_pressed(a_button) || gamepad_button_check_pressed(0, gp_face2);
+	global.x_press = keyboard_check_pressed(ord("M")) || gamepad_button_check_pressed(0, gp_face4);
+	global.y_press = keyboard_check_pressed(ord("N")) || gamepad_button_check_pressed(0, gp_face3);
+	global.start_press = keyboard_check_pressed(ord("C")) || /*keyboard_check_pressed(ord("W")) || keyboard_check_pressed(ord("A")) || keyboard_check_pressed(ord("S")) || keyboard_check_pressed(ord("D")) ||*/ gamepad_button_check_pressed(0, gp_start);
 	// axis stuff
 	up_latch = !(v_axis < 0);
 	down_latch = !(v_axis > 0);
@@ -246,8 +291,19 @@ function start_session() {
 	// load save
 	var save_val = scr_load_save(global.data.Time.i_timestamp);
 	global.Interface.Clock.start_time_session(save_val);
+	
+	//
+	array_push(global.data.Inventory, global.Items.attract_juice);
+	array_push(global.data.Inventory, global.Items.buff_juice);
+	array_push(global.data.Inventory, global.Items.invisibility_juice);
+	array_push(global.data.Inventory, global.Items.bomb);
+	//
+	
 	if (save_val == noone) {
+		global.Interface.Bots.init_random_bots();
 		scene_generic(oSceneIntro);
+	} else if (keyboard_check(ord("T"))) {
+		scene_generic(oSceneAwkwardEnding);
 	} else {
 		scene_generic(oSceneContinue);
 	}
@@ -308,4 +364,70 @@ function get_day_pct() {
 	return global.data.Time.minutes / global.Interface.Clock.day_mins;
 }
 
-intro_sequence = false;
+function add_event(event) {
+	if (struct_exists(event, "days") && !array_contains(event.days, global.week_day)) {
+		return;
+	}
+	// add event if corresponding week day
+	var i = 0;
+				
+	var len = ds_list_size(global.data.DayQueue);
+				
+	while (i < len) {
+		var cur = ds_list_find_value(global.data.DayQueue, i);
+					
+		if (cur.time < event.time) {
+			i ++;
+			continue;
+		}
+					
+		break;
+	}
+				
+	ds_list_insert(global.data.DayQueue, i, {
+		time: event.time,
+		_id: event._id,
+		params: event.params,
+	});
+}
+
+function can_afford_cost(cost) {
+	var c_list = struct_get_names(cost);
+	var len = array_length(c_list);
+	
+	for (var i = 0; i < len; i ++) {
+		if (global.data.Resources[$ c_list[i]] < cost[$ c_list[i]]) {
+			return false;	
+		}
+	}
+	
+	return true;
+}
+
+function deduct_cost(cost, shopAccumulate) {
+	var c_list = struct_get_names(cost);
+	var len = array_length(c_list);
+	
+	for (var i = 0; i < len; i ++) {
+		var amount = cost[$ c_list[i]];
+		
+		global.data.Resources[$ c_list[i]] -= amount;
+		
+		if (shopAccumulate) {
+			global.data.Shop.accumulation += amount;
+		}
+	}
+}
+
+function return_lost_item() {
+	global.data.Cluster.lost_item = noone;
+		
+	var index = array_get_index(global.data.Inventory, global.Items.lost_item);
+	array_delete(global.data.Inventory, index, 1);	
+}
+
+randomize();
+
+init_globals();
+
+inputs();

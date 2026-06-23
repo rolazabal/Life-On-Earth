@@ -9,6 +9,24 @@ warp.target_dir = global.Directions.N;
 
 global.Interface.Clock.add_listener(object_index);
 
+level = 0;
+levels = [500, 1000, 5000, 100000];
+
 function clock_update() {
 	warp.locked = !global.data.Shop.house_open;
+}
+
+function update_appearance() {
+	var len = array_length(levels);
+	
+	var i = 0;
+	while (i < len) {
+		if (global.data.Shop.accumulation < levels[i]) {
+			break;	
+		}
+		
+		i ++;
+	}
+	
+	level = i;
 }

@@ -16,6 +16,8 @@ add_obj(32 * 9, 32 * 6, oPillar);
 add_obj(32, 32 * 3, oChest);
 add_obj(32 * 8, 32 * 3, oChest);
 
+add_obj(9 * 32, 3 * 32, oDrill);
+
 set_chest();
 chest.add_loot(global.Items.batteries, .4);
 chest.add_loot(global.Items.buff_juice, .2);

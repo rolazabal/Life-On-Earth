@@ -73,10 +73,20 @@ function process_energy(minutes) {
 	net_minute_charge = diff;
 }
 
+day_queue_index = 0;
+
 function process_events() {
-	while (ds_priority_find_priority(global.data.DayQueue, ds_priority_find_min(global.data.DayQueue)) < global.data.Time.minutes) {
-		var _script = ds_priority_delete_min(global.data.DayQueue);
-		script_execute_ext(_script._id, _script.params);
+	var event = ds_list_find_value(global.data.DayQueue, day_queue_index);
+	
+	while(event != undefined && event != 0 && event.time < global.data.Time.minutes) {
+	//while (ds_priority_find_priority(global.data.DayQueue, ds_priority_find_min(global.data.DayQueue)) < global.data.Time.minutes) {
+		//var _script = ds_priority_delete_min(global.data.DayQueue);
+		//script_execute_ext(_script._id, _script.params);
+		script_execute_ext(event._id, event.params);
+		
+		day_queue_index ++;
+		
+		event = ds_list_find_value(global.data.DayQueue, day_queue_index);
 	}
 }
 
@@ -125,7 +135,9 @@ function start_time_session(save_val) {
 	alarm[0] = minute_steps - stepsecond_offset;
 }
 
-function init_day(is_simulated) {	
+function init_day(is_simulated) {
+		
+	day_queue_index = 0;
 	// roll random for storm
 	
 	// execute milestone scripts

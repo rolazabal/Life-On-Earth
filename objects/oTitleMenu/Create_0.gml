@@ -1,27 +1,40 @@
 new_game = !file_exists(SAVE_FILE);
 
 options = (new_game ?
-	["New game", "Guide"]
+	["New game", "Guide", "Settings", "Exit"]
 : 
-	["Continue", "Guide", "New game"]
+	["Continue", "Guide", "New game", "Settings", "Exit"]
 );
 
 States = {
 	Select: 0,
 	Reset: 1,
 	Guide: 2,
+	Settings: 3,
 };
 state = States.Select;
 
-c_x1 = 128;
+c_x1 = global.gWidth / 3;
 c_y1 = global.gHeight - 64;
-c_x2 = 128 + 80;
+c_x2 = global.gWidth - c_x1;
 c_y2 = global.gHeight;
 
 confirm_choices = ["Delete all data", "Nevermind"];
 
-confirm_box_width = c_x2;
-confirm_box_height = c_y1 * 2;
-
 c_box = scr_choice(c_x1, c_y1, c_x2, c_y2, options);
 c_box2 = noone;
+
+panel = noone;
+
+basura = ds_queue_create();
+
+accent_color = c_blue;
+
+angle = 0;
+
+function clear_basura() {
+	while (!ds_queue_empty(basura)) {
+		var inst = ds_queue_dequeue(basura);
+		instance_destroy(inst);
+	}	
+}

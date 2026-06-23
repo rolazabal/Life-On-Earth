@@ -4,8 +4,7 @@ var view_h = camera_get_view_height(camera);
 display_set_gui_size(view_w, view_h);
 global.gWidth = display_get_gui_width();
 global.gHeight = display_get_gui_height();
-surface_resize(application_surface, view_w, view_h);
-//window_set_size(1068, 768);
+//surface_resize(application_surface, view_w, view_h);
 
 target_inst = noone;
 
@@ -78,4 +77,23 @@ function update_pos() {
 function update_window_dimensions() {
 	wHeight = window_get_height();
 	wWidth = window_get_width();	
+}
+
+fullscreen_toggle_delay = 10; // 
+
+function toggle_fullscreen() {
+	if (alarm[0] > -1) {
+		return;
+	}
+
+	var val = window_get_fullscreen();
+	window_set_fullscreen(!val);
+	global.data.Settings.fullscr = !val;
+	scr_write_settings();
+	alarm[0] = fullscreen_toggle_delay;	
+}
+
+// check if game started in fullscreen
+if (global.data.Settings.fullscr && !window_get_fullscreen()) {
+	toggle_fullscreen();	
 }

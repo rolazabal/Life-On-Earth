@@ -6,3 +6,9 @@ switch(animation) {
 		y1 += height / animation_steps;
 		break;
 }
+
+health_warn = (global.data.Player.hp < 2);
+
+if (health_warn && alarm[1] < 0) {
+	alarm[1] = 30;
+}

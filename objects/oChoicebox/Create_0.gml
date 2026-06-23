@@ -14,6 +14,10 @@ active = true;
 spr_cursor = sCursor;
 cursor_width = sprite_get_width(spr_cursor);
 
+held = 0;
+
+parent = noone;
+
 function initialize() {
 	len = array_length(choices);
 	draw_set_font(font);
@@ -25,11 +29,36 @@ function initialize() {
 	}
 }
 
-function select(isDown) {
+// TODO: simplify this double check
+function select(isDown, isSafe) {
 	if (len < 1 || !active) {
 		return;	
 	}
+	
+	var n = cursor;
+	
+	if (isDown) {
+		n += 1;	
+	} else {
+		n -= 1;
+	}
+	
+	if (n < 0) {
+		if (isSafe) {
+			return;	
+		}
+		n = len - 1;	
+	}
+	
+	if (n > len - 1) {
+		if (isSafe) {
+			return;	
+		}
+		n = 0;	
+	}
+	
 	scr_play_sfx(sfxCursor);
+	
 	if (isDown) {
 		cursor = (cursor + 1) % len;
 	} else {
@@ -37,10 +66,15 @@ function select(isDown) {
 			cursor = len - 1;
 		}
 	}
+	
 	if (cursor < draw_i) {
 		draw_i = cursor;	
 	} else if (cursor >= draw_i + line_no) {
 		draw_i = cursor - line_no + 1;
+	}
+	
+	if (instance_exists(parent)) {
+		parent.choice_update();	
 	}
 }
 

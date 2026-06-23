@@ -1,6 +1,3 @@
-while (!ds_queue_empty(basura)) {
-	var inst = ds_queue_dequeue(basura);
-	instance_destroy(inst);
-}
+clear_basura();
 
 ds_queue_destroy(basura);
