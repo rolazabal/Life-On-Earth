@@ -5,7 +5,7 @@ draw_set_font(fText);
 
 switch(state) {
 	case States.game:
-		draw_text(draw_x, draw_y - 32, "score: " + string(points));
+		draw_text(draw_x, button_gui_y + 64, "score: " + string(points));
 
 		for (var i = 0; i < b_len; i++) {
 			var cur = buttons[i];

@@ -6,16 +6,17 @@ warp_obj = noone;
 
 fade_steps = 30;
 
+unwanted = [oPlayer, oEnemy, oFlame, oDrill];
+
 function initialize() {
-	oPlayer.deactivate();
+	deac(unwanted);
+	
 	if (warp_obj.object_index == oDoor) {
 		scr_play_sfx(sfxDoor);
-		with(warp_obj) {
-			alarm[0] = animation_steps;
-		}
+		warp_obj.do_open();
 	}
-	with (oEnemy) {
-		deactivate();	
-	}
+	
+	fade_out(fade_steps);
+	
 	active = true;
 }

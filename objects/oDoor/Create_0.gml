@@ -21,3 +21,7 @@ function talk() {
 	}
 	scene_dialogue(locked_dialogue, noone);
 }
+
+function do_open() {
+	alarm[0] = animation_steps;	
+}

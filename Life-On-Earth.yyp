@@ -233,6 +233,7 @@
     {"id":{"name":"scr_read_settings","path":"scripts/scr_read_settings/scr_read_settings.yy",},},
     {"id":{"name":"scr_save_game","path":"scripts/scr_save_game/scr_save_game.yy",},},
     {"id":{"name":"scr_set_data","path":"scripts/scr_set_data/scr_set_data.yy",},},
+    {"id":{"name":"scr_set_shop","path":"scripts/scr_set_shop/scr_set_shop.yy",},},
     {"id":{"name":"scr_text","path":"scripts/scr_text/scr_text.yy",},},
     {"id":{"name":"scr_use_attract_juice","path":"scripts/scr_use_attract_juice/scr_use_attract_juice.yy",},},
     {"id":{"name":"scr_use_batteries","path":"scripts/scr_use_batteries/scr_use_batteries.yy",},},

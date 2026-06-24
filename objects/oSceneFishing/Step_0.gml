@@ -48,24 +48,33 @@ switch(state) {
 					global.Interface.Camera.set_target(fisher);
 					global.Interface.Camera.find_target();
 					
-					state = States.cast;
+					seq = 0;
+					
+					state = States.game;
 				}
 				break;
-		}
-		break;
-	case States.cast:
-		if (fisher.complete) {
-			init_game();
 		}
 		break;
 	case States.game:
 		switch(seq) {
 			case 0:
+				if (fisher.complete) {
+					fisher.do_anim(fisher.Animations.idle1);
+					
+					seq ++;
+				}
+				break;
+			case 1:
 				if (draw_y != button_gui_y) {
 					draw_y = lerp(draw_y, button_gui_y, button_gui_lerp);
 					break;
 				}
-			
+				
+				init_game();
+				
+				seq ++;
+				break;
+			case 2:
 				if (fisher.complete) {
 					var pct = run_time / level.total_time;
 					
@@ -85,7 +94,7 @@ switch(state) {
 					}
 				}
 				break;
-			case 1:
+			case 3:
 				if (draw_y != 0) {
 					draw_y = lerp(draw_y, -buttons[1]._y - 16, button_gui_lerp);	
 				}

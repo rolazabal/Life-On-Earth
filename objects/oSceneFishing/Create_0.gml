@@ -26,7 +26,6 @@ c_y2 = t_y2;
 
 States = {
 	consent: 0,
-	cast: 1,
 	game: 2,
 	reel: 3,
 	done: 4,
@@ -102,7 +101,7 @@ button_sets = [
 	],
 ];
 
-buttons = button_sets[(global.control_lingo == global.ControlLingos.Keyboard) ? 1 : 0];
+buttons = button_sets[(global.control_lingo == global.ControlLingos.Keyboard) ? 0 : 1];
 b_len = array_length(buttons);
 
 start_delay = 120;
@@ -116,8 +115,8 @@ messages = [];
 grav = .25;
 
 draw_x = global.gWidth / 2;
-draw_y = global.gHeight;
-button_gui_lerp = .15;
+draw_y = global.gHeight + 64;
+button_gui_lerp = .10;
 button_gui_y = global.gHeight / 2 - 64;
 ring_step_offset = 4; // rings will hug their buttons for this many frames
 
@@ -278,7 +277,7 @@ function init_game() {
 	track_pos = -1;
 	was_hit = false;
 	points = 0;
-	seq = 0;
+
 	alarm[alarm_index] = start_delay;
 	state = States.game;
 	
