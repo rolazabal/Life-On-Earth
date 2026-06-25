@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-priority = PRIORITY.HIGH;
+priority = PRIORITY.MEDIUM;
 
 fade_steps = 60;
 d_box = noone;

@@ -19,6 +19,10 @@ held = 0;
 
 parent = oShopMenu;
 
+sale = (global.data.Shop.sale != noone);
+
+inventory = global.Interface.Game.get_shop_inventory();
+
 function _delete() {
 	global.Interface.Hud.set_opaque(false);
 	ds_queue_enqueue(parent.basura, t_box);
@@ -30,20 +34,24 @@ function update_desc() {
 	if (instance_exists(t_box)) {
 		ds_queue_enqueue(parent.basura, t_box);
 	}
-	/*if (c_box.cursor == 0) {
-		return;
-	}*/
-	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, stock[c_box.cursor].description, 1, 0, true, false);
+	
+	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, inventory[c_box.cursor].description, 1, 0, true, false);
 }
 
-function get_number_cost(cost) {
+function get_number_cost(cost, onSale) {
 	var ret = {};
 	
 	var names = struct_get_names(cost);
 	
 	var n_len = array_length(names);
 	for (var i = 0; i < n_len; i ++) {
-		struct_set(ret, names[i], cost[$ names[i]] * number);
+		var price = cost[$ names[i]];
+		
+		if (onSale) {
+			price = ceil(price / 2);
+		}
+		
+		struct_set(ret, names[i], price * number);
 	}
 	
 	return ret;
@@ -53,56 +61,16 @@ function choice_update() {
 	update_desc();
 }
 
-inventories = [
-	[
-		global.Items.batteries,
-		global.Items.hot_juice,
-	],
-	[
-		global.Items.batteries,
-		global.Items.hot_juice,
-		global.Items.buff_juice,
-		global.Items.invisibility_juice,
-	],
-	[
-		global.Items.batteries,
-		global.Items.hot_juice,
-		global.Items.buff_juice,
-		global.Items.invisibility_juice,
-		global.Items.mega_batteries,
-		global.Items.attract_juice,
-	],
-	[
-		global.Items.batteries,
-		global.Items.hot_juice,
-		global.Items.buff_juice,
-		global.Items.invisibility_juice,
-		global.Items.mega_batteries,
-		global.Items.attract_juice,
-		global.Items.bread_crumbs
-	]
-];
-
-if (global.data.Progress.unlock6) {
-	stock = inventories[3];
-} else if (global.data.Progress.unlock4) {
-	stock = inventories[2];
-} else if (global.data.Progress.unlock2) {
-	stock = inventories[1];
-} else {
-	stock = inventories[0];
-}
-
 function init_choices() {
 	if (instance_exists(c_box)) {
 		ds_queue_enqueue(parent.basura, c_box);
 	}
 	
 	var names = [];
-	var len = array_length(stock);
+	var len = array_length(inventory);
 	//array_push(names, "back");
 	for (var i = 0; i < len; i ++) {
-		array_push(names, stock[i].name);	
+		array_push(names, inventory[i].name);	
 	}
 	
 	c_box = scr_choice(x1, y1, x2 - cost_box_width, t_box_y, names);

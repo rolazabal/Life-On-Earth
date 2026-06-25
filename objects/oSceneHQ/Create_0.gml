@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-priority = PRIORITY.HIGH;
+priority = PRIORITY.MEDIUM;
 
 text1 = [
 	["Welcome to my headquarters!^ See,^ while the desert is an unpredictable and dangerous environment,^ exploring it can be massively rewarding.", 2, 0],

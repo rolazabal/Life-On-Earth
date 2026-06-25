@@ -4,7 +4,7 @@ if (!active) {
 
 switch(seq) {
 	case 0:
-		if (effect_time == -1) {
+		if (effect_time < 0) {
 			// hide bots
 			global.Interface.Bots.hide();
 			// move player
@@ -28,7 +28,7 @@ switch(seq) {
 		seq ++;
 		break;
 	case 2:
-		if (effect_time == -1) {
+		if (effect_time < 0) {
 			var dialogue = [];
 			for (var i = 0; i < bot_len; i ++) {
 				var line = "Hi!^ I am " + bots[i] + ",^ nice to meet you!";
@@ -45,7 +45,7 @@ switch(seq) {
 		}
 		break;
 	case 4:
-		if (effect_time == -1) {
+		if (effect_time < 0) {
 			// despawn dummies
 			for (var i = 0; i < bot_len; i ++) {
 				instance_destroy(dummies[i]);	
@@ -57,7 +57,7 @@ switch(seq) {
 		}
 		break;
 	case 5:
-		if (effect_time == -1) {
+		if (effect_time < 0) {
 			oPlayer.activate();
 			end_cutscene();
 		}

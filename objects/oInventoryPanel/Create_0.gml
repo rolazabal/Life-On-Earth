@@ -7,7 +7,7 @@ y2 = global.gHeight;
 draw_set_font(fText);
 height = string_height("A");
 
-t_box_y = y2 * (2/3);
+t_box_y = global.textbox_y1;
 c_box = noone;
 t_box = noone;
 

@@ -25,7 +25,9 @@ for (var i = 0; i < t_len; i ++) {
 	array_push(desc, "???");
 }
 
-t_box_y = y2 * (2/3);
+image_width = sprite_get_width(sTreasures);
+
+t_box_y = global.textbox_y1;
 c_box = noone;
 t_box = noone;
 
@@ -40,7 +42,7 @@ function update_desc() {
 	if (array_length(desc) == 0) {
 		return;	
 	}
-	t_box = scr_text(x1, t_box_y, x2, y2, desc[c_box.cursor], 1, 0, true, false);
+	t_box = scr_text(x1 + image_width, t_box_y, x2, y2, desc[c_box.cursor], 1, 0, true, false);
 }
 
 function choice_update() {

@@ -8,7 +8,6 @@ States = {
 };
 state = States.Active;
 
-index = -1;
 bot = noone;
 
 // movement
@@ -96,12 +95,6 @@ function talk() {
 	if (global.data.Cluster.lost_item != noone
 	&& global.data.Cluster.lost_item == bot.name
 	&& array_contains(global.data.Inventory, global.Items.lost_item)) {
-		/*
-		global.data.Cluster.lost_item = noone;
-		
-		var index = array_get_index(global.data.Inventory, global.Items.lost_item);
-		array_delete(global.data.Inventory, index, 1);
-		*/
 		global.Interface.Game.return_lost_item();
 		
 		var r = round(random_range(0, array_length(global.Interface.Bots.lost_item_dialogue) - 1));

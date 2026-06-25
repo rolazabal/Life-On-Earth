@@ -28,7 +28,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Carmen: {
 			name: "Carmen",
@@ -37,7 +37,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Gladys: {
 			name: "Gladys",
@@ -46,7 +46,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Nydia: {
 			name: "Nydia",
@@ -55,7 +55,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Maria: {
 			name: "Maria",
@@ -64,7 +64,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Still,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Zulma: {
 			name: "Zulma",
@@ -73,7 +73,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Jorge: {
 			name: "Jorge",
@@ -82,7 +82,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Hector: {
 			name: "Hector",
@@ -91,7 +91,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Luis: {
 			name: "Luis",
@@ -100,7 +100,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Still,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Gilberto: {
 			name: "Gilberto",
@@ -109,7 +109,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Nilda: {
 			name: "Nilda",
@@ -118,7 +118,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Carlos: {
 			name: "Carlos",
@@ -127,7 +127,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Victor: {
 			name: "Victor",
@@ -136,7 +136,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Joseph: {
 			name: "Joseph",
@@ -145,7 +145,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Juan: {
 			name: "Juan",
@@ -154,7 +154,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Still,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Miguel: {
 			name: "Miguel",
@@ -163,7 +163,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Yolanda: {
 			name: "Yolanda",
@@ -172,7 +172,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Angel: {
 			name: "Angel",
@@ -181,7 +181,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Edwin: {
 			name: "Edwin",
@@ -190,7 +190,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Explorer,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Gina: {
 			name: "Gina",
@@ -199,7 +199,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Still,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Sonia: {
 			name: "Sonia",
@@ -208,7 +208,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Alessandro: {
 			name: "Alessandro",
@@ -217,7 +217,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		James: {
 			name: "James",
@@ -226,7 +226,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Mary: {
 			name: "Mary",
@@ -235,7 +235,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Lazy,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Michael: {
 			name: "Michael",
@@ -244,7 +244,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Still,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Patricia: {
 			name: "Patricia",
@@ -253,7 +253,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Jeff: {
 			name: "Jeff",
@@ -262,7 +262,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Jennifer: {
 			name: "Jennifer",
@@ -271,7 +271,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 		Robert: {
 			name: "Robert",
@@ -280,7 +280,7 @@ function scr_define_bots(){
 			text_spd: 0,
 			walk_pattern: Patterns.Coffee,
 			seen: false,
-			fisher: false
+			fisher: true
 		},
 	};
 }

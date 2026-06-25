@@ -231,8 +231,8 @@
   ],
   "name":"rStructure",
   "parent":{
-    "name":"Rooms",
-    "path":"folders/Rooms.yy",
+    "name":"structure rooms",
+    "path":"folders/Rooms/structure rooms.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

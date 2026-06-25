@@ -1,5 +1,5 @@
 if (c_box.active) {
-	if (global.right_press > 0) {
+	if (global.right_press) {
 		number += 1;
 	}
 	
@@ -11,7 +11,9 @@ if (c_box.active) {
 		scr_play_sfx(sfxCursor);
 		
 		number = clamp(number, n_range[0], n_range[1]);
+		
 		held = !global.left_press;
+		
 		alarm[0] = global.held_initial_steps;
 	}
 
@@ -22,7 +24,7 @@ if (c_box.active) {
 	
 	if (global.a_press) {
 		c_box.deactivate();
-		var item = stock[c_box.cursor];
+		var item = inventory[c_box.cursor];
 		// TODO: calc this somehwere where it can be reused
 		var n_cost = get_number_cost(item.cost)
 		// TODO: change transaction code in shop to separate the check with the deduction of resources, then we can perform the check to show visually whether the player can purchase something

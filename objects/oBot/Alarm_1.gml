@@ -3,7 +3,9 @@ if (state == States.Appearing) {
 	exit;
 }
 
+/*
 if (index != -1) {
 	global.Interface.Bots.remove_instance(bot.name);	
-}
+}*/
+
 instance_destroy();

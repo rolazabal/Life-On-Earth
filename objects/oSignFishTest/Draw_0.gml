@@ -11,10 +11,12 @@ switch(dir) {
 	case global.Directions.NW:
 	case global.Directions.W:
 		image_index = 2;
+		
+		draw_sprite(sCursor, 0, x - 32, y); // draw fishing rod
 		break;
 	case global.Directions.S:
 		image_index = 3;
 		break;
 }
-		
-draw_self();
+
+draw_sprite_ext(bot.sprite, image_index, x, y, 1, 1, 0, bot.color, 1);

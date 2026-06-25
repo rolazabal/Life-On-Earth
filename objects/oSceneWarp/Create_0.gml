@@ -1,6 +1,6 @@
 event_inherited();
 
-priority = PRIORITY.MEDIUM;
+priority = PRIORITY.LOW;
 
 warp_obj = noone;
 

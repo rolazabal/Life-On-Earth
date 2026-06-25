@@ -1,3 +1,7 @@
+if (!active) {
+	exit;	
+}
+
 // draw fade
 if (alarm[0] >= 0) {
 	screen_alpha = alarm[0] / effect_time;

@@ -1,7 +1,7 @@
 {
   "$GMRoom":"v1",
   "%Name":"rLagoon",
-  "creationCodeFile":"",
+  "creationCodeFile":"rooms/rLagoon/RoomCreationCode.gml",
   "inheritCode":false,
   "inheritCreationOrder":false,
   "inheritLayers":false,
@@ -19,7 +19,6 @@
     {"name":"inst_2768CDFF","path":"rooms/rLagoon/rLagoon.yy",},
     {"name":"inst_5EAF53B","path":"rooms/rLagoon/rLagoon.yy",},
     {"name":"inst_267FE7A2","path":"rooms/rLagoon/rLagoon.yy",},
-    {"name":"inst_2F79C361","path":"rooms/rLagoon/rLagoon.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -47,7 +46,6 @@
         {"$GMRInstance":"v4","%Name":"inst_2E69E345","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2E69E345","objectId":{"name":"oCollisionBox","path":"objects/oCollisionBox/oCollisionBox.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":9.5,"scaleY":1.0,"x":384.0,"y":448.0,},
         {"$GMRInstance":"v4","%Name":"inst_2768CDFF","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2768CDFF","objectId":{"name":"oCollisionBox","path":"objects/oCollisionBox/oCollisionBox.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":5.5,"x":688.0,"y":304.0,},
         {"$GMRInstance":"v4","%Name":"inst_5EAF53B","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5EAF53B","objectId":{"name":"oCollisionBox","path":"objects/oCollisionBox/oCollisionBox.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":4.0,"x":688.0,"y":48.0,},
-        {"$GMRInstance":"v4","%Name":"inst_2F79C361","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2F79C361","objectId":{"name":"oSignInvisible","path":"objects/oSignInvisible/oSignInvisible.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":288.0,"y":240.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"Tiles_1","depth":300,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles_1","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":32,"SerialiseWidth":45,"TileCompressedData":[
           -42,65,3,67,0,0,-31,65,1,31,-6,90,1,30,-3,65,3,67,0,0,-31,65,1,67,-6,0,1,64,-3,65,3,67,0,0,-27,65,1,

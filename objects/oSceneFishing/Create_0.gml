@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+target_npc = noone;
+
 fisher_x = 320 - 48;
 fisher_y = 224 - 32;
 fisher = noone;
@@ -298,6 +300,19 @@ function alarm_code() {
 	if (track_pos >= level.track_len) {
 		fisher.do_anim(fisher.Animations.reel);
 		seq ++;
+		
+		// TODO: make this one calc
+		var pct = points / (level.track_len * Awards.perfect.amt);
+		if (pct >= 0.95) {
+			scr_play_sfx(sfxReel);
+		} else if (pct >= .80) {
+			scr_play_sfx(sfxReelGood);
+		} else if (pct >= .5) {
+			scr_play_sfx(sfxReelOkay);
+		} else {
+			scr_play_sfx(sfxReelBad);
+		}
+		
 		return;	
 	}
 	
@@ -314,6 +329,10 @@ options = ["Yes", "No"];
 
 function initialize() {
 	deac([oPlayer]);
+	
+	with (target_npc) {
+		dir = round(point_direction(0, 0, -lengthdir_x(1, oPlayer.dir), -lengthdir_y(1, oPlayer.dir)));
+	}
 	
 	//fade_out(fade_steps);
 	t_box = scr_text(t_x1, t_y1, t_x2, t_y2, question_text, text_spd, text_effect, false, true);

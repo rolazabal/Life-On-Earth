@@ -1,6 +1,4 @@
-exit;
-
-if (room != rTown) {
+if (!global.debug || room != rTown) {
 	exit;	
 }
 

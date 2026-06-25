@@ -1,6 +1,8 @@
-//draw_set_font(fDebug);
-//draw_set_color(c_white);
-//draw_text(x, y - 16, string(alarm[4]) + " - " + string(Alarms.Heat.store));
+if (global.debug) {
+	draw_set_font(fDebug);
+	draw_set_color(c_white);
+	draw_text(x, y - 16, string(alarm[4]) + " - " + string(Alarms.Heat.store));
+}
 
 switch(anim_state) {
 	case AnimStates.WALK:

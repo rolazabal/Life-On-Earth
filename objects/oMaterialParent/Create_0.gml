@@ -29,12 +29,20 @@ onFloor = false;
 
 attract_speed = .2;
 
+hit_ground_sfx = sfxCursor;
+
+resource_str = "metal";
+
 function collect() {
 	if (!onFloor) {
-		return;	
+		return false;	
 	}
-	scr_play_sfx(sfxPickup);
-	instance_destroy();	
+	
+	global.data.Resources[$ resource_str] ++;
+	
+	instance_destroy();
+	
+	return true;
 }
 
 function deactivate() {

@@ -9,7 +9,7 @@ priority = PRIORITY.MEDIUM;
 function initialize() {
 	
 	oPlayer.deactivate();
-	// deactive target npc if set (set by player object)
+	// deactive target npc if set by caller of scene_dialogue
 	with (target_npc) {
 		deactivate();
 		if (object_index == oBot || object_is_ancestor(object_index, oBot)) {

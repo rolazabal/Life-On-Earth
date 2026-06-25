@@ -13,7 +13,7 @@ level = 0;
 levels = [500, 1000, 5000, 100000];
 
 function clock_update() {
-	warp.locked = !global.data.Shop.house_open;
+	warp.locked = !global.data.Cluster.house_open;
 }
 
 function update_appearance() {

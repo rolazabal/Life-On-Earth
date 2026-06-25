@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-priority = PRIORITY.MEDIUM;
+priority = PRIORITY.LOW;
 
 fade_steps = 7;
 menu = noone;

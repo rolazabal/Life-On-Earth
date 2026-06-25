@@ -8,7 +8,7 @@ function deactivate() {
 }
 
 function activate() {
-	dir = global.Directions.S;
+	//dir = global.Directions.S;
 }
 
 function talk() {

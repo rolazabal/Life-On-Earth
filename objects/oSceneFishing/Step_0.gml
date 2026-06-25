@@ -39,7 +39,10 @@ switch(state) {
 						
 						radio = audio_play_sound(bgmFish, 0, true);	
 					}
+					
 					instance_deactivate_object(oPlayer);
+					instance_deactivate_object(target_npc);
+					
 					fade_in(fade_steps);
 					
 					fisher = instance_create_layer(fisher_x, fisher_y, "Instances", oPlayerFish);
@@ -149,6 +152,9 @@ switch(state) {
 					audio_stop_sound(radio);
 					
 					instance_activate_object(oPlayer);
+					instance_activate_object(target_npc);
+					
+					target_npc.activate();
 		
 					global.Interface.Camera.set_target(oPlayer);
 					global.Interface.Camera.find_target();
@@ -162,7 +168,7 @@ switch(state) {
 				break;
 			case 2:
 				if (effect_time < 0) {
-					global.data.Progress.fishing ++;
+					global.data.Progress.fish_count ++;
 					
 					reac([oPlayer]);	
 					end_cutscene();
@@ -176,7 +182,7 @@ switch(state) {
 			
 			instance_activate_object(oPlayer);
 		
-			reac([oPlayer]);
+			reac([oPlayer, target_npc]);
 		
 			global.Interface.Camera.set_target(oPlayer);
 			global.Interface.Camera.find_target();

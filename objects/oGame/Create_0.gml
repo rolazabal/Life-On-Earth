@@ -1,9 +1,14 @@
 function init_globals() {
+	// TODO: change variables that dont change to be immutable macros
+	
+	global.debug = true;
+	
 	// define structs
 	scr_define_bots();
 	scr_define_panels();
 	scr_define_items();
 	scr_define_treasures();
+	
 	// save data object
 	global.data = {
 		Player: {
@@ -39,7 +44,7 @@ function init_globals() {
 				{bot: global.Bots.Carmen, active: false},
 				{bot: global.Bots.Victor, active: false}*/
 			],
-			battery: {charge: 749, max_charge: 1000},
+			battery: {charge: 749, max_charge: 10000},
 			next_panel_index: 2,
 			panels: [
 				{type: 0, active: true, efficiency: 80, _x: 192, _y: 576, _id: noone},
@@ -48,15 +53,16 @@ function init_globals() {
 			grave: [
 				//{bot: global.Bots.bot1, day: 0, type: 0},
 			],
-			fishing: true,
+			fishing: false,
 			lost_item: noone,
+			house_open: false
 		},
 		DayQueue: ds_list_create(),//ds_priority_create(),
 		Milestones: ds_priority_create(),
 		Shop: {
 			accumulation: 0,
 			open: false,
-			house_open: false,
+			sale: noone
 		},
 		Progress: {
 			locked_treasures: [],
@@ -72,9 +78,10 @@ function init_globals() {
 			unlock7: false,
 			lore_text: -1,
 			last_lore_day: 0,
-			fishing: 0, // wins
+			fish_count: 0, // wins
 		}
 	};
+	
 	// music
 	global.bgm_queue = ds_queue_create();
 	global.cur_bgm = -1;
@@ -88,6 +95,7 @@ function init_globals() {
 		{song: bgmAnthem, hour: 16 * 60},
 		{song: bgmFeedback, hour: 20 * 60},
 	];
+	
 	global.Directions = {
 		E: point_direction(0, 0, 1, 0),
 		NE: point_direction(0, 0, 1, -1),
@@ -98,6 +106,7 @@ function init_globals() {
 		S: point_direction(0, 0, 0, 1),
 		SE: point_direction(0, 0, 1, 1)
 	};
+	
 	// cutscenes
 	global.cutscene_queue = ds_priority_create();
 	global.active_cutscene = noone;
@@ -123,10 +132,12 @@ function init_globals() {
 	};
 	// load settings
 	scr_read_settings();
+	
 	// set by camera object create
 	global.gWidth = 0;
 	global.gHeight = 0;
 	global.Interface.Camera = instance_create_layer(0, 0, "Persistent", oCamera);
+	
 	// textbox
 	global.textbox_x1 = 22;
 	global.textbox_y1 = global.gHeight * (3/5);
@@ -178,6 +189,49 @@ function init_globals() {
 	global.move_in_day_max = 5;
 	
 	global.player_max_health = 6;
+	
+	//shop
+	global.shop_inventories = [
+		[
+			global.Items.batteries,
+			global.Items.hot_juice,
+		],
+		[
+			global.Items.batteries,
+			global.Items.hot_juice,
+			global.Items.buff_juice,
+			global.Items.invisibility_juice,
+		],
+		[
+			global.Items.batteries,
+			global.Items.hot_juice,
+			global.Items.buff_juice,
+			global.Items.invisibility_juice,
+			global.Items.mega_batteries,
+			global.Items.attract_juice,
+		],
+		[
+			global.Items.batteries,
+			global.Items.hot_juice,
+			global.Items.buff_juice,
+			global.Items.invisibility_juice,
+			global.Items.mega_batteries,
+			global.Items.attract_juice,
+			global.Items.bread_crumbs
+		]
+	];
+}
+
+function get_shop_inventory() {
+	if (global.data.Progress.unlock6) {
+		return global.shop_inventories[3];
+	} else if (global.data.Progress.unlock4) {
+		return global.shop_inventories[2];
+	} else if (global.data.Progress.unlock2) {
+		return global.shop_inventories[1];
+	} else {
+		return global.shop_inventories[0];
+	}
 }
 
 function handle_panels() {

@@ -1,4 +1,4 @@
-process_energy(day_mins - global.data.Time.minutes);
+process_energy(day_mins - global.data.Time.minutes + 1);
 
 global.data.Time.minutes = day_mins;
 
@@ -10,15 +10,21 @@ if (++ global.data.Time.minutes > day_mins) {
 	global.week_day = ++global.week_day % week_days;
 	global.data.Time.minutes = 0;
 	
+	global.Interface.Bots.death();
+	
 	init_day(false);
 }
 
+//process_energy(1);
+
+process_events();
+
 update_time_display();
+
+update_listeners();
 
 if (room == rDesert && global.data.Time.minutes % 60 == 0) {
 	oGame.play_hourly_bgm();	
 }
-
-update_listeners();
 
 alarm[0] = minute_steps;

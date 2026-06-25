@@ -5,66 +5,50 @@ function scr_populate_DayQueue() {
 		{
 			days: [0, 1, 2, 3, 4, 5, 6],
 			time: 8 * 60,
-			//_script: {
-				_id: scr_set_shop,
-				params: [true]
-			//}
+			_id: scr_set_shop,
+			params: [true]
 		},
 		{
 			days: [0, 1, 2, 3, 4, 5, 6],
 			time: 10 * 60,
-			//_script: {
-				_id: scr_set_data,
-				params: ["Shop", "house_open", true]
-			//}
+			_id: scr_set_data,
+			params: ["Cluster", "house_open", true]
 		},
 		{
 			days: [1, 2, 3, 4, 5],
 			time: 22 * 60,
-			//_script: {
-				_id: scr_set_shop,
-				params: [false]
-			//}
+			_id: scr_set_shop,
+			params: [false]
 		},
 		{
 			days: [1, 2, 3, 4, 5],
 			time: 23 * 60,
-			//_script: {
-				_id: scr_set_data,
-				params: ["Shop", "house_open", false]
-			//}
+			_id: scr_set_data,
+			params: ["Cluster", "house_open", false]
 		},
 		{
 			days: [0, 6],
 			time: 20 * 60,
-			//_script: {
-				_id: scr_set_shop,
-				params: [false]
-			//}
+			_id: scr_set_shop,
+			params: [false]
 		},
 		{
 			days: [0, 6],
 			time: 21 * 60,
-			//_script: {
-				_id: scr_set_data,
-				params: ["Shop", "house_open", false]
-			//}
+			_id: scr_set_data,
+			params: ["Cluster", "house_open", false]
 		},
 		{
 			days: [0],
 			time: 8 * 60,
-			//_script: {
-				_id: scr_set_data,
-				params: ["Cluster", "fishing", true]
-			//}
+			_id: scr_set_fishing,
+			params: [true]
 		},
 		{
 			days: [0],
 			time: 17 * 60,
-			//_script: {
-				_id: scr_set_data,
-				params: ["Cluster", "fishing", false]
-			//}
+			_id: scr_set_fishing,
+			params: [false]
 		},
 	];
 	

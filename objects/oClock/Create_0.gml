@@ -57,10 +57,6 @@ function process_energy(minutes) {
 		var area = time * (f_eff + ((i_eff - f_eff) / 2));
 		panel_charge += area * charge_rate;
 		global.data.Cluster.panels[j].efficiency = f_eff;
-		/*
-		if (instance_exists(panel._id)) {
-			panel._id.refresh();	
-		}*/
 	}
 	// bots
 	var bot_len = array_length(global.data.Cluster.bots);
@@ -79,9 +75,6 @@ function process_events() {
 	var event = ds_list_find_value(global.data.DayQueue, day_queue_index);
 	
 	while(event != undefined && event != 0 && event.time < global.data.Time.minutes) {
-	//while (ds_priority_find_priority(global.data.DayQueue, ds_priority_find_min(global.data.DayQueue)) < global.data.Time.minutes) {
-		//var _script = ds_priority_delete_min(global.data.DayQueue);
-		//script_execute_ext(_script._id, _script.params);
 		script_execute_ext(event._id, event.params);
 		
 		day_queue_index ++;
@@ -107,21 +100,25 @@ function start_time_session(save_val) {
 				continue;
 			}
 			global.data.Time.days_passed ++;
+			global.Interface.Bots.death();
 			init_day(true);
 			process_energy(day_mins);
 		}
 
 		if (save_val[0] < 1) {
-			init_day(true); // use save day queue
+			// game was saved today
+			init_day(true);
 			var mins = global.data.Time.minutes - save_val[1];
 			process_energy(mins);
 		} else {
+			// game was not saved today
 			global.data.Time.days_passed ++;
+			global.Interface.Bots.death();
 			init_day(false);
 			process_energy(global.data.Time.minutes);
 		}
 	} else {
-		// load defaults
+		// no save, load defaults
 		scr_populate_Milestones();
 		init_day(false);
 	}
@@ -136,20 +133,28 @@ function start_time_session(save_val) {
 }
 
 function init_day(is_simulated) {
-		
 	day_queue_index = 0;
 	// roll random for storm
 	
 	// execute milestone scripts
 	process_milestones();
-	// process bots
-	global.Interface.Bots.death();
+
 	// end if simulated
 	if (is_simulated) {
 		return;	
 	}
 	// populate day queue
 	scr_populate_DayQueue();
+	// shop sale
+	if (global.week_day == 1) {
+		var arr = global.Interface.Game.get_shop_inventory();
+		
+		var r = round(random_range(0, array_length(arr) - 1));
+		
+		global.data.Shop.sale = arr[r];
+	} else {
+		global.data.Shop.sale = noone;	
+	}
 }
 
 function process_milestones() {

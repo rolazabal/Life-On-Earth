@@ -41,7 +41,7 @@ function handle_collision(_num, _list, isHorizontal) {
 			case oMaterialMetal:
 			case oMaterialRock:
 			case oMaterialPlastic:
-				inst.collect();
+				collect_material(inst);
 				break;
 			default:
 				while(inst != noone && (isHorizontal ? x_spd != 0 : y_spd != 0)) {
@@ -49,7 +49,6 @@ function handle_collision(_num, _list, isHorizontal) {
 						x_subspd = 0;
 						x_spd = x_spd - sign(x_spd);
 						nx = x + x_spd;
-						// this could cause problems
 						inst = collision_rectangle(nx + b_x1, y + b_y1, nx + b_x2, y + b_y2, oCollisionBox, false, true);
 					} else {
 						y_subspd = 0;
@@ -279,7 +278,7 @@ function process_hits(hit_box) {
 			case oMaterialMetal:
 			case oMaterialRock:
 			case oMaterialPlastic:
-				inst.collect();
+				collect_material(inst);
 				break;
 		}
 	}
@@ -294,3 +293,9 @@ function clock_update() {
 global.Interface.Clock.add_listener(object_index);
 
 clock_update();
+
+material_collected = false;
+
+function collect_material(inst) {
+	material_collected = inst.collect();
+}
