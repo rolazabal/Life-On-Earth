@@ -19,7 +19,7 @@ function initialize() {
 	
 	d_box = scr_dialogue(dialogue, false);
 	
-	with (oEnemy) {
+	with (oSentry) {
 		deactivate();	
 	}
 	

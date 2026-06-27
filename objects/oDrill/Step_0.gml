@@ -3,14 +3,14 @@ if (!active) {
 }
 
 switch(state) {
-	case States.target:
+	case States.Target:
 		if (instance_exists(oPlayer)) {
 			var _x = oPlayer.x + sprite_get_width(sPlayerIdle) / 2;
 			var _y = oPlayer.y + sprite_get_height(sPlayerIdle);
 				
 			if (point_distance(x + 16, y + 16, _x, _y) < radius) {
-				if (alarm[0] > 4 && alarm[0] < target_steps - 20) { // magic numbers galore
-					alarm[0] = 4; // faster when player spotted	
+				if (alarm[Alarms.Action.index] > 4 && alarm[Alarms.Action.index] < target_steps - 20) { // magic numbers galore
+					alarm[Alarms.Action.index] = 4; // faster when player spotted	
 				}
 				target_x = _x;
 				target_y = _y;
@@ -41,14 +41,16 @@ switch(state) {
 			target_x = clamp(target_x, 0, room_width);
 			target_y = clamp(target_y, 0, room_height);
 			
-			alarm[0] = target_steps;
+			alarm[Alarms.Action.index] = target_steps;
 		}
 		
-		if (alarm[0] == -1) {
-			state = States.travel;
+		if (alarm[Alarms.Action.index] == -1) {
+			state = States.Travel;
+			
+			scr_play_sfx(sfxHitRock);
 		}
 		break;
-	case States.travel:
+	case States.Travel:
 		x = lerp(x + 16, target_x, move_adv) - 16;
 		y = lerp(y + 16, target_y, move_adv) - 16;
 		
@@ -61,13 +63,12 @@ switch(state) {
 				var _y = oPlayer.y + sprite_get_height(sPlayerIdle);
 				
 				if (point_distance(x + 16, y + 16, _x, _y) < attack_radius) {
-					alarm[0] = 60;
-					state = States.attack;
+					do_attack();
 					exit;
 				}
 			}
 			
-			state = States.target;	
+			state = States.Target;	
 		}
 		break;
 	default:
@@ -77,7 +78,7 @@ switch(state) {
 			//inst.knockback(10, point_direction(x, y, oPlayer.x, oPlayer.y));	
 		}
 		
-		if (alarm[0] == -1) {
-			state = States.target;	
+		if (alarm[Alarms.Action.index] == -1) {
+			state = States.Target;	
 		}
 }

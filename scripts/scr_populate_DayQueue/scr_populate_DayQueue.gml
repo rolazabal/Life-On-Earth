@@ -64,14 +64,10 @@ function scr_populate_DayQueue() {
 	
 	var bot_len = array_length(global.data.Cluster.bots);
 	for (var i = 0; i < bot_len; i ++) {
+		
 		var entry = global.data.Cluster.bots[i];
+		
 		if (entry.active == true) {
-			/*ds_priority_add(global.data.DayQueue,
-			{
-				_id: scr_bot_activity,
-				params: [i, false]
-			},
-			TimeBuckets.late[1]);*/
 			global.Interface.Game.add_event({
 				time: TimeBuckets.late[1],
 				_id: scr_bot_activity,
@@ -79,13 +75,16 @@ function scr_populate_DayQueue() {
 			});
 			continue;
 		}
+		
 		var b = round(random_range(0, 2));
+		
 		if (b < 1) {
 			global.Interface.Game.add_event({
 				time: TimeBuckets.early[0],
 				_id: scr_bot_activity,
 				params: [i, true]
 			});
+			
 			global.Interface.Game.add_event({
 				time: TimeBuckets.early[1],
 				_id: scr_bot_activity,
@@ -97,6 +96,7 @@ function scr_populate_DayQueue() {
 				_id: scr_bot_activity,
 				params: [i, true]
 			});
+			
 			global.Interface.Game.add_event({
 				time: TimeBuckets.normal[1],
 				_id: scr_bot_activity,

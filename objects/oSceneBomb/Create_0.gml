@@ -7,7 +7,7 @@ fade_steps = 60;
 
 bomb_radius = 128;
 
-unwanted = [oEnemy, oFlame];
+unwanted = [oSentry, oFlame];
 
 function initialize() {
 	//oPlayer.deactivate();

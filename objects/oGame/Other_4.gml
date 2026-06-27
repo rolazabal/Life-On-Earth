@@ -23,7 +23,7 @@ switch(room) {
 	case rWorkshop:
 		global.Interface.Camera.set_shader(false);
 		if (array_length(global.data.Cluster.bots) < 1) {
-			with (oCharPath) {
+			with (oDorian) {
 				instance_destroy();	
 			}
 			with (oSignInvisible) {

@@ -6,7 +6,7 @@ priority = PRIORITY.HIGH;
 fade_steps = 60;
 d_box = noone;
 
-unwanted = [oPlayer, oEnemy, oFlame];
+unwanted = [oPlayer, oSentry, oFlame];
 
 function initialize() {
 	deac(unwanted);

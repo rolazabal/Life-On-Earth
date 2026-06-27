@@ -103,6 +103,8 @@ switch(state) {
 				}
 				
 				if (fisher.complete) {
+					audio_stop_sound(radio);
+					
 					var pct = points / (level.track_len * Awards.perfect.amt);
 					
 					var item = get_prize(pct);
@@ -149,8 +151,6 @@ switch(state) {
 				break;
 			case 1:
 				if (effect_time < 0) {
-					audio_stop_sound(radio);
-					
 					instance_activate_object(oPlayer);
 					instance_activate_object(target_npc);
 					

@@ -11,7 +11,7 @@ switch(seq) {
 				target_npc.activate();	
 			}
 			
-			with (oEnemy) {
+			with (oSentry) {
 				activate();	
 			}
 			

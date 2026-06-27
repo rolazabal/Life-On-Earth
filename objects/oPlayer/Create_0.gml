@@ -268,7 +268,7 @@ function process_hits(hit_box) {
 				inst.hit(1 + (global.active_effect == global.Effects.Buff));
 				break;
 			case oFlame:
-			case oEnemy:
+			case oSentry:
 				if (global.active_effect != global.Effects.Buff) {
 					inst.knockback(1, 5, dir);
 				} else {

@@ -45,7 +45,7 @@
   "origin":0,
   "parent":{
     "name":"GUI",
-    "path":"folders/Sprites/Enemies/GUI.yy",
+    "path":"folders/Sprites/GUI.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -18,9 +18,6 @@ detect_radius = 128;
 t_x = 0;
 t_y = 0;
 
-cool_steps = 60;
-kb_steps = 15;
-
 bound = 64 * 8;
 spawner = noone;
 
@@ -28,18 +25,30 @@ max_hp = 3;
 hp = max_hp;
 
 angle = 0;
-img = 0;
+angle_icr = .5;
+
+image_speed = 0;
+idle_img = 4;
+kb_img = 1;
+chase_img_no = 4;
 
 b_x = 8;
 b_y = 12;
 width = 15;
 height = 20;
 
-fade_steps = 30;
+spr_width = sprite_get_width(sprite_index);
+spr_height = sprite_get_height(sprite_index);
+spr_y_origin = sprite_get_yoffset(sprite_index);
 
-hp_bar_width = sprite_get_width(sEnemy);
+hp_bar_width = spr_width;
+hp_bar_height = 2;
 
 active = true;
+
+cool_steps = 60;
+kb_steps = 15;
+fade_steps = 30;
 
 Alarms = {
 	Cooldown: {index: 0, steps: 60, store: -1},
@@ -48,6 +57,8 @@ Alarms = {
 };
 
 radio = noone;
+
+player_kb_spd = 5;
 
 function find_target() {
 	if (instance_exists(oPlayer) && global.active_effect != global.Effects.Invisible) {
@@ -78,11 +89,18 @@ function knockback(points, _spd, _dir) {
 	if (alarm[Alarms.Knockback.index] > -1) {
 		return;
 	}
+	
+	audio_stop_sound(radio);
+	
 	scr_play_sfx(sfxHitMetal);
+	
 	kb_dir = _dir;
 	kb_spd = _spd * 1.5;
+	
 	hp = clamp(hp - points, 0, max_hp);
+	
 	alarm[Alarms.Knockback.index] = Alarms.Knockback.steps;
+	
 	state = States.KB;
 }
 
@@ -94,18 +112,21 @@ function despawn() {
 
 function defeat() {
 	spawner.deactivate();
+	
 	scr_play_sfx(sfxHitMetal);
+	
 	var yeild = round(random_range(1, 3));
+	
 	repeat (yeild) {
 		instance_create_layer(x, y, "Instances", oMaterialMetal);	
 	}
-	//audio_stop_sound(radio);
 	
 	instance_destroy();
 }
 
 function activate() {
 	active = true;
+	
 	alarm[Alarms.Cooldown.index] = Alarms.Cooldown.store;
 	alarm[Alarms.Knockback.index] = Alarms.Knockback.store;
 	alarm[Alarms.Despawn.index] = Alarms.Despawn.store;
@@ -113,9 +134,28 @@ function activate() {
 
 function deactivate() {
 	active = false;
+	
 	Alarms.Cooldown.store = alarm[Alarms.Cooldown.index];
 	Alarms.Knockback.store = alarm[Alarms.Knockback.index];
 	Alarms.Despawn.store = alarm[Alarms.Despawn.index];
 	
 	audio_stop_sound(radio);
+}
+
+function draw_hp_bar(_x, _y, width, height) {
+	if (hp >= max_hp) {
+		return;
+	}
+
+	draw_set_color(c_black);
+	draw_rectangle(_x, _y, _x + width, _y + height, false);
+	
+	var x_off = (hp / max_hp) * width;
+	
+	draw_set_color(c_red);
+	draw_rectangle(_x, _y, _x + x_off, _y + height, false);
+}
+
+function draw_shadow() {
+	draw_sprite(sShadow, 0, x + spr_width / 2, y + spr_height - spr_y_origin);	
 }

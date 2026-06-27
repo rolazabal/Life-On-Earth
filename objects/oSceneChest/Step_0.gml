@@ -10,7 +10,7 @@ switch(seq) {
 			
 			oPlayer.activate();
 			
-			with (oEnemy) {
+			with (oSentry) {
 				activate();	
 			}
 			

@@ -1,3 +1,7 @@
+if (!active) {
+	exit;	
+}
+
 if (!onFloor) {
 	onFloor = (abs(point_distance(x, y, target_x, target_y)) < adv);
 	
@@ -15,11 +19,11 @@ if (!onFloor) {
 	return;
 }
 
-if (alarm[0] < 0) {
+if (alarm[Alarms.Despawn.index] == -1) {
 	scr_play_sfx(hit_ground_sfx);
-	alarm[0] = despawn_steps;
-} else if (alarm[1] < 0 && alarm[0] < despawn_steps / 4) {
-	alarm[1] = flicker_steps;
+	alarm[Alarms.Despawn.index] = Alarms.Despawn.steps;
+} else if (alarm[Alarms.Anim.index] < 0 && alarm[Alarms.Despawn.index] < Alarms.Despawn.steps / 4) {
+	do_flicker();
 }
 
 if (!instance_exists(oPlayer) || global.active_effect != global.Effects.Magnet) {

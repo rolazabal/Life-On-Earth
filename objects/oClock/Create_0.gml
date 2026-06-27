@@ -20,6 +20,8 @@ minute_steps = 60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
+sync = false;
+
 function update_time_display() {
 	temp = global.data.Time.minutes % 60;
 	d_min = (temp < 10) ? "0" + string(temp) : string(temp);

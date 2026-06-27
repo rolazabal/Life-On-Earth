@@ -5,7 +5,7 @@ priority = PRIORITY.LOW;
 
 fade_steps = 30;
 
-unwanted = [oPlayer, oEnemy, oFlame, oDrill];
+unwanted = [oPlayer, oSentry, oFlame, oDrill];
 
 player_dir = global.Directions.S;
 player_x = 0;

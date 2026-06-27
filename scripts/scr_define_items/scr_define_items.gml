@@ -44,7 +44,7 @@ function scr_define_items(){
 		},
 		bomb: {
 			name: "bomb",
-			cost: {rock: 0},
+			cost: {metal: 50},
 			description: "Clears the resources on-screen. {g[desert use only]",
 			use_script: scr_use_bomb
 		},
@@ -56,13 +56,13 @@ function scr_define_items(){
 		},
 		attruff_juice: {
 			name: "attruff juice",
-			cost: {rock: 0, metal: 0, plastic: 0},
+			cost: {rock: 30, metal: 20, plastic: 20},
 			description: "",
-			use_script: noone
+			use_script: scr_use_buff_attract_juice
 		},
 		ultra_battery: {
 			name: "ultra battery",
-			cost: {rock: 0},
+			cost: {metal: 20},
 			description: "",
 			use_script: noone
 		},

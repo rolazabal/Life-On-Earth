@@ -16,7 +16,7 @@ function initialize() {
 	
 	array_push(global.data.Inventory, item);
 	
-	with (oEnemy) {
+	with (oSentry) {
 		deactivate();	
 	}
 	

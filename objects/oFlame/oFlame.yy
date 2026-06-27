@@ -17,8 +17,8 @@
   "name":"oFlame",
   "overriddenProperties":[],
   "parent":{
-    "name":"Desert",
-    "path":"folders/Objects/Desert.yy",
+    "name":"Enemies",
+    "path":"folders/Objects/Desert/Enemies.yy",
   },
   "parentObjectId":{
     "name":"oCollisionBox",

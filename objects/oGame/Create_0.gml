@@ -44,6 +44,7 @@ function init_globals() {
 				{bot: global.Bots.Carmen, active: false},
 				{bot: global.Bots.Victor, active: false}*/
 			],
+			morale: 0,
 			battery: {charge: 749, max_charge: 10000},
 			next_panel_index: 2,
 			panels: [
@@ -122,6 +123,8 @@ function init_globals() {
 	#macro MAX_POPULATION 20
 	#macro VER_STR "beta 3"
 	
+	#macro FISHING_DAY 0 // sunday
+	
 	global.Interface = {
 		Clock: instance_create_layer(0, 0, "Persistent", oClock),
 		Camera: noone,
@@ -148,7 +151,8 @@ function init_globals() {
 		Invisible: {steps: 60 * 15, store: -1, paused: false, img: 1},
 		Buff: {steps: 60 * 30, store: -1, paused: false, img: 0},
 		HeatResist: {steps: 3600 * 2, store: -1, paused: false, img: 2},
-		Magnet: {steps: 60 * 60, store: -1, paused: false, img: 3}
+		Magnet: {steps: 60 * 60, store: -1, paused: false, img: 3},
+		BuffMagnet: {steps: 60 * 45, store: -1, paused: false, img: 4},
 	};
 	global.active_effect = noone;
 	

@@ -116,6 +116,7 @@ function scr_save_game() {
 				}
 				break;
 			case "Settings":
+			case "Shop":
 				break;
 			default:
 				var keys = struct_get_names(global.data[$ sections[i]]);

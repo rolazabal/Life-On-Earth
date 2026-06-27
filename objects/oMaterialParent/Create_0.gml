@@ -1,3 +1,5 @@
+active = true;
+
 despawn_steps = 600;
 flicker_steps = 4;
 alpha = 1;
@@ -8,6 +10,7 @@ dev = 64;
 // pick resting point
 target_x = x + round(random_range(-dev, dev));
 target_y = y + round(random_range(-dev, dev));
+
 while (collision_rectangle(target_x, target_y, target_x + 16, target_y + 16, oCollisionBox, false, true) != noone) {
 	target_x = x + round(random_range(-dev, dev));
 	target_y = y + round(random_range(-dev, dev));
@@ -33,6 +36,11 @@ hit_ground_sfx = sfxCursor;
 
 resource_str = "metal";
 
+Alarms = {
+	Despawn: {index: 0, steps: 600, store: -1},
+	Anim: {index: 1, steps: 4, store: -1}
+};
+
 function collect() {
 	if (!onFloor) {
 		return false;	
@@ -46,9 +54,20 @@ function collect() {
 }
 
 function deactivate() {
+	active = false;
 	
+	Alarms.Anim.store = alarm[Alarms.Anim.index];
+	Alarms.Despawn.store = alarm[Alarms.Despawn.index];
 }
 
 function activate() {
+	active = true;
 	
+	alarm[Alarms.Anim.index] = Alarms.Anim.store;
+	alarm[Alarms.Despawn.index] = Alarms.Despawn.store;
+}
+
+function do_flicker() {
+	image_alpha = !image_alpha;
+	alarm[Alarms.Anim.index] = Alarms.Anim.steps;
 }

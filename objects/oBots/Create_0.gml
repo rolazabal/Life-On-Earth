@@ -9,8 +9,7 @@ move_in_queue = ds_queue_create();
 morale_levels = 4;
 morale = morale_levels - 1;
 
-// lost item
-item = noone;
+item = noone; // lost item instance in town
 
 function create_instance(_name) {
 	var instance = {
@@ -236,7 +235,9 @@ function register_bots() {
 	proc(global.data.Cluster.grave);
 }
 
-lost_item_chance = 0.05;
+lost_item_chance = 0.5;
+lost_item_check_no = 30;
+lost_item_check = lost_item_check_no;
 
 function clock_update() {
 	// update morale
@@ -244,18 +245,30 @@ function clock_update() {
 	morale = ceil(pct * morale_levels) - 1;
 	morale = clamp(morale, 0, morale_levels - 1);
 
-	// roll for lost item
 	var b_len = array_length(global.data.Cluster.bots);
 
 	if (global.data.Cluster.lost_item != noone || b_len < 1) {
 		return;
 	}
+	
+	// roll for lost item every check_no minutes
+	if (lost_item_check != 0) {
+		lost_item_check --;
+		return;	
+	}
+	
+	lost_item_check = lost_item_check_no;
+	
+	var r = random_range(0, 1);
 
-	if (random_range(0, 1) > lost_item_chance) {
+	if (r > lost_item_chance) {
+		show_debug_message(string(r) + " -> no lost item");
 		return;
 	}
 	
-	var r = round(random_range(0, b_len - 1));
+	show_debug_message(string(r) + " -> yes lost item!!");
+	
+	r = round(random_range(0, b_len - 1));
 	var bot = global.data.Cluster.bots[r].bot;
 	new_lost_item(bot);
 }
@@ -281,7 +294,7 @@ function init_random_bots() {
 	}	
 }
 
-function new_lost_item(bot) {
+function new_lost_item(bot) {	
 	global.data.Cluster.lost_item = bot.name;
 }
 
@@ -389,10 +402,10 @@ function get_dialogue(name) {
 	
 	// if name and reserve, 50 / 50
 	
-	var this = global.data.Time.days_passed - global.data.Progress.last_lore_day;
+	var days_since_lore = global.data.Time.days_passed - global.data.Progress.last_lore_day;
 	
-	if (morale > 2 && this > 0 && random_range(0, 1) <= .05) {
-		update_lore_text(this);
+	if (morale > 2 && days_since_lore > 0 && random_range(0, 1) <= .05) {
+		update_lore_text(days_since_lore);
 		return lore_dialogue[global.data.Progress.lore_text];
 	}
 	
@@ -420,8 +433,15 @@ function get_dialogue(name) {
 			
 			return arr[r];
 		case 2:
-			if (morale > 2 && !reserve_empty() && random_range(0, 1) <= 0.5) {
-				return [["Gift", 2, 2]];
+			if (morale > 2 && random_range(0, 1) <= 0.5) {
+				var check = get_gift();
+				
+				if (check != false) {
+					global.data.Reserve[$ check[0]] -= check[1];
+					global.data.Resources[$ check[0]] += check[1];
+					
+					return [["Here have " + string(check[1]) + " " + check[0], 2, 2]];
+				}
 			}
 			
 			var len = array_length(name_dialogue);
@@ -440,16 +460,11 @@ function get_dialogue(name) {
 	}
 }
 
-function reserve_empty() {
-	return false;	
-}
-
 lore_decrement_span = 7;
-
 lore_increment_span = 5;
 
 function update_lore_text(delta) {
-	// ste last lore day, determine whether we increment or decrement lore
+	// set last lore day, determine whether we increment or decrement lore
 	global.data.Progress.last_lore_day = global.data.Time.days_passed;
 	
 	if (delta >= lore_decrement_span) {
@@ -463,4 +478,60 @@ function update_lore_text(delta) {
 	global.data.Progress.lore_text = clamp(global.data.Progress.lore_text, 0, array_length(lore_dialogue) - 1);
 	
 	return;
+}
+
+/// @desc	returns false if reserve is empty, an array [{string} name of the resource, {real} amount] otherwise
+function get_gift() {
+	var names = struct_get_names(global.data.Reserve);
+	
+	var havers = [];
+	
+	var i = 0;
+	
+	repeat (array_length(names)) {
+		if (global.data.Reserve[$ names[i]] > 0) {
+			array_push(havers, names[i]);
+		}
+		
+		i ++;
+	}
+	
+	var len = array_length(havers);
+	
+	if (len < 1) {
+		return false;
+	}
+	
+	var r = round(random_range(0, len - 1));
+	
+	var total = global.data.Reserve[$ havers[r]];
+	
+	var amount = round(random_range(5, 20));
+	
+	amount = clamp(amount, 0, total);
+	
+	//global.data.Reserve[$ havers[r]] -= amount;
+		
+	return [havers[r], amount];	
+}
+
+// TODO: make morale update EOD in clock init_day function
+function update_reserve() {
+	if (morale <= 2) {
+		return;	
+	}
+	
+	var names = struct_get_names(global.data.Reserve);
+	
+	repeat (array_length(global.data.Cluster.bots)) {
+		var r = round(random_range(0, array_length(names) - 1));
+	
+		var amount = round(random_range(1, 5));
+	
+		global.data.Reserve[$ names[r]] += amount;
+	}
+}
+
+function update_morale() {
+	
 }
