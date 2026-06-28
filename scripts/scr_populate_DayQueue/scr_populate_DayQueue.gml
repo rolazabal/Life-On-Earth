@@ -39,13 +39,13 @@ function scr_populate_DayQueue() {
 			params: ["Cluster", "house_open", false]
 		},
 		{
-			days: [0],
+			days: [FISHING_DAY],
 			time: 8 * 60,
 			_id: scr_set_fishing,
 			params: [true]
 		},
 		{
-			days: [0],
+			days: [FISHING_DAY],
 			time: 17 * 60,
 			_id: scr_set_fishing,
 			params: [false]
@@ -74,6 +74,10 @@ function scr_populate_DayQueue() {
 				params: [i, false]
 			});
 			continue;
+		}
+		
+		if (global.week_day == FISHING_DAY && entry.bot.fisher) {
+			continue;	
 		}
 		
 		var b = round(random_range(0, 2));

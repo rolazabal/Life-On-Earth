@@ -7,22 +7,27 @@ y2 = global.gHeight;
 draw_set_font(fText);
 height = string_height("A");
 
-treasure = [];
-desc = [];
+locked_desc = "???";
+
+treasures = [];
+names = [];
 
 var t_len = array_length(global.Treasures);
 for (var i = 0; i < t_len; i ++) {
 	var t = global.Treasures[i];
+	
 	if (global.data.Progress[$ t.unlock]) {
-		array_push(treasure, t.name);
-		array_push(desc, t.description);
+		array_push(treasures, t);
+		array_push(names, t.name);
 	}
 }
+
 t_len = array_length(global.data.Progress.locked_treasures);
 for (var i = 0; i < t_len; i ++) {
 	var t = global.Treasures[global.data.Progress.locked_treasures[i]];
-	array_push(treasure, t.name);
-	array_push(desc, "???");
+	
+	array_push(treasures, t);	
+	array_push(names, t.name);
 }
 
 image_width = sprite_get_width(sTreasures);
@@ -30,6 +35,8 @@ image_width = sprite_get_width(sTreasures);
 t_box_y = global.textbox_y1;
 c_box = noone;
 t_box = noone;
+
+selected_treasure = noone;
 
 function _delete() {
 	ds_queue_enqueue(oMenu.basura, t_box);
@@ -39,10 +46,20 @@ function _delete() {
 
 function update_desc() {
 	ds_queue_enqueue(oMenu.basura, t_box);
-	if (array_length(desc) == 0) {
+	
+	if (array_length(treasures) == 0) {
 		return;	
 	}
-	t_box = scr_text(x1 + image_width, t_box_y, x2, y2, desc[c_box.cursor], 1, 0, true, false);
+	
+	selected_treasure = treasures[c_box.cursor];
+	
+	var desc = locked_desc
+	
+	if (global.data.Progress[$ selected_treasure.unlock]) {
+		desc = selected_treasure.description;
+	}
+	
+	t_box = scr_text(x1 + image_width, t_box_y, x2, y2, desc, 1, 0, true, false);
 }
 
 function choice_update() {

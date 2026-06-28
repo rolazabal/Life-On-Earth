@@ -29,3 +29,6 @@ if (draw_i + line_no < len) {
 	var mid = x1 + ((x2 - x1) / 2);
 	draw_sprite(sArrow, 1, mid, y2 - sprite_get_height(sArrow));
 }
+
+draw_set_color(c_red);
+draw_text(x1, y1, string(held_ctr));

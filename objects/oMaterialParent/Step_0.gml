@@ -26,7 +26,7 @@ if (alarm[Alarms.Despawn.index] == -1) {
 	do_flicker();
 }
 
-if (!instance_exists(oPlayer) || global.active_effect != global.Effects.Magnet) {
+if (!instance_exists(oPlayer) || global.active_effect != global.Effects.Magnet || global.active_effect != global.Effects.BuffMagnet) {
 	return;	
 }
 

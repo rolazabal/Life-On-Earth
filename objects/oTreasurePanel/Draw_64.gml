@@ -9,9 +9,8 @@ draw_text(x1, y1, title);
 draw_set_color(c_black);
 draw_rectangle(x1, t_box_y, x2, y2, false);
 
-var cur = c_box.cursor;
-if (desc[cur] == "???") {
+if (selected_treasure == noone) {
 	exit;	
 }
 
-draw_sprite(sTreasures, 0, x1, t_box_y);
+draw_sprite(sTreasures, selected_treasure.img, x1, t_box_y);

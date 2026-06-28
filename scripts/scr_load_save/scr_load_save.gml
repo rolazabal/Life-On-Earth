@@ -133,8 +133,8 @@ function scr_load_save(ts){
 	var file_open = ini_read_real(section, "open", -1);
 	var file_house_open = ini_read_real(section, "house_open", -1);
 	global.data.Shop.accumulation = file_acc;
-	global.data.Shop.open = file_open;
-	global.data.Shop.house_open = file_house_open;
+	//global.data.Shop.open = file_open;
+	//global.data.Shop.house_open = file_house_open;
 		
 	// load time values
 	global.data.Time.days_passed = ini_read_real("Time", "days_passed", -1);
@@ -158,7 +158,7 @@ function scr_load_save(ts){
 		show_debug_message("time penalty enacted");
 	} else {
 		show_debug_message("no time penalty");
-		var past_date = date_date_of(past_ts);
+		var past_date = date_date_of(file_f_ts); // this needs to use ts from save generation
 		var this_date = date_date_of(ts);
 		date_diff = date_day_span(past_date, this_date);
 	}

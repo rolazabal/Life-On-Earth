@@ -265,11 +265,11 @@ function process_hits(hit_box) {
 		var inst = _list[| i];
 		switch(inst.object_index) {
 			case oResource:
-				inst.hit(1 + (global.active_effect == global.Effects.Buff));
+				inst.hit(1 + (global.active_effect == global.Effects.Buff || global.active_effect == global.Effects.BuffMagnet));
 				break;
 			case oFlame:
 			case oSentry:
-				if (global.active_effect != global.Effects.Buff) {
+				if (global.active_effect != global.Effects.Buff || global.active_effect == global.Effects.BuffMagnet) {
 					inst.knockback(1, 5, dir);
 				} else {
 					inst.knockback(2, 8, dir);

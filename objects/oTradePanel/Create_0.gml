@@ -19,9 +19,13 @@ held = 0;
 
 parent = oShopMenu;
 
-sale = (global.data.Shop.sale != noone);
+sale = (room == rWorkshop && global.data.Shop.sale != noone);
 
 inventory = global.Interface.Game.get_shop_inventory();
+
+selected_item = noone;
+selected_cost = {};
+onSale = false;
 
 function _delete() {
 	global.Interface.Hud.set_opaque(false);
@@ -35,7 +39,17 @@ function update_desc() {
 		ds_queue_enqueue(parent.basura, t_box);
 	}
 	
-	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, inventory[c_box.cursor].description, 1, 0, true, false);
+	selected_item = inventory[c_box.cursor];
+	
+	onSale = (sale && selected_item == global.data.Shop.sale);
+	
+	update_cost();
+	
+	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, selected_item.description, 1, 0, true, false);
+}
+
+function update_cost() {
+	selected_cost = get_number_cost(selected_item.cost, onSale);	
 }
 
 function get_number_cost(cost, onSale) {

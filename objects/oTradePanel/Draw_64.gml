@@ -8,13 +8,10 @@ draw_set_font(fText);
 draw_set_color(c_white);
 draw_text(draw_x + 32, t_box_y, "x < " + string(number) + " >");
 
-var item = inventory[c_box.cursor];
-var onSale = (sale && item == global.data.Shop.sale);
-var cost = get_number_cost(item.cost, onSale);
 var text = "Cost";
 
 if (onSale) {
 	text += " (SALE)";
 }
 
-scr_draw_cost(draw_x, t_box_y, cost, fText, text);
+scr_draw_cost(draw_x, t_box_y, selected_cost, fText, text);

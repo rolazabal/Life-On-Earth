@@ -21,6 +21,7 @@ bot_locations = [
     [448, 48],
     [512, 16],
 ];
+l_len = array_length(bot_locations);
 
 bots = [];
 
@@ -34,16 +35,22 @@ for (var i = 0; i < array_length(global.data.Cluster.bots); i ++) {
 
 b_len = array_length(bots);
 
-var i = 0;
-while (i < b_len && i < 8) {
-	var inst = instance_create_layer(bot_locations[i][0], bot_locations[i][1], "Instances", oSignFishTest);
+while (b_len > l_len) {
+	var r = round(random_range(0, b_len - 1));
+	
+	array_delete(bots, r, 1);
+	
+	b_len = array_length(bots);
+}
+
+for (var i = 0; i < b_len; i ++) {
+	var location = bot_locations[i];
+	
+	var inst = instance_create_layer(location[0], location[1], "Instances", oBotFish);
+	
 	inst.bot = bots[i];
 	
-	if (i == 0) {
-		inst.primary = true;	
-	}
-	
-	i ++;
+	inst.primary = (i == 0);
 }
 
 function get_dialogue() {

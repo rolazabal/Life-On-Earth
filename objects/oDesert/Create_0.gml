@@ -62,7 +62,7 @@ other_structures = [
 	{index: oStructHold2, weight: 1, singleton: true, safe: true},
 	{index: oStructFarm3, weight: 1, singleton: true, safe: true},
 	{index: oStructHold3, weight: 1, singleton: true, safe: true},
-	{index: oStructNomad, weight: 1, singleton: true, safe: true},
+	{index: oStructNomad, weight: 1, singleton: false, safe: true},
 ];
 o_len = array_length(other_structures);
 

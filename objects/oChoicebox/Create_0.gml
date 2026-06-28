@@ -18,6 +18,8 @@ held = 0;
 
 parent = noone;
 
+held_ctr = 0;
+
 function initialize() {
 	len = array_length(choices);
 	draw_set_font(font);
@@ -83,5 +85,6 @@ function activate() {
 }
 
 function deactivate() {
-	active = false;	
+	active = false;
+	held_ctr = 0;
 }

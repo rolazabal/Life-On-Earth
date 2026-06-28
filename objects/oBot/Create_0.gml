@@ -98,7 +98,8 @@ function talk() {
 		global.Interface.Game.return_lost_item();
 		
 		var r = round(random_range(0, array_length(global.Interface.Bots.lost_item_dialogue) - 1));
-		dialogue = array_concat(dialogue, global.Interface.Bots.lost_item_dialogue[r]);
+		//dialogue = array_concat(dialogue, global.Interface.Bots.lost_item_dialogue[r]);
+		scene_dialogue(global.Interface.Bots.lost_item_dialogue[r], self);
 	}
 	
 	dialogue = array_concat(dialogue, global.Interface.Bots.get_dialogue(bot.name));

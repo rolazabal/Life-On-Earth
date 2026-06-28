@@ -10,6 +10,8 @@ unwanted = [oSentry, oMaterialMetal, oMaterialPlastic, oMaterialRock, oFlame];
 
 basura = ds_queue_create();
 
+item = global.Items.battery;
+
 function initialize() {
 	oPlayer.deactivate();
 	
@@ -22,8 +24,8 @@ function initialize() {
 
 function configure_panel() {
 	menu.parent = id;
-	menu.stock = [
-		global.Items.bomb
+	menu.inventory = [
+		item
 	];
 	menu.init_choices();
 }
