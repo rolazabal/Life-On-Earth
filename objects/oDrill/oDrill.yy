@@ -15,7 +15,10 @@
     "name":"Enemies",
     "path":"folders/Objects/Desert/Enemies.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oHittable",
+    "path":"objects/oHittable/oHittable.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -33,7 +36,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":true,
-  "spriteId":null,
+  "spriteId":{
+    "name":"sDrill",
+    "path":"sprites/sDrill/sDrill.yy",
+  },
   "spriteMaskId":null,
   "visible":false,
 }

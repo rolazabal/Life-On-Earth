@@ -157,5 +157,5 @@ function draw_hp_bar(_x, _y, width, height) {
 }
 
 function draw_shadow() {
-	draw_sprite(sShadow, 0, x + spr_width / 2, y + spr_height - spr_y_origin);	
+	draw_sprite_ext(sShadow, 0, x + spr_width / 2, y + spr_height - spr_y_origin, 1, 1, 0, c_white, 0.25);	
 }

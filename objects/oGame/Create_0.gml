@@ -28,9 +28,9 @@ function init_globals() {
 			lang_eng: true,
 		},
 		Resources: {
-			rock: 0,
-			metal: 0,
-			plastic: 0,
+			rock: 4000,
+			metal: 4000,
+			plastic: 4000,
 		},
 		Reserve: {
 			rock: 500,
@@ -107,6 +107,17 @@ function init_globals() {
 		S: point_direction(0, 0, 0, 1),
 		SE: point_direction(0, 0, 1, 1)
 	};
+	
+	enum DIRECTION {
+		E = 0,
+		NE = 0,
+		N = 0,
+		NW = 0,
+		W = 0,
+		SW = 0,
+		S = 0,
+		SE = 0
+	}
 	
 	// cutscenes
 	global.cutscene_queue = ds_priority_create();
@@ -341,6 +352,8 @@ function upgrade_solar_panel(index) {
 	ds_priority_add(global.data.Milestones, milestone, global.data.Time.days_passed + 1);
 }
 
+awkward_ending_cap = 90;
+
 function start_session() {
 	global.data.Time.i_timestamp = date_current_datetime();
 	// create clock dependent interfaces
@@ -351,8 +364,8 @@ function start_session() {
 	global.Interface.Clock.start_time_session(save_val);
 	
 	//
-	array_push(global.data.Inventory, global.Items.attract_juice);
-	array_push(global.data.Inventory, global.Items.buff_juice);
+	array_push(global.data.Inventory, global.Items.attruff_juice);
+	array_push(global.data.Inventory, global.Items.ultra_battery);
 	array_push(global.data.Inventory, global.Items.invisibility_juice);
 	array_push(global.data.Inventory, global.Items.bomb);
 	//
@@ -360,9 +373,12 @@ function start_session() {
 	if (save_val == noone) {
 		global.Interface.Bots.init_random_bots();
 		scene_generic(oSceneIntro);
-	} else if (keyboard_check(ord("T"))) {
+	} else if (awkward_ending_cap < save_val[0]) {
 		scene_generic(oSceneAwkwardEnding);
 	} else {
+		// lock in
+		scr_save_game();
+		
 		scene_generic(oSceneContinue);
 	}
 }
@@ -489,3 +505,61 @@ randomize();
 init_globals();
 
 inputs();
+
+slot_inventory = [
+	{item: global.Items.batteries, quant: 5},
+	{item: global.Items.attruff_juice, quant: 6}
+];
+
+function inventory_add_item(item, quantity) {
+	var index = inventory_has_item(item);
+	
+	if (index != -1) {
+		slot_inventory[index].quant += quantity;
+		
+		return;
+	}
+	
+	var slot = {
+		item: item,
+		quant: quantity
+	};
+	
+	array_push(slot_inventory, slot);
+}
+
+function inventory_remove_item(slot_index) {
+	var slot = slot_inventory[slot_index];
+	
+	//var check = script_execute(slot.item.use_script);
+	
+	//if (check) {
+		if (slot.quant < 2) {
+			array_delete(slot_inventory, slot_index, 1);
+			
+			return true;
+		}
+		
+		slot.quant --;	
+		
+		
+		return false;
+	//}
+	
+	//scr_play_sfx(sfxNegative);
+}
+
+/// @desc: returns slot number if found, -1 if not found
+function inventory_has_item(item) {
+	var len = array_length(slot_inventory);
+	
+	for (var i = 0; i < len; i ++) {
+		var slot = slot_inventory[i];
+		
+		if (slot.item == item) {
+			return i;	
+		}
+	}
+	
+	return -1;	
+}

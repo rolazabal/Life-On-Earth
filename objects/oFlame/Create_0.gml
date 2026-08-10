@@ -1,80 +1,128 @@
-radius = 80;
+active = true;
 
-o_x = x + 16;
-o_y = y + 16;
+var r = random_range(0, 1);
+clockwise = (r < 0.5);
 
-flame_len = 4;
+States = {
+	normal: 0,
+	kb: 1,
+};
+state = States.normal;
 
 rows = [
 	{
 		dir: 0,
-		n_flames: 0
+		n_flames: 0,
+		active: true
 	},
 	{
 		dir: 90,
-		n_flames: 0
+		n_flames: 0,
+		active: true
 	},
 	{
 		dir: 180,
-		n_flames: 0
+		n_flames: 0,
+		active: true
 	},
 	{
 		dir: 270,
-		n_flames: 0
+		n_flames: 0,
+		active: true
 	}, 
 ];
+row_len = array_length(rows);
 
-active = true;
-spin = true;
-
-flame_delay = 12;
-
-function row_alarm(index) {
-	rows[index].n_flames += (active) ? 1 : -1;
-
-	if (rows[index].n_flames > 0 && rows[index].n_flames < flame_len) {
-		alarm[index] = flame_delay;
-	}
-}
-
-cycle_steps = 200;
-
-img = 0;
-
-flame_anim_steps = 5;
-
-alarm[5] = flame_anim_steps;
-
+max_hp = 3;
+hp = max_hp;
+max_yield = 4;
+min_yield = 2;
+yield_mat = oMaterialMetal;
+radius = 64;
+flame_len = 3;
+spin_spd = .75;
 radio = noone;
+dir = global.Directions.S;
+spd = 2;
 
-function config(cycle) {
-	cycle_steps = cycle;
-	alarm[4] = cycle_steps;
-}
+Alarms = {
+	normal: {index: 0, store: -1, steps: 15},
+	kb: {index: 1, store: -1, steps: 30}
+};
 
-alarm[4] = cycle_steps;
-
-clockwise = true;
-
-image_speed = 0;
-
-hp = 5;
-
-function knockback(points, _spd, _dir) {
-	hp -= points;
-	if (hp < 1) {
-		instance_destroy();	
+function activate() {
+	active = true;
+	
+	var a_names = struct_get_names(Alarms);
+	var a_len = array_length(a_names);
+	for (var i = 0; i < a_len; i ++) {
+		var cur = Alarms[$ a_names[i]];
+		
+		alarm[cur.index] = cur.store;
 	}
 }
 
 function deactivate() {
-	alarm[4] = 0;
 	active = false;
-	spin = false;
+	
+	audio_stop_sound(radio);
+	
+	var a_names = struct_get_names(Alarms);
+	var a_len = array_length(a_names);
+	for (var i = 0; i < a_len; i ++) {
+		var cur = Alarms[$ a_names[i]];
+		
+		cur.store = alarm[cur.index];
+	}
 }
 
-function activate() {
-	active = true;
-	spin = true;
-	alarm[4] = cycle_steps;
+function knockback(points, _spd, _dir) {
+	scr_play_sfx(sfxHitMetal);
+	
+	hp = clamp(hp - points, 0, max_hp);
+
+	if (hp < 1) {
+		var yeild = round(random_range(min_yield, max_yield));
+	
+		repeat (yeild) {
+			instance_create_layer(x, y, "Instances", yield_mat);	
+		}
+	
+		instance_destroy();
+		
+		return;
+	}
+	
+	for (var i = 0; i < row_len; i ++) {
+		var cur = rows[i];
+		
+		cur.n_flames = 0;
+	}
+	
+	spd = _spd;
+	dir = _dir;
+	
+	state = States.kb;
+	alarm[Alarms.kb.index] = Alarms.kb.steps;
+}
+
+b_x = 0;
+b_y = 0;
+width = 32;
+height = 32;
+
+function apply_spd(_spd, _dir) {
+	var w_spd = _spd;
+	var n_x = x + lengthdir_x(w_spd, _dir);
+	var inst = collision_rectangle(n_x + b_x, y + b_y, n_x + b_x + width, y + b_y + height, oCollisionBox, false, true);
+	if (inst != noone && inst.object_index != oPlayer && !object_is_ancestor(inst.object_index, oMaterialParent)) {
+		n_x = x;	
+	}
+	var n_y = y + lengthdir_y(w_spd, _dir);
+	inst = collision_rectangle(x + b_x, n_y + b_y, x + b_x + width, n_y + b_y + height, oCollisionBox, false, true);
+	if (inst != noone && inst.object_index != oPlayer && !object_is_ancestor(inst.object_index, oMaterialParent)) {
+		n_y = y;	
+	}
+	x = n_x;
+	y = n_y;
 }

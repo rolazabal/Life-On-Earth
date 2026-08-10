@@ -19,21 +19,32 @@ function _delete() {
 
 function update_list() {
 	ds_queue_enqueue(oMenu.basura, c_box);
-	var i_len = array_length(global.data.Inventory);
-	var item_names = [];
+	
+	var i_len = array_length(oGame.slot_inventory);
+	
+	var slots = [];
+	
 	for (var i = 0; i < i_len; i ++) {
-		array_push(item_names, global.data.Inventory[i].name);	
+		var slot = oGame.slot_inventory[i];
+		
+		array_push(slots, slot.item.name + " x " + string(slot.quant));	
 	}
-	c_box = scr_choice(x1, y1 * 2, x2, t_box_y, item_names);
+	
+	c_box = scr_choice(x1, y1 * 2, x2, t_box_y, slots);
+	
 	c_box.parent = id;
+	
 	update_desc();
 }
 
 function update_desc() {
 	ds_queue_enqueue(oMenu.basura, t_box);
-	var i_len = array_length(global.data.Inventory);
+	
+	var i_len = array_length(oGame.slot_inventory);
+	
 	if (i_len > 0) {
-		var desc = global.data.Inventory[c_box.cursor].description;
+		var desc = oGame.slot_inventory[c_box.cursor].item.description;
+		
 		t_box = scr_text(x1, t_box_y, x2, y2, desc, 1, 0, true, false);
 	}
 }

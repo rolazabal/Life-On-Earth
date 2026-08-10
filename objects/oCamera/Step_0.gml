@@ -12,5 +12,13 @@ if (culling) {
 
 // depth sorting
 with(all) {
-	ds_priority_add(oCamera.render_queue, id, y);
+	var prior = y;
+	
+	if (object_index == oPlate) {
+		prior = -1;
+	} else if (object_index == oDrill && state != States.Attack) {
+		prior = -2;	
+	}
+	
+	ds_priority_add(global.Interface.Camera.render_queue, id, prior);
 }

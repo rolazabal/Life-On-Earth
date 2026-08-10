@@ -68,7 +68,8 @@ function process_energy(minutes) {
 	var new_charge = global.data.Cluster.battery.charge + diff;
 	new_charge = clamp(new_charge, 0, global.data.Cluster.battery.max_charge);
 	global.data.Cluster.battery.charge = new_charge;
-	net_minute_charge = diff;
+	// used for morale
+	net_minute_charge = diff / minutes;
 }
 
 day_queue_index = 0;

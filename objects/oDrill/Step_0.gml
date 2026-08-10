@@ -8,7 +8,7 @@ switch(state) {
 			var _x = oPlayer.x + sprite_get_width(sPlayerIdle) / 2;
 			var _y = oPlayer.y + sprite_get_height(sPlayerIdle);
 				
-			if (point_distance(x + 16, y + 16, _x, _y) < radius) {
+			if (point_distance(x + 16, y + 16, _x, _y) < radius && !place_meeting(_x, _y, oPlate)) {
 				if (alarm[Alarms.Action.index] > 4 && alarm[Alarms.Action.index] < target_steps - 20) { // magic numbers galore
 					alarm[Alarms.Action.index] = 4; // faster when player spotted	
 				}
@@ -17,29 +17,44 @@ switch(state) {
 			}
 		}
 		
-		if (target_x == -1) {	
-			var x_right = room_width - (x + 16 + radius);
-			var x_left = x - 16 - radius;
+		if (target_x == -1) {
+			var variation = random_range(90, 270) / 2;
 			
-			var dir = 0;
-			
-			if (x_right <= 0) {
-				dir = random_range(90, 270);	
-			} else if (x_left <= 0) {
-				dir = random_range(-90, 90);	
-			} else {
-				dir = random_range(0, 360);
-			}
-			// distance between x - radius and 0 (and x + radius and room_width)
-			// if negative, some angles point outside the map
-			// any lengths below radius - that distance are fine tho
+			dir = random_range(dir - variation, dir + variation);
 			
 			var length = random_range(0, radius);
 			target_x = x + lengthdir_x(length, dir);
 			target_y = y + lengthdir_y(length, dir);
 			
-			target_x = clamp(target_x, 0, room_width);
-			target_y = clamp(target_y, 0, room_height);
+			var x_out = target_x - room_width;
+			var y_out = target_y - room_height;
+			
+			var out = (target_x < 0 || x_out > 0);
+			
+			if (out) {
+				if (target_x < 0) {
+					x_out = target_x;
+				}
+			} else {
+				x_out = 0;	
+			}
+			
+			if (target_y < 0 || y_out > 0) {
+				out = true;
+				
+				if (target_y < 0) {
+					y_out = target_y;
+				}
+			} else {
+				y_out = 0;
+			}
+			
+			if (out) {
+				dir = point_direction(x_out, y_out, 0, 0);
+				
+				target_x = x + lengthdir_x(radius, dir);
+				target_y = y + lengthdir_y(radius, dir);
+			}
 			
 			alarm[Alarms.Action.index] = target_steps;
 		}
@@ -62,7 +77,7 @@ switch(state) {
 				var _x = oPlayer.x + sprite_get_width(sPlayerIdle) / 2;
 				var _y = oPlayer.y + sprite_get_height(sPlayerIdle);
 				
-				if (point_distance(x + 16, y + 16, _x, _y) < attack_radius) {
+				if (point_distance(x + 16, y + 16, _x, _y) < attack_radius && !place_meeting(x, y, oPlate)) {
 					do_attack();
 					exit;
 				}
@@ -72,13 +87,18 @@ switch(state) {
 		}
 		break;
 	default:
+		if (alarm[Alarms.Action.index] < 0) {
+			state = States.Target;
+			break;
+		}
+		
+		if (was_hit) {
+			break;
+		}
+		
 		var inst = collision_rectangle(x - 16, y - 16, x + 16, y + 16, oPlayer, false, true);
 		
 		if (inst != noone) {
-			//inst.knockback(10, point_direction(x, y, oPlayer.x, oPlayer.y));	
-		}
-		
-		if (alarm[Alarms.Action.index] == -1) {
-			state = States.Target;	
+			inst.knockback(10, point_direction(x, y, oPlayer.x, oPlayer.y));	
 		}
 }

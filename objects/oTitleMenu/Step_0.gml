@@ -74,6 +74,13 @@
 					break;
 			}
 		}
+		
+		var t_key = global.debug && keyboard_check_pressed(ord("T"));
+		
+		if (t_key) {
+			room_goto(rStructure1);	
+		}
+		break;
  }
  
  angle = (angle + .05) % 360;

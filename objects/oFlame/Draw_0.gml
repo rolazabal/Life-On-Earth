@@ -1,45 +1,39 @@
-draw_self();
+var x_off = 0;
+var y_off = 0;
 
-for (var i = 0; i < array_length(rows); i ++) {
-	var row = rows[i];
-
-	var x_off = lengthdir_x(radius, row.dir);
-	var y_off = lengthdir_y(radius, row.dir);
-	
-	draw_set_color(c_white);
-	draw_set_font(fDebug);
-	//draw_text(o_x + x_off, o_y + y_off, string(row.n_flames) + ", " + string(alarm[i]));
-
-	var inst = collision_line(o_x, o_y, o_x + x_off, o_y + y_off, oCollisionBox, false, true);
-	if (inst != noone && inst.object_index != oPlayer && !object_is_ancestor(inst.object_index, oMaterialParent)) {
-		draw_set_color(c_blue);
-		//draw_line(o_x, o_y, o_x + x_off, o_y + y_off);
-		row.n_flames = 0;
-		continue;
-	} else if (active && alarm[i] == -1 && row.n_flames < flame_len) {
-		alarm[i] = flame_delay;
-	}
-
-	for (var j = 0; j < row.n_flames; j++) {
-		var length = radius * (1/ flame_len);
-		
-		var f_x = o_x + lengthdir_x(length + length * j, row.dir);
-		var f_y = o_y + lengthdir_y(length + length * j, row.dir);
-		
-		draw_sprite(sFlame, img + j, f_x - sprite_get_width(sFlame) / 2, f_y - sprite_get_height(sFlame));
-		
-		if (j == row.n_flames - 1) {
-	//draw_set_color(c_red);
-			//draw_line(o_x, o_y, f_x, f_y);
-			
-			if (global.active_effect == global.Effects.HeatResist) {
-				continue;
-			}
-			
-			inst = collision_line(o_x, o_y, f_x, f_y, oPlayer, false, true);
-			if (inst != noone) {
-				oPlayer.knockback(10, point_direction(o_x, o_y, inst.x, inst.y));
-			}
-		}
-	}
+if (state == States.kb) {
+	x_off = random_range(-1, 1);
+	y_off = random_range(-1, 1);
 }
+
+draw_sprite(sFlamethrower, 0, x + x_off, y + y_off);
+
+for (var i = 0; i < row_len; i ++) {
+	var c_x = x + 16;
+	var c_y = y + 16;
+	
+	var cur = rows[i];
+
+	for (var j = 0; j < cur.n_flames; j++) {
+		var length = (radius / flame_len) * (j + 1);
+		
+		var f_x = c_x + lengthdir_x(length, cur.dir);
+		var f_y = c_y + lengthdir_y(length, cur.dir);
+		
+		draw_sprite(sFlame, cur.dir + j, f_x - sprite_get_width(sFlame) / 2, f_y - sprite_get_height(sFlame));
+	}
+	
+	if (!global.debug) {
+		continue;	
+	}
+	
+	var x2 = c_x + lengthdir_x(radius, cur.dir);
+	var y2 = c_y + lengthdir_y(radius, cur.dir);
+	
+	draw_set_color(c_red);
+	draw_line(c_x, c_y, x2, y2);
+	
+	draw_text(x2, y2, string(i));
+}
+
+scr_draw_hp_bar(x, y, width, 2);

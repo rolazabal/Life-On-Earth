@@ -19,9 +19,11 @@ if (held_ctr > 0) {
 	} else if ((held && global.v_in == 1) || (!held && global.v_in == -1)) {
 		held_ctr = 1;
 	} else {
-		if (held_ctr >= global.held_initial_steps) {
-			if (held_ctr % global.held_steps == 0) {
-				select((global.v_in == 1), true);	
+		if (held_ctr == global.held_initial_steps || held_ctr == global.held_initial_steps + global.held_steps) {
+			select((global.v_in == 1), true);
+			
+			if (held_ctr != global.held_initial_steps) {
+				held_ctr = global.held_initial_steps;
 			}
 		}
 		

@@ -17,7 +17,7 @@ function scr_load_save(ts){
 	global.data.Player.max_hp = file_max_hp;
 	var file_hp = ini_read_real(section, "hp", -1);
 	if (file_hp == -1) {
-		return noone;	
+		//return noone;	
 	}
 	global.data.Player.hp = clamp(file_hp, 1, global.player_max_health);
 	
@@ -26,13 +26,13 @@ function scr_load_save(ts){
 	section = "Inventory"
 	var i_len = ini_read_real(section, "item_no", -1);
 	if (i_len == -1) {
-		return noone;	
+		//return noone;	
 	}
 	for (var i = 0; i < i_len; i ++) {
 		var value = "item_" + string(i);
 		var file_item = ini_read_string(section, value, "");
 		if (file_item == "") {
-			return noone;	
+			//return noone;	
 		}
 		var item_ref = scr_find_item(file_item);
 		array_push(global.data.Inventory, global.Items[$ item_ref]);
@@ -263,6 +263,9 @@ function scr_load_save(ts){
 		
 	// move ins
 	global.Interface.Bots.load();
+	
+	// lost item
+	// something
 		
 	// return time info tuple
 	return [date_diff, file_minutes];

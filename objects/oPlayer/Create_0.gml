@@ -134,7 +134,7 @@ Alarms = {
 }
 
 function knockback(_spd, _dir) {
-	if (alarm[Alarms.Attack2.index] > 0 || global.data.Player.hp < 1) {
+	if (alarm[Alarms.Hurt.index] > 0 || alarm[Alarms.Attack2.index] > 0 || global.data.Player.hp < 1) {
 		exit;	
 	}
 	kb_dir = _dir;
@@ -260,19 +260,20 @@ function process_hits(hit_box) {
 	var _list = ds_list_create();
 	var _x = x + hit_box.x_off;
 	var _y = y + hit_box.y_off;
-	var _num = collision_rectangle_list(_x, _y, _x + hit_box.width, _y + hit_box.height, oCollisionBox, false, true, _list, false);
+	var _num = collision_rectangle_list(_x, _y, _x + hit_box.width, _y + hit_box.height, oHittable, false, true, _list, false);
 	for (var i = 0; i < _num; i ++) {
 		var inst = _list[| i];
 		switch(inst.object_index) {
 			case oResource:
 				inst.hit(1 + (global.active_effect == global.Effects.Buff || global.active_effect == global.Effects.BuffMagnet));
 				break;
-			case oFlame:
 			case oSentry:
-				if (global.active_effect != global.Effects.Buff || global.active_effect == global.Effects.BuffMagnet) {
-					inst.knockback(1, 5, dir);
-				} else {
+			case oDrill:
+			case oFlame:
+				if (global.active_effect == global.Effects.Buff || global.active_effect == global.Effects.BuffMagnet) {
 					inst.knockback(2, 8, dir);
+				} else {
+					inst.knockback(1, 5, dir);
 				}
 				break;
 			case oMaterialMetal:

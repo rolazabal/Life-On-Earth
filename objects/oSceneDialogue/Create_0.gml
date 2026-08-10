@@ -6,6 +6,8 @@ target_npc = noone;
 
 priority = PRIORITY.MEDIUM;
 
+unwanted = [oSentry, oMaterialMetal, oMaterialPlastic, oMaterialRock, oFlame];
+
 function initialize() {
 	
 	oPlayer.deactivate();
@@ -19,9 +21,7 @@ function initialize() {
 	
 	d_box = scr_dialogue(dialogue, false);
 	
-	with (oSentry) {
-		deactivate();	
-	}
+	deac(unwanted);
 	
 	active = true;
 }

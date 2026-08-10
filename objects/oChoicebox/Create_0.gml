@@ -31,7 +31,6 @@ function initialize() {
 	}
 }
 
-// TODO: simplify this double check
 function select(isDown, isSafe) {
 	if (len < 1 || !active) {
 		return;	
@@ -61,13 +60,7 @@ function select(isDown, isSafe) {
 	
 	scr_play_sfx(sfxCursor);
 	
-	if (isDown) {
-		cursor = (cursor + 1) % len;
-	} else {
-		if (--cursor < 0) {
-			cursor = len - 1;
-		}
-	}
+	cursor = n;
 	
 	if (cursor < draw_i) {
 		draw_i = cursor;	

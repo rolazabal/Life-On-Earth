@@ -6,7 +6,7 @@ priority = PRIORITY.MEDIUM;
 fade_steps = 7;
 menu = noone;
 
-unwanted = [oSentry, oMaterialMetal, oMaterialPlastic, oMaterialRock, oFlame];
+unwanted = [oSentry, oMaterialMetal, oMaterialPlastic, oMaterialRock, oFlame_old];
 
 basura = ds_queue_create();
 

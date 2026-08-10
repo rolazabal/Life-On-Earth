@@ -57,14 +57,14 @@ function scr_define_items(){
 		attruff_juice: {
 			name: "attruff juice",
 			cost: {rock: 30, metal: 20, plastic: 20},
-			description: "",
+			description: "Best juice in the game.",
 			use_script: scr_use_buff_attract_juice
 		},
 		ultra_battery: {
 			name: "ultra battery",
 			cost: {metal: 20},
-			description: "",
-			use_script: noone
+			description: "These restore 6 energy points.",
+			use_script: scr_use_ultra_batteries
 		},
 		lost_item: {
 			name: "lost item",

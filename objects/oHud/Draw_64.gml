@@ -11,7 +11,7 @@ var clock = global.Interface.Clock;
 draw_set_color(c_white);
 draw_set_font(fText);
 
-var clock_string = clock.d_hour + ":" + clock.d_min + " " + clock.d_days[global.week_day] + ", Day " + string(global.data.Time.days_passed);
+var clock_string = "";// clock.d_hour + ":" + clock.d_min + " " + clock.d_days[global.week_day] + ", Day " + string(global.data.Time.days_passed);
 draw_text(0, y1, clock_string);
 
 var clock_width = string_length(clock_string) * 10;

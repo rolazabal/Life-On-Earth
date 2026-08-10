@@ -48,7 +48,27 @@ switch(room) {
 			}
 			exit;
 		}
-		scr_play_bgm(bgmHouse);
+		scr_play_bgm(bgmLinn1);
+		break;
+	case rHouse1:
+		global.Interface.Camera.set_shader(false);
+		if (array_length(global.data.Cluster.bots) < 1) {
+			with (oLinn) {
+				instance_destroy();	
+			}
+			exit;
+		}
+		scr_play_bgm(bgmLinn1);
+		break;
+	case rHouse2:
+		global.Interface.Camera.set_shader(false);
+		if (array_length(global.data.Cluster.bots) < 1) {
+			with (oLinn) {
+				instance_destroy();	
+			}
+			exit;
+		}
+		scr_play_bgm(bgmLinn3);
 		break;
 	case rHQ:
 		global.Interface.Camera.set_shader(false);
@@ -80,7 +100,7 @@ switch(room) {
 		scr_play_bgm(bgmWin);
 		break;
 	case rLagoon:
-		scr_play_ambience(ambWind);
-	default:
 		global.Interface.Camera.set_shader(true);
+		scr_play_ambience(ambWind);
+		break;
 }

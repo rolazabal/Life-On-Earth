@@ -11,6 +11,9 @@ dev = 64;
 target_x = x + round(random_range(-dev, dev));
 target_y = y + round(random_range(-dev, dev));
 
+spr_width = sprite_get_width(sprite_width);
+spr_height = sprite_get_height(sprite_index);
+
 while (collision_rectangle(target_x, target_y, target_x + 16, target_y + 16, oCollisionBox, false, true) != noone) {
 	target_x = x + round(random_range(-dev, dev));
 	target_y = y + round(random_range(-dev, dev));

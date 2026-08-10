@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"sDrillAttack",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":63,
   "bbox_left":0,
   "bbox_right":31,
-  "bbox_top":10,
+  "bbox_top":32,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,

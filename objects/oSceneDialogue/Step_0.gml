@@ -11,9 +11,7 @@ switch(seq) {
 				target_npc.activate();	
 			}
 			
-			with (oSentry) {
-				activate();	
-			}
+			reac(unwanted);
 			
 			end_cutscene();
 		}

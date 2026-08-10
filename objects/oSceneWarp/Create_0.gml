@@ -6,7 +6,7 @@ warp_obj = noone;
 
 fade_steps = 30;
 
-unwanted = [oPlayer, oSentry, oFlame, oDrill];
+unwanted = [oPlayer, oSentry, oFlame_old, oDrill];
 
 function initialize() {
 	deac(unwanted);

@@ -234,14 +234,18 @@ level_add_input(lev, 30, 2);
 
 array_push(levels, lev);
 
+perfect_frames = 5;
+good_frames = 8;
+okay_frames = 15;
+
 function award_points() {
 	var award = Awards.bad;
 	
-	if (alarm[alarm_index] < 4) {
+	if (alarm[alarm_index] <= perfect_frames) {
 		award = Awards.perfect;
-	} else if (alarm[alarm_index] < 7) {
+	} else if (alarm[alarm_index] <= good_frames) {
 		award = Awards.good;
-	} else if (alarm[alarm_index] < 12) {
+	} else if (alarm[alarm_index] <= okay_frames) {
 		award = Awards.okay;
 	}
 	

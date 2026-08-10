@@ -1,0 +1,1 @@
+dialogue = [["... accept ... allowance for passion.", 2, 0]];
