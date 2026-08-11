@@ -35,4 +35,4 @@ if (alarm[Alarms.Knockback.index] > -1) {
 	}
 }
 
-draw_hp_bar(x, y - spr_y_origin / 2, hp_bar_width, hp_bar_height);
+scr_draw_hp_bar(x, y - spr_y_origin / 2, hp_bar_width, hp_bar_height);

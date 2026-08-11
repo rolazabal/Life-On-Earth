@@ -12,8 +12,8 @@ if (room == rTown) {
 	global.Interface.Camera.find_target();
 	if (state == States.End) {
 		ds_queue_enqueue(oShopMenu.basura, c_box);
-		scr_play_sfx(sfxUpgrade);
-		t_box = scr_dialogue([[built_text, 2, 0]], false);
+		scr_play_sfx(sfxBuild);
+		t_box = scr_dialogue([[build_text, 2, 0]], false);
 	} else {
 		global.Interface.Hud.set_opaque(true);
 		c_box.activate();

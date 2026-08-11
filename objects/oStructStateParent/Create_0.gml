@@ -1,11 +1,20 @@
 struct_index = 0;
 state_index = 0;
+fallback = true;
 
 function get_state() {
+	if (room != rDesert) {
+		return fallback;	
+	}
+	
 	return global.Interface.Desert.struct_state[struct_index][state_index];	
 }
 
 function set_state(state) {
+	if (room != rDesert) {
+		fallback = state;	
+	}
+	
 	global.Interface.Desert.struct_state[struct_index][state_index] = state;
 }
 

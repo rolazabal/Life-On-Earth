@@ -34,6 +34,7 @@ switch(state) {
 				oGame.create_solar_panel(cursor.x, cursor.y, selected_type);
 				instance_destroy(cursor);
 				return_to_shop();
+				
 				state = States.End;
 			} else {
 				scr_play_sfx(sfxNegative);	

@@ -127,33 +127,15 @@ function defeat() {
 function activate() {
 	active = true;
 	
-	alarm[Alarms.Cooldown.index] = Alarms.Cooldown.store;
-	alarm[Alarms.Knockback.index] = Alarms.Knockback.store;
-	alarm[Alarms.Despawn.index] = Alarms.Despawn.store;
+	scr_load_alarms();
 }
 
 function deactivate() {
 	active = false;
 	
-	Alarms.Cooldown.store = alarm[Alarms.Cooldown.index];
-	Alarms.Knockback.store = alarm[Alarms.Knockback.index];
-	Alarms.Despawn.store = alarm[Alarms.Despawn.index];
-	
 	audio_stop_sound(radio);
-}
-
-function draw_hp_bar(_x, _y, width, height) {
-	if (hp >= max_hp) {
-		return;
-	}
-
-	draw_set_color(c_black);
-	draw_rectangle(_x, _y, _x + width, _y + height, false);
 	
-	var x_off = (hp / max_hp) * width;
-	
-	draw_set_color(c_red);
-	draw_rectangle(_x, _y, _x + x_off, _y + height, false);
+	scr_store_alarms();
 }
 
 function draw_shadow() {

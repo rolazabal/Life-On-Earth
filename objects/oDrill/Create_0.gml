@@ -63,15 +63,13 @@ function knockback(points, _spd, _dir) {
 function activate () {
 	active = true;
 	
-	alarm[Alarms.Action.index] = Alarms.Action.store;
-	//alarm[Alarms.Knockback.index] = Alarms.Knockback.store;
+	scr_load_alarms();
 }
 
 function deactivate() {
 	active = false;
 	
-	Alarms.Action.store = alarm[Alarms.Action.index];
-	//Alarms.Knockback.store = alarm[Alarms.Knockback.index];
+	scr_store_alarms();
 }
 
 was_hit = false;

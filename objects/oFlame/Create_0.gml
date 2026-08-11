@@ -53,13 +53,7 @@ Alarms = {
 function activate() {
 	active = true;
 	
-	var a_names = struct_get_names(Alarms);
-	var a_len = array_length(a_names);
-	for (var i = 0; i < a_len; i ++) {
-		var cur = Alarms[$ a_names[i]];
-		
-		alarm[cur.index] = cur.store;
-	}
+	scr_load_alarms();
 }
 
 function deactivate() {
@@ -67,13 +61,7 @@ function deactivate() {
 	
 	audio_stop_sound(radio);
 	
-	var a_names = struct_get_names(Alarms);
-	var a_len = array_length(a_names);
-	for (var i = 0; i < a_len; i ++) {
-		var cur = Alarms[$ a_names[i]];
-		
-		cur.store = alarm[cur.index];
-	}
+	scr_store_alarms();
 }
 
 function knockback(points, _spd, _dir) {
