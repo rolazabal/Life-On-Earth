@@ -1,15 +1,15 @@
 draw_set_color(c_black);
 
-if (state == States.Attack) {
-	image_index = round(attack_steps - alarm[Alarms.Action.index] / image_number);
-}
-
 var x_off = 0;
 var y_off = 0;
 
-if (was_hit) {
-	x_off = random_range(-1, 1);
-	y_off = random_range(-1, 1);
+if (state == States.Attack) {
+	image_index = round(attack_steps - alarm[Alarms.Action.index] / image_number);
+	
+	if (was_hit) {
+		x_off = random_range(-1, 1);
+		y_off = random_range(-1, 1);
+	}
 }
 
 draw_sprite(sprite_index, image_index, x + x_off, y + y_off);

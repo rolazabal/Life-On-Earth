@@ -12,5 +12,5 @@ draw_set_halign(fa_left);
 draw_set_color(c_aqua);
 draw_set_font(fSmallText);
 draw_set_halign(fa_center);
-draw_text(global.gWidth / 2, 0, "Ricardo Olazabal 2026 " + VER_STR);
+draw_text(global.gWidth / 2, global.gHeight - 16, "Ricardo Olazabal 2026 " + VER_STR);
 draw_set_halign(fa_left);

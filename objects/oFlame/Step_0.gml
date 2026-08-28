@@ -1,3 +1,8 @@
+if (!get_state()) {
+	instance_destroy();
+	exit;
+}
+
 if (!active) {
 	exit;	
 }

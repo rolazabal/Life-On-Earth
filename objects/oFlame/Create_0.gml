@@ -1,3 +1,5 @@
+event_inherited();
+
 active = true;
 
 var r = random_range(0, 1);
@@ -65,6 +67,10 @@ function deactivate() {
 }
 
 function knockback(points, _spd, _dir) {
+	if (state == States.kb) {
+		return;
+	}
+	
 	scr_play_sfx(sfxHitMetal);
 	
 	hp = clamp(hp - points, 0, max_hp);

@@ -4,7 +4,9 @@ global.data.Time.minutes = day_mins;
 
 process_events();
 
-if (++ global.data.Time.minutes > day_mins) {
+var new_day = (++ global.data.Time.minutes > day_mins);
+
+if (new_day) {
 	// process new day stuff
 	global.data.Time.days_passed ++;
 	global.week_day = ++global.week_day % week_days;
@@ -21,7 +23,7 @@ process_events();
 
 update_time_display();
 
-update_listeners();
+update_listeners(new_day);
 
 if (room == rDesert && global.data.Time.minutes % 60 == 0) {
 	oGame.play_hourly_bgm();	

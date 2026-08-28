@@ -372,7 +372,7 @@ function start_session() {
 	
 	if (save_val == noone) {
 		global.Interface.Bots.init_random_bots();
-		scene_generic(oSceneIntro);
+		scene_generic(oSceneIntro_2);
 	} else if (awkward_ending_cap < save_val[0]) {
 		scene_generic(oSceneAwkwardEnding);
 	} else {
@@ -387,12 +387,8 @@ function hurt_player(damage) {
 	global.data.Player.hp -= damage;
 	global.data.Player.hp = clamp(global.data.Player.hp, 0, global.data.Player.max_hp);
 	// check gameover
-	if (global.data.Player.hp < 1) {
+	if (global.data.Player.hp < 1 && !global.debug) {
 		scene_generic(oSceneGameover);	
-	}
-	
-	with (oPlayer) {
-		alarm[Alarms.Hurt.index] = Alarms.Hurt.steps;	
 	}
 }
 
@@ -508,7 +504,8 @@ inputs();
 
 slot_inventory = [
 	{item: global.Items.batteries, quant: 5},
-	{item: global.Items.attruff_juice, quant: 6}
+	{item: global.Items.attruff_juice, quant: 6},
+	{item: global.Items.locator, quant: 10}
 ];
 
 function inventory_add_item(item, quantity) {

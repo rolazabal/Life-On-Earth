@@ -72,5 +72,11 @@ function scr_define_items(){
 			description: "",
 			use_script: noone
 		},
+		locator: {
+			name: "treasure locator",
+			cost: {metal: 100},
+			description: "debug",
+			use_script: scr_use_locator
+		},
 	};
 }

@@ -128,7 +128,7 @@ function start_time_session(save_val) {
 	
 	process_events();
 	
-	update_listeners();
+	update_listeners(false);
 	
 	// allow passage of time
 	var stepsecond_offset = date_get_second(ts) * 60; // seconds into current minute in steps
@@ -137,23 +137,26 @@ function start_time_session(save_val) {
 
 function init_day(is_simulated) {
 	day_queue_index = 0;
-	// roll random for storm
 	
 	// execute milestone scripts
 	process_milestones();
+	
+	//update bot morale
+	global.Interface.Bots.update_morale();
 
 	// end if simulated
 	if (is_simulated) {
 		return;	
 	}
+	
 	// populate day queue
 	scr_populate_DayQueue();
+	
 	// shop sale
 	if (global.week_day == 1) {
 		var arr = global.Interface.Game.get_shop_inventory();
 		
 		var r = round(random_range(0, array_length(arr) - 1));
-		
 		global.data.Shop.sale = arr[r];
 	} else {
 		global.data.Shop.sale = noone;	
@@ -167,10 +170,10 @@ function process_milestones() {
 	}
 }
 
-function update_listeners() {
+function update_listeners(isNewDay) {
 	for (var i = 0; i < listen_len; i ++) {
 		with (listeners[i])	{
-			clock_update();	
+			clock_update(isNewDay);	
 		}
 	}	
 }

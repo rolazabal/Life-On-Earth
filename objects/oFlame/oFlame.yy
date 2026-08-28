@@ -17,8 +17,8 @@
     "path":"folders/Objects/Desert/Enemies.yy",
   },
   "parentObjectId":{
-    "name":"oCollisionBox",
-    "path":"objects/oCollisionBox/oCollisionBox.yy",
+    "name":"oStructStateParent",
+    "path":"objects/oStructStateParent/oStructStateParent.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

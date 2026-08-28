@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sPanel3",
-    "path":"sprites/sPanel3/sPanel3.yy",
+    "name":"sPanel4",
+    "path":"sprites/sPanel4/sPanel4.yy",
   },
   "spriteMaskId":null,
   "visible":false,

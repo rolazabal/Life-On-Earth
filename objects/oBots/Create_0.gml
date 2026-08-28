@@ -11,6 +11,20 @@ morale = morale_levels - 1;
 
 item = noone; // lost item instance in town
 
+morale_daily_allowance = 1;
+morale_allowance = morale_daily_allowance;
+talk_morale_boost = .1;
+build_morale_boost = .5;
+repair_morale_bost = .25;
+
+function boost_morale(amount) {
+	var n_allowance = clamp(morale_allowance - amount, 0, morale_daily_allowance);
+	
+	morale = clamp(morale + (morale_allowance - n_allowance), 0, morale_levels - 1);
+	
+	morale_allowance = n_allowance;
+}
+
 function create_instance(_name) {
 	var instance = {
 		name: _name,
@@ -166,6 +180,9 @@ function move_in() {
 
 function save() {
 	ini_open(SAVE_FILE);
+	// morale
+	ini_write_real("Cluster", "morale", morale);
+	ini_write_real("Cluster", "morale_allowance", morale_allowance);
 	// save queued move ins
 	var dummy_q = ds_queue_create();
 	ds_queue_copy(dummy_q, move_in_queue);
@@ -190,11 +207,17 @@ function save() {
 
 function load() {
 	// load saved move ins
-	if (!file_exists(DESERT_FILE)) {
+	if (!file_exists(SAVE_FILE)) {
 		return;	
 	}
-	ini_open(DESERT_FILE);
 	
+	ini_open(SAVE_FILE);
+	
+	// morale
+	morale = ini_read_real("Cluster", "morale", 0);
+	morale_allowance = ini_read_real("Cluster", "morale_allowance", morale_daily_allowance);
+	
+	// move ins
 	var number = ini_read_real("MoveIn", "number", 0);
 	for (var i = 0; i < number; i ++) {
 		var section = "MoveIn_" + string(i);
@@ -239,12 +262,11 @@ lost_item_chance = 0.5;
 lost_item_check_no = 30;
 lost_item_check = lost_item_check_no;
 
-function clock_update() {
-	// update morale
-	var pct = oGame.get_battery_pct();
-	morale = ceil(pct * morale_levels) - 1;
-	morale = clamp(morale, 0, morale_levels - 1);
-
+function clock_update(isNewDay) {
+	if (isNewDay) {
+		morale_allowance = morale_daily_allowance;	
+	}	
+	
 	var b_len = array_length(global.data.Cluster.bots);
 
 	if (global.data.Cluster.lost_item != noone || b_len < 1) {
@@ -394,6 +416,8 @@ lost_item_dialogue = [
 // called by bots in talk function, get dialogue line for this bot
 // TODO: make array lengths variables as they do not change in runtime
 function get_dialogue(name) {
+	boost_morale(talk_morale_boost);
+	
 	var bot = global.Bots[$ name];
 	
 	// if morale is good or better, 5 % chance of lore advance
@@ -533,5 +557,21 @@ function update_reserve() {
 }
 
 function update_morale() {
+	var bat = global.data.Cluster.battery;
 	
+	// if battery is charging move morale up
+	if (global.Interface.Clock.net_minute_charge > 0) {
+		morale = clamp(morale + 1, 0, morale_levels - 1);	
+	}
+	
+	// if battery is below 50%, lerp morale down
+	var half = bat.max_charge / 2;
+	
+	if (bat.charge > half) {
+		return;	
+	}
+	
+	var amt = (half - bat.charge) / bat.max_charge;
+	
+	morale = lerp(morale, 0, amt);
 }

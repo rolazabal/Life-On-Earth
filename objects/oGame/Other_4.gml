@@ -16,8 +16,8 @@ switch(room) {
 		}
 		scr_play_bgm(bgmTown);
 		if (!global.data.Progress.arrival) {
-			global.Interface.Bots.hide();
-			scene_generic(oSceneTutorial);
+			//global.Interface.Bots.hide();
+			//scene_generic(oSceneTutorial);
 		}
 		break;
 	case rWorkshop:

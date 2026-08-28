@@ -88,7 +88,7 @@ function apply_spd(_spd, _dir) {
 }
 
 function deactivate() {
-	anim_state = AnimStates.IDLE;
+	//anim_state = AnimStates.IDLE;
 	active = false;	
 	
 	if (room != rDesert) {
@@ -140,10 +140,11 @@ function knockback(_spd, _dir) {
 	kb_dir = _dir;
 	kb_spd = _spd * subp;
 	alarm[Alarms.Knockback.index] = Alarms.Knockback.steps;
-	oGame.hurt_player(1);
+	alarm[Alarms.Hurt.index] = Alarms.Hurt.steps;	// yhis is for the red effect
 	controllable = false;
 	anim_state = AnimStates.HURT;
 	scr_play_sfx(sfxHurt);
+	global.Interface.Game.hurt_player(1);
 }
 
 // animation states

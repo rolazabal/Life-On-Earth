@@ -188,7 +188,7 @@ function generate() {
 	var min_area = structure_get_area(base_structures[0]);
 	while (alloted_area > min_area) {
 		var s_i = scr_random_index(probability);
-		var s = dict_get_structure(s_i);
+		var s = dict_get_structure(struct_dict[s_i]);
 		var area = structure_get_area(s);
 		//array_push(structs, s);
 		ds_priority_add(structs, s, area);

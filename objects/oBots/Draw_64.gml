@@ -5,6 +5,10 @@ if (!global.debug || room != rTown) {
 draw_set_font(fSmallText);
 draw_set_color(c_green);
 
+draw_text(168, 168, string(morale));
+draw_text(168, 182, string(morale_allowance));
+
+/*
 var text_y = 20;
 draw_text(168, text_y, string(morale));
 

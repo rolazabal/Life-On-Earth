@@ -13,7 +13,7 @@ switch(seq) {
 		break;
 	case 2:
 		if (effect_time == -1) {
-			oPlayer.activate();
+			reac(unwanted);
 			
 			end_cutscene();
 		}

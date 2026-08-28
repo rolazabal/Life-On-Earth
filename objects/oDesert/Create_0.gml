@@ -55,7 +55,7 @@ base_structures = [
 b_len = array_length(base_structures);
 
 other_structures = [
-	{index: oStructTown, weight: 20, singleton: true, safe: true},
+	{index: oStructTown, weight: 20, singleton: true, safe: false},
 	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
 	{index: oStructHold1, weight: 1, singleton: true, safe: true},
 	{index: oStructFarm2, weight: 1, singleton: true, safe: true},
@@ -91,6 +91,7 @@ function clear() {
 }
 
 function process_structures() {
+	// this decides which other structures to add to the pool of possible structures for gen
 	// add base structures
 	struct_dict = [];
 	for (var i = 0; i < b_len; i ++) {
@@ -139,9 +140,8 @@ function process_structures() {
 }
 
 function generate() {
-	
-	var diff = global.data.Time.days_passed - day;
-	var recreate = diff < lifespan;
+	var day_diff = global.data.Time.days_passed - day;
+	var recreate = day_diff < lifespan;
 	
 	if (!recreate) {
 		clear();
@@ -181,9 +181,24 @@ function generate() {
 		probability[i] /= weight_total;
 	}
 	
-	// make this a priority queue with area
+	// decide structures
 	var structs = ds_priority_create();
-	var min_area = structure_get_area(base_structures[0]);
+	
+	// add first treasure struct if it exists in the pool
+	for (var i = b_len; i < struct_len; i ++) {
+		var index = struct_dict[i];
+		
+		if (index == b_len) {
+			var s = dict_get_structure(index);
+			var area = structure_get_area(s);
+		
+			ds_priority_add(structs, s, area);
+			alloted_area -= area;
+			probability[index] = 0;
+		}
+	}
+	
+	var min_area = 1; //structure_get_area(base_structures[0]);
 	while (alloted_area > min_area) {
 		var s_i = scr_random_index(probability);
 		var s = dict_get_structure(s_i);

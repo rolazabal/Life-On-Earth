@@ -37,6 +37,7 @@ set_shader(false);
 
 function disable_culling() {
 	culling = false;
+	instance_activate_all();
 }
 
 function enable_culling() {
@@ -44,10 +45,10 @@ function enable_culling() {
 }
 
 function set_target(inst) {
+	target_inst = inst;
 	if (!instance_exists(inst)) {
 		return;	
 	}
-	target_inst = inst;
 	var sprite = inst.sprite_index;
 	if (sprite == -1) {
 		return;	

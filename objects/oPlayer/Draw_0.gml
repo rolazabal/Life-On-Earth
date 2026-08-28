@@ -26,9 +26,10 @@ switch(anim_state) {
 				break;
 		}
 		break;
+	case AnimStates.HURT:
+		sprite_index = sPlayerFloor;
 	case AnimStates.ATTACK1:
 	case AnimStates.ATTACK2:
-	case AnimStates.HURT:
 		break;
 	default:
 		sprite_index = sPlayerIdle;
@@ -55,4 +56,3 @@ switch(anim_state) {
 }
 
 draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, 0, image_blend, image_alpha);
-//draw_self();
