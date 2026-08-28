@@ -346,6 +346,7 @@
     {"name":"sStars","order":9,"path":"sprites/sStars/sStars.yy",},
     {"name":"sStructFarm1","order":1,"path":"sprites/sStructFarm1/sStructFarm1.yy",},
     {"name":"sStructFarm2","order":5,"path":"sprites/sStructFarm2/sStructFarm2.yy",},
+    {"name":"sStructFarm3","order":12,"path":"sprites/sStructFarm3/sStructFarm3.yy",},
     {"name":"sStructHold1","order":6,"path":"sprites/sStructHold1/sStructHold1.yy",},
     {"name":"sStructHold2","order":8,"path":"sprites/sStructHold2/sStructHold2.yy",},
     {"name":"sStructHold3","order":9,"path":"sprites/sStructHold3/sStructHold3.yy",},

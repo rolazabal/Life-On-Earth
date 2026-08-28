@@ -406,6 +406,7 @@
     {"id":{"name":"sStars","path":"sprites/sStars/sStars.yy",},},
     {"id":{"name":"sStructFarm1","path":"sprites/sStructFarm1/sStructFarm1.yy",},},
     {"id":{"name":"sStructFarm2","path":"sprites/sStructFarm2/sStructFarm2.yy",},},
+    {"id":{"name":"sStructFarm3","path":"sprites/sStructFarm3/sStructFarm3.yy",},},
     {"id":{"name":"sStructHold1","path":"sprites/sStructHold1/sStructHold1.yy",},},
     {"id":{"name":"sStructHold2","path":"sprites/sStructHold2/sStructHold2.yy",},},
     {"id":{"name":"sStructHold3","path":"sprites/sStructHold3/sStructHold3.yy",},},

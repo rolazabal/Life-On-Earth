@@ -15,7 +15,12 @@ function init_globals() {
 			max_hp: 4, // start at 4 max is 6
 			hp: 1,
 		},
-		Inventory: [],
+		Inventory: [
+			{item: global.Items.batteries, quant: 5},
+			{item: global.Items.attruff_juice, quant: 6},
+			{item: global.Items.locator, quant: 20},
+			{item: global.Items.bread_crumbs, quant: 30}
+		],
 		Time: {
 			i_timestamp: 0,
 			minutes: 0,
@@ -363,13 +368,6 @@ function start_session() {
 	var save_val = scr_load_save(global.data.Time.i_timestamp);
 	global.Interface.Clock.start_time_session(save_val);
 	
-	//
-	array_push(global.data.Inventory, global.Items.attruff_juice);
-	array_push(global.data.Inventory, global.Items.ultra_battery);
-	array_push(global.data.Inventory, global.Items.invisibility_juice);
-	array_push(global.data.Inventory, global.Items.bomb);
-	//
-	
 	if (save_val == noone) {
 		global.Interface.Bots.init_random_bots();
 		scene_generic(oSceneIntro_2);
@@ -492,7 +490,13 @@ function deduct_cost(cost, shopAccumulate) {
 function return_lost_item() {
 	global.data.Cluster.lost_item = noone;
 		
-	var index = array_get_index(global.data.Inventory, global.Items.lost_item);
+	var index = inventory_has_item(global.Items.lost_item);
+	//var index = array_get_index(global.data.Inventory, global.Items.lost_item);
+	
+	if (index == -1) {
+		return;	
+	}
+	
 	array_delete(global.data.Inventory, index, 1);	
 }
 
@@ -512,7 +516,8 @@ function inventory_add_item(item, quantity) {
 	var index = inventory_has_item(item);
 	
 	if (index != -1) {
-		slot_inventory[index].quant += quantity;
+		//slot_inventory[index].quant += quantity;
+		global.data.Inventory[index].quant += quantity;
 		
 		return;
 	}
@@ -522,17 +527,20 @@ function inventory_add_item(item, quantity) {
 		quant: quantity
 	};
 	
-	array_push(slot_inventory, slot);
+	//array_push(slot_inventory, slot);
+	array_push(global.data.Inventory, slot);
 }
 
 function inventory_remove_item(slot_index) {
-	var slot = slot_inventory[slot_index];
+	//var slot = slot_inventory[slot_index];
+	var slot = global.data.Inventory[slot_index];
 	
 	//var check = script_execute(slot.item.use_script);
 	
 	//if (check) {
 		if (slot.quant < 2) {
-			array_delete(slot_inventory, slot_index, 1);
+			//array_delete(slot_inventory, slot_index, 1);
+			array_delete(global.data.Inventory, slot_index, 1);
 			
 			return true;
 		}
@@ -548,10 +556,12 @@ function inventory_remove_item(slot_index) {
 
 /// @desc: returns slot number if found, -1 if not found
 function inventory_has_item(item) {
-	var len = array_length(slot_inventory);
+	//var len = array_length(slot_inventory);
+	var len = array_length(global.data.Inventory);
 	
 	for (var i = 0; i < len; i ++) {
-		var slot = slot_inventory[i];
+		//var slot = slot_inventory[i];
+		var slot = global.data.Inventory[i];
 		
 		if (slot.item == item) {
 			return i;	

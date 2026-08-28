@@ -29,13 +29,15 @@ function scr_load_save(ts){
 		//return noone;	
 	}
 	for (var i = 0; i < i_len; i ++) {
-		var value = "item_" + string(i);
-		var file_item = ini_read_string(section, value, "");
+		section = "Item_" + string(i);
+		var file_item = ini_read_string(section, "name", "");
 		if (file_item == "") {
 			//return noone;	
 		}
 		var item_ref = scr_find_item(file_item);
-		array_push(global.data.Inventory, global.Items[$ item_ref]);
+		var file_item_quant = ini_read_real(section, "quant", 1);
+		//array_push(global.data.Inventory, global.Items[$ item_ref]);
+		global.Interface.Game.inventory_add_item(global.Items[$ item_ref], file_item_quant);
 	}
 		
 	// milestones

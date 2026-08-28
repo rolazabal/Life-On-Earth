@@ -2,7 +2,7 @@ if (c_box.len > 0) {
 	if (global.a_press) {
 		var index = c_box.cursor;
 		
-		var scr = oGame.slot_inventory[index].item.use_script;
+		var scr = global.data.Inventory[index].item.use_script;
 		
 		if (scr == noone) {
 			exit;	

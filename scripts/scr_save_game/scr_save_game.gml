@@ -13,13 +13,13 @@ function scr_save_game() {
 	for (var i = 0; i < s_len; i ++) {
 		switch(sections[i]) {
 			case "Inventory":
-				var i_len = array_length(oGame.slot_inventory);
+				var i_len = array_length(global.data.Inventory);
 				ini_write_real(sections[i], "item_no", i_len);
 				for (var j = 0; j < i_len; j ++) {
 					var section = "Item_" + string(j);
 					
-					ini_write_string(section, "name", oGame.slot_inventory[j].item.name);
-					ini_write_real(section, "quant", oGame.slot_inventory[j].quant);
+					ini_write_string(section, "name", global.data.Inventory[j].item.name);
+					ini_write_real(section, "quant", global.data.Inventory[j].quant);
 				}
 				break;
 			case "Milestones":

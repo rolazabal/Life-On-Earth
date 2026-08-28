@@ -13,7 +13,8 @@ switch(seq) {
 			
 			scr_play_sfx(sfxPickup);
 			
-			array_push(global.data.Inventory, global.Items.lost_item);
+			//array_push(global.data.Inventory, global.Items.lost_item);
+			global.Interface.Game.inventory_add_item(global.Items.lost_item, 1);
 			
 			oPlayer.activate();
 			

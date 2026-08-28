@@ -34,9 +34,10 @@ if (c_box.active) {
 		if (trans) {
 			global.Interface.Game.deduct_cost(selected_cost, (parent.object_index == oShopMenu));
 			
-			repeat (number) {
-				array_push(global.data.Inventory, selected_item);
-			}
+			//repeat (number) {
+				//array_push(global.data.Inventory, selected_item);
+			//}
+			global.Interface.Game.inventory_add_item(selected_item, number);
 			
 			scr_play_sfx(sfxPositive);
 			
