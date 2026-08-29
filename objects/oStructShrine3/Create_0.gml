@@ -1,18 +1,24 @@
 event_inherited();
 
-add_obj(32 * 3, 0, oPillar);
-add_obj(32 * 5, 0, oPillar);
-add_obj(32 * 2, 32 * 2, oPillar);
-add_obj(32 * 6, 32 * 2, oPillar);
-add_obj(0, 32 * 3, oPillar);
-add_obj(32 * 8, 32 * 3, oPillar);
-add_obj(32 * 4, 32 * 4, oChest);
-add_obj(0, 32 * 5, oPillar);
-add_obj(32 * 8, 32 * 5, oPillar);
-add_obj(32 * 2, 32 * 6, oPillar);
-add_obj(32 * 6, 32 * 6, oPillar);
-add_obj(32 * 3, 32 * 8, oPillar);
-add_obj(32 * 5, 32 * 8, oPillar);
+add_obj(96, 128, oWallHor);
+add_obj(96, 192, oPillar);
+add_obj(192, 96, oPillar);
+add_obj(192, 128, oWallHor);
+add_obj(256, 32, oPillar);
+add_obj(32, 32, oPillar);
+add_obj(256, 256, oPillar);
+add_obj(32, 256, oPillar);
+add_obj(160, 112, oChest);
+add_obj(288, 96, oPillar);
+add_obj(288, 192, oPillar);
+add_obj(192, 288, oPillar);
+add_obj(96, 288, oPillar);
+add_obj(0, 192, oPillar);
+add_obj(0, 96, oPillar);
+add_obj(192, 0, oPillar);
+add_obj(96, 0, oPillar);
+add_obj(192, 192, oPillar);
+
 
 set_chest();
 chest.add_loot(global.Items.batteries, .6);

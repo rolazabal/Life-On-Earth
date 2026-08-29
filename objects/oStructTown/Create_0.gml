@@ -34,7 +34,7 @@ add_obj(96, 256, oWallHor);
 add_obj(0, 256, oWallHor);
 add_obj(64, 304, oWallVer);
 add_obj(0, 304, oWallVer);
-add_obj(863, 16, oChest);
+add_obj(863, 16, oChestHp);
 add_obj(352, 112, oChest);
 add_obj(704, 0, oPillar);
 add_obj(800, 288, oPillar);

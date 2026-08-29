@@ -22,9 +22,7 @@ diag = noone;
 
 
 function initialize() {
-	array_push(global.data.Inventory, global.Items.batteries);
-	array_push(global.data.Inventory, global.Items.batteries);
-	array_push(global.data.Inventory, global.Items.batteries);
+	global.Interface.Game.inventory_add_item(global.Items.batteries, 3);
 	global.data.Progress.has_sword = true;
 	oPlayer.deactivate();
 	diag = scr_dialogue(text1, false);

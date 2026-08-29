@@ -13,8 +13,8 @@
     "path":"folders/Objects/Desert/Stateful Objects.yy",
   },
   "parentObjectId":{
-    "name":"oStructStateParent",
-    "path":"objects/oStructStateParent/oStructStateParent.yy",
+    "name":"oChest",
+    "path":"objects/oChest/oChest.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

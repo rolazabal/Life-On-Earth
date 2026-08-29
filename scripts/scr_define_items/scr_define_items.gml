@@ -43,7 +43,7 @@ function scr_define_items(){
 			use_script: scr_use_attract_juice
 		},
 		bomb: {
-			name: "bomb",
+			name: "sonic bomb",
 			cost: {metal: 50},
 			description: "Clears the resources on-screen. {g[desert use only]",
 			use_script: scr_use_bomb
@@ -75,7 +75,7 @@ function scr_define_items(){
 		locator: {
 			name: "treasure locator",
 			cost: {metal: 100},
-			description: "debug",
+			description: "Locate treasures with this item. {g[desert use only]",
 			use_script: scr_use_locator
 		},
 	};

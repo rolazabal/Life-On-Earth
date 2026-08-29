@@ -17,7 +17,8 @@ function init_globals() {
 		},
 		Inventory: [
 			{item: global.Items.batteries, quant: 5},
-			{item: global.Items.attruff_juice, quant: 6},
+			{item: global.Items.attruff_juice, quant: 20},
+			{item: global.Items.bomb, quant: 20},
 			{item: global.Items.locator, quant: 20},
 			{item: global.Items.bread_crumbs, quant: 30}
 		],
@@ -31,6 +32,7 @@ function init_globals() {
 			sfx: true,
 			fullscr: true,
 			lang_eng: true,
+			completed: false,
 		},
 		Resources: {
 			rock: 4000,
@@ -63,7 +65,7 @@ function init_globals() {
 			lost_item: noone,
 			house_open: false
 		},
-		DayQueue: ds_list_create(),//ds_priority_create(),
+		DayQueue: ds_list_create(),
 		Milestones: ds_priority_create(),
 		Shop: {
 			accumulation: 0,

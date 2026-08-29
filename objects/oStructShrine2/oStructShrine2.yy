@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sStructShrine2",
-    "path":"sprites/sStructShrine2/sStructShrine2.yy",
+    "name":"sStructShrine1",
+    "path":"sprites/sStructShrine1/sStructShrine1.yy",
   },
   "spriteMaskId":null,
   "visible":false,

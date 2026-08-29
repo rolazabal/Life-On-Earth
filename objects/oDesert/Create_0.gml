@@ -45,10 +45,12 @@ struct_range = [.4, .5];
 
 // structures
 base_structures = [
-	{index: oStructShrine1, weight: 1, singleton: false, safe: false},// 4 pillar enemy
-	{index: oStructShrine2, weight: 1, singleton: false, safe: false},// 2 chest
-	{index: oStructShrine3, weight: 6, singleton: false, safe: false}, //1 chest
-	{index: oStructShrine4, weight: 10, singleton: false, safe: true}, // 4 pillar
+	{index: oStructShrine1, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine2, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine3, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine4, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine5, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine6, weight: 1, singleton: false, safe: false},
 	{index: oStructOasis1, weight: 1, singleton: false, safe: true},
 	{index: oStructOasis2, weight: 3, singleton: false, safe: true},
 ];
