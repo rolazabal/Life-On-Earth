@@ -3,6 +3,8 @@ function init_globals() {
 	
 	global.debug = true;
 	
+	global.week_day = 0;
+	
 	// define structs
 	scr_define_bots();
 	scr_define_panels();

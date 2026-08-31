@@ -365,6 +365,7 @@
     {"id":{"name":"sHpBar","path":"sprites/sHpBar/sHpBar.yy",},},
     {"id":{"name":"sHQ","path":"sprites/sHQ/sHQ.yy",},},
     {"id":{"name":"sImpact","path":"sprites/sImpact/sImpact.yy",},},
+    {"id":{"name":"sIndoorsTile_1","path":"sprites/sIndoorsTile_1/sIndoorsTile_1.yy",},},
     {"id":{"name":"sIndoorsTile","path":"sprites/sIndoorsTile/sIndoorsTile.yy",},},
     {"id":{"name":"sLamp","path":"sprites/sLamp/sLamp.yy",},},
     {"id":{"name":"sLinn","path":"sprites/sLinn/sLinn.yy",},},

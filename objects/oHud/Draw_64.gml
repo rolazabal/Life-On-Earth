@@ -11,10 +11,14 @@ var clock = global.Interface.Clock;
 draw_set_color(c_white);
 draw_set_font(fText);
 
-var clock_string = "";// clock.d_hour + ":" + clock.d_min + " " + clock.d_days[global.week_day] + ", Day " + string(global.data.Time.days_passed);
-draw_text(0, y1, clock_string);
+draw_set_halign(fa_right);
 
-var clock_width = string_length(clock_string) * 10;
+var clock_string = "Day " + string(global.data.Time.days_passed) + ", " + clock.d_days[global.week_day] + " " + clock.d_hour + ":" + clock.d_min;
+draw_text(global.gWidth, y1, clock_string);
+
+draw_set_halign(fa_left);
+
+//var clock_width = string_length(clock_string);
 
 switch(state) {
 	case States.Normal:
@@ -23,14 +27,14 @@ switch(state) {
 			draw_set_color(health_color);		
 		}
 		
-		draw_text(clock_width, y1, hp_string);
+		draw_text(0, y1, hp_string);
 		
 		for (var i = 0; i < global.data.Player.max_hp; i ++) {
 			var img = 0;
 			if (global.data.Player.hp <= i) {
 				img = 1;
 			}
-			draw_sprite(sHpBar, img, clock_width + hp_string_width + hp_bar_width * i, y1);
+			draw_sprite(sHpBar, img, hp_string_width + hp_bar_width * i, y1);
 		}
 		
 		if (global.active_effect == noone) {
@@ -43,10 +47,10 @@ switch(state) {
 		var effect_string = effect_time_string((global.active_effect.paused) ? global.active_effect.store : oGame.alarm[0]);
 		var e_width = string_width(effect_string);
 		
-		draw_text(global.gWidth - height - e_width, y1, effect_string);
+		draw_text(hp_string_width + hp_bar_width * global.data.Player.max_hp + height, y1, effect_string);
 		
 		if (global.active_effect != noone) {
-			draw_sprite(sEffects, global.active_effect.img, global.gWidth - height, y1);
+			draw_sprite(sEffects, global.active_effect.img, hp_string_width + hp_bar_width * global.data.Player.max_hp, y1);
 		}
 		break;
 	case States.Tip:

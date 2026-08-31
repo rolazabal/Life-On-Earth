@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"sIndoorsTile",
   "bboxMode":0,
-  "bbox_bottom":63,
+  "bbox_bottom":95,
   "bbox_left":0,
   "bbox_right":63,
   "bbox_top":0,
@@ -16,7 +16,7 @@
   ],
   "gridX":0,
   "gridY":0,
-  "height":64,
+  "height":96,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"cea9b699-a3f7-4069-bdc4-3997d23a9684","blendMode":0,"displayName":"default","isLocked":false,"name":"cea9b699-a3f7-4069-bdc4-3997d23a9684","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},

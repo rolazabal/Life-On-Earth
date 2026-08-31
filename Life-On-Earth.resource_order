@@ -308,6 +308,7 @@
     {"name":"sHpBar","order":3,"path":"sprites/sHpBar/sHpBar.yy",},
     {"name":"sHQ","order":2,"path":"sprites/sHQ/sHQ.yy",},
     {"name":"sImpact","order":6,"path":"sprites/sImpact/sImpact.yy",},
+    {"name":"sIndoorsTile_1","order":5,"path":"sprites/sIndoorsTile_1/sIndoorsTile_1.yy",},
     {"name":"sIndoorsTile","order":1,"path":"sprites/sIndoorsTile/sIndoorsTile.yy",},
     {"name":"sLamp","order":13,"path":"sprites/sLamp/sLamp.yy",},
     {"name":"sLinn","order":5,"path":"sprites/sLinn/sLinn.yy",},
