@@ -9,8 +9,8 @@
   "name":"oOasis2",
   "overriddenProperties":[],
   "parent":{
-    "name":"Desert",
-    "path":"folders/Objects/Desert.yy",
+    "name":"Objects",
+    "path":"folders/Objects/Desert/Objects.yy",
   },
   "parentObjectId":null,
   "persistent":false,

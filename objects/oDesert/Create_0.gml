@@ -51,6 +51,7 @@ base_structures = [
 	{index: oStructShrine4, weight: 1, singleton: false, safe: false},
 	{index: oStructShrine5, weight: 1, singleton: false, safe: false},
 	{index: oStructShrine6, weight: 1, singleton: false, safe: false},
+	{index: oStructOil, weight: 1, singleton: false, safe: false},
 	{index: oStructOasis1, weight: 1, singleton: false, safe: true},
 	{index: oStructOasis2, weight: 3, singleton: false, safe: true},
 ];
@@ -58,13 +59,16 @@ b_len = array_length(base_structures);
 
 other_structures = [
 	{index: oStructTown, weight: 20, singleton: true, safe: false},
-	{index: oStructFarm1, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm1, weight: 1, singleton: true, safe: false},
 	{index: oStructHold1, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm2, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm2, weight: 1, singleton: true, safe: false},
 	{index: oStructHold2, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm3, weight: 1, singleton: true, safe: true},
+	{index: oStructFarm3, weight: 1, singleton: true, safe: false},
 	{index: oStructHold3, weight: 1, singleton: true, safe: true},
-	{index: oStructNomad, weight: 1, singleton: false, safe: true},
+	{index: oStructPost1, weight: 1, singleton: false, safe: true},
+	{index: oStructPost2, weight: 1, singleton: false, safe: true},
+	{index: oStructPost3, weight: 1, singleton: false, safe: true},
+	{index: oStructNomad, weight: 1, singleton: true, safe: true},
 ];
 o_len = array_length(other_structures);
 
@@ -92,6 +96,8 @@ function clear() {
 	struct_state = [];
 }
 
+NOMAD_THRES = 14;
+
 function process_structures() {
 	// this decides which other structures to add to the pool of possible structures for gen
 	// add base structures
@@ -100,40 +106,58 @@ function process_structures() {
 		array_push(struct_dict, i);
 	}
 	
-	array_push(struct_dict, b_len + 7);
-	// conditionally add treasure structures... very confusing
+	// conditionally add other structures... very confusing
 	var prog = global.data.Progress;
 	var _spawn = array_create(o_len, false);
+	
 	_spawn[0] = true;
-	if (prog.unlock1) {
+	
+	if (prog.unlock1 || debug_states[0]) {
 			_spawn[0] = false;
 			_spawn[1] = true;
 	}
-	if (prog.unlock2) {
+	
+	if (prog.unlock2 || debug_states[1]) {
 		_spawn[1] = false;
 		_spawn[2] = true;
 		_spawn[3] = true;
 	}
-	if (prog.unlock3) {
+	
+	if (prog.unlock3 || debug_states[2]) {
 		_spawn[2] = false;
 	}
-	if (prog.unlock4) {
+	
+	if (prog.unlock4 || debug_states[3]) {
 		_spawn[3] = false;
-		if (prog.unlock3) {
+		if (prog.unlock3 || debug_states[2]) {
 			_spawn[4] = true;
 			_spawn[5] = true;
+			// posts
+			_spawn[7] = true;
+			_spawn[8] = true;
 		}
 	}
-	if (prog.unlock5) {
+	
+	if (prog.unlock5 || debug_states[4]) {
 		_spawn[4] = false;
 		_spawn[6] = true;
+		// posts
+		_spawn[9] = true;
 	}
-	if (prog.unlock6) {
+	
+	if (prog.unlock6 || debug_states[5]) {
 		_spawn[5] = false;	
 	}
-	if (prog.unlock7) {
+	
+	if (prog.unlock7 || debug_states[6]) {
 		_spawn[6] = false;	
 	}
+	
+	// check if nomad structure can spawn
+	if (global.data.Time.days_passed >= NOMAD_THRES) {
+		_spawn[10] = true;
+	}
+	
 	for (var i = 0; i < o_len; i ++) {
 		if (_spawn[i]) {
 			array_push(struct_dict, b_len + i);
@@ -376,3 +400,7 @@ function load() {
 	
 	ini_close();
 }
+
+DEBUG_NUMBER = 7;
+spawn_player = false;
+debug_states = array_create(DEBUG_NUMBER, false);

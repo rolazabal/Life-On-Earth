@@ -9,8 +9,8 @@
   "name":"oWell",
   "overriddenProperties":[],
   "parent":{
-    "name":"Desert",
-    "path":"folders/Objects/Desert.yy",
+    "name":"Objects",
+    "path":"folders/Objects/Desert/Objects.yy",
   },
   "parentObjectId":{
     "name":"oCollisionBox",

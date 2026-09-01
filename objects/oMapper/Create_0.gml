@@ -5,7 +5,7 @@ global.Interface.Camera.set_shader(false);
 global.data.Player.hp = global.data.Player.max_hp;
 global.Interface.Hud = instance_create_layer(0, 0, "Persistent", oHud);
 
-exclude = [oGame, oCamera, oCollisionBox, oPlayer, oHud, oBots, oDesert, oClock, oMapper, oSolarPanelFeet];
+exclude = [oGame, oCamera, oCollisionBox, oPlayer, oHud, oBots, oDesert, oClock, oMapper, oSolarPanelFeet, oSentry];
 
 function map() {
 	var text = "size: " + string(room_width) + "x" + string(room_height) + "\n\nevent_inherited();\n\n";
