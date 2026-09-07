@@ -1,10 +1,7 @@
-if (sync && !os_is_paused()) {
-	show_debug_message("sync triggered");
-	sync_clock();
-	
-	sync = false;
-}
+var _dlt = delta_time / game_get_speed(gamespeed_microseconds);
+var DELTA_SYNC_THRES = 3;
 
-if (os_is_paused()) {
-	sync = true;	
+
+if (_dlt > DELTA_SYNC_THRES) {
+	show_debug_message("SYNC");	
 }
