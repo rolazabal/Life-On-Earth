@@ -3,7 +3,7 @@ reg_font = fText;
 
 credits = [
 	{
-		heading: "Concept, Art, Music,\nProgramming",
+		heading: "Concept, Illustrations, Music,\nProgramming",
 		names: [
 			"Ricardo Olazabal"
 		]
@@ -29,6 +29,7 @@ credits = [
 			"Hanna",
 			"Katelyn",
 			"Knox",
+			"Jaime",
 			"Jeffrey",
 			"Jalen",
 			"Rey",

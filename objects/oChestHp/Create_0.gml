@@ -12,7 +12,7 @@ function open() {
 	global.data.Player.max_hp ++;
 	
 	// chest cutscene
-	scene_dialogue([["Inside was an energy bar!"]], noone);
+	scene_dialogue([["Inside was an energy bar!", 2, 0]], noone);
 }
 
 function default_state() {

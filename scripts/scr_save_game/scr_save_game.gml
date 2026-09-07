@@ -5,7 +5,7 @@ function scr_save_game() {
 	
 	ini_open(SAVE_FILE);
 	
-	ini_write_real("Time", "f_timestamp", date_current_datetime());
+	ini_write_real("Time", "save_ts", date_current_datetime());
 	
 	var sections = struct_get_names(global.data);
 	var s_len = array_length(sections);

@@ -25,6 +25,8 @@ function init_globals() {
 			{item: global.Items.bread_crumbs, quant: 30}
 		],
 		Time: {
+			initial_ts: 0,
+			session_ts: 0,
 			i_timestamp: 0,
 			minutes: 0,
 			days_passed: 0,
@@ -361,25 +363,28 @@ function upgrade_solar_panel(index) {
 	ds_priority_add(global.data.Milestones, milestone, global.data.Time.days_passed + 1);
 }
 
-awkward_ending_cap = 90;
+AWKWARD_ENDING_THRES = 90;
 
 function start_session() {
-	global.data.Time.i_timestamp = date_current_datetime();
+	global.data.Time.session_ts = date_current_datetime();
 	// create clock dependent interfaces
 	global.Interface.Hud = instance_create_layer(0, 0, "Persistent", oHud);
 	global.Interface.Bots =  instance_create_layer(0, 0, "Persistent", oBots);
 	// load save
 	var save_val = scr_load_save(global.data.Time.i_timestamp);
+	
 	global.Interface.Clock.start_time_session(save_val);
 	
 	if (save_val == noone) {
+		global.data.Time.initial_ts = global.data.Time.session_ts;
+		
 		global.Interface.Bots.init_random_bots();
+		
 		scene_generic(oSceneIntro_2);
-	} else if (awkward_ending_cap < save_val[0]) {
+	} else if (AWKWARD_ENDING_THRES < save_val[0]) {
 		scene_generic(oSceneAwkwardEnding);
 	} else {
-		// lock in
-		scr_save_game();
+		scr_save_game(); // lock in rolls to prevent soft reset exploits
 		
 		scene_generic(oSceneContinue);
 	}

@@ -88,7 +88,7 @@ function process_events() {
 
 function start_time_session(save_val) {
 	// current time values
-	var ts = global.data.Time.i_timestamp;
+	var ts = global.data.Time.session_ts;
 	global.week_day = date_get_weekday(ts);
 	global.data.Time.minutes = get_ts_minutes(ts);
 	update_time_display();
@@ -181,6 +181,47 @@ function update_listeners(isNewDay) {
 function add_listener(obj_index) {
 	array_push(listeners, obj_index);
 	listen_len ++;
+}
+
+function sync_clock() {
+	var current_ts = date_current_datetime();
+	
+	var days_passed = date_day_span(date_date_of(global.data.Time.initial_ts), date_date_of(current_ts));
+	
+	var diff = days_passed - global.data.Time.days_passed;
+	
+		for (i = 0; i < diff; i ++) {
+			if (i == 0) {
+				var minute_diff = day_mins - global.data.Time.minutes;
+				process_energy(minute_diff);
+				
+				// set time and process events
+				global.data.Time.minutes = day_mins;
+				
+				process_events();
+				continue;
+			}
+			global.data.Time.days_passed ++;
+			global.Interface.Bots.death();
+			init_day(true);
+			process_energy(day_mins);
+		}
+		
+		if (diff != 0) {
+			init_day(false);
+		}
+		
+		// set time and process energy and events
+		global.week_day = date_get_weekday(current_ts);
+		global.data.Time.minutes = get_ts_minutes(current_ts);
+		
+		process_events();
+
+		// update time display
+		update_time_display();
+		
+		var stepsecond_offset = date_get_second(current_ts) * 60; // seconds into current minute in steps
+		alarm[0] = minute_steps - stepsecond_offset;
 }
 
 add_listener(oSolarPanel);

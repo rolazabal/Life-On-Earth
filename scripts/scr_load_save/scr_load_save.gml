@@ -139,11 +139,15 @@ function scr_load_save(ts){
 	//global.data.Shop.house_open = file_house_open;
 		
 	// load time values
-	global.data.Time.days_passed = ini_read_real("Time", "days_passed", -1);
+	section = "Time"
+	//global.data.Time.days_passed = ini_read_real(section, "days_passed", -1);
+	var initial_ts = ini_read_real(section, "initial_ts", 0);
+	global.data.Time.initial_ts = initial_ts;
+	
 	// check if user saved properly
 	var past_ts = -1;
-	var file_i_ts = ini_read_real("Time", "i_timestamp", -1);
-	var file_f_ts = ini_read_real("Time", "f_timestamp", -1);
+	var file_i_ts = ini_read_real(section, "load_ts", -1);
+	var file_f_ts = ini_read_real(section, "save_ts", -1);
 	if (file_i_ts >= file_f_ts) {
 		// user did not save, use initial as reference
 		show_debug_message("no save");
@@ -253,11 +257,20 @@ function scr_load_save(ts){
 		var value = ini_read_real(section, names[i], 0);
 		global.data.Progress[$ names[i]] = value;
 	}
-		
-	//global.data.Time.days_passed += date_diff;
-	// overwrite initial timestamp
-	ini_write_real("Time", "i_timestamp", ts);
+	
+	// write load timestamp
+	ini_write_real("Time", "load_ts", ts);
+	
+	// calculate days passed
+	var days_passed = date_day_span(date_date_of(initial_ts), date_date_of(file_f_ts)); // from initial to creation of save
+	global.data.Time.days_passed = days_passed;
+	
+	
 	var file_minutes = ini_read_real("Time", "minutes", -1);
+	var test_minutes = date_get_hour(file_f_ts) * 60 + date_get_minute(file_f_ts);
+	
+	show_debug_message(string(file_minutes) + " == " + string(test_minutes));
+	
 	ini_close();
 		
 	// desert

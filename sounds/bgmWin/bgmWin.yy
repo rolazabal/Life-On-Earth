@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":25.430454,
+  "duration":74.747894,
   "exportDir":"",
   "name":"bgmWin",
   "parent":{
