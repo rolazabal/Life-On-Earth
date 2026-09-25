@@ -9,10 +9,8 @@ skipp.dir = global.Directions.S;
 */
 
 if (room == rDesert) {
-	x = START_DESERT_X;
-	y = START_DESERT_Y;
-	
-	//camera.disable_culling();
+	global.Interface.Camera.x = START_DESERT_X;
+	global.Interface.Camera.y = START_DESERT_Y;
 	
 	fade_in(fade_steps);
 	
@@ -20,16 +18,28 @@ if (room == rDesert) {
 	
 	seq ++;
 } else if (room == rTown) {
-	player = instance_create_layer(128, 128, "Instances", oPlayer);
+	player = instance_create_layer(START_TOWN_X, START_TOWN_Y, "Instances", oPlayer);
 	
 	player.anim_state = player.AnimStates.HURT;
 	
-	camera.set_target(oPlayer);
+	camera.set_target(player);
 	camera.find_target();
 	
-	fade_in(fade_steps);
+	overlays[0].alpha = 0;
+	overlays[1].alpha = 0;
+	overlays[2].alpha = 0;
 	
-	global.Interface.Hud.pull();
+	fade_in(0);
+	
+	//global.Interface.Hud.pull();
+	alarm[C_ALARM] = WAIT_STEPS;
+	
+	seq ++;
+} else {
+	player = instance_create_layer(START_HQ_X, START_HQ_Y, "Instances", oPlayer);
+	
+	camera.set_target(player);
+	camera.find_target();
 	
 	seq ++;
 }

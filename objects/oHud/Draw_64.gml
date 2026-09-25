@@ -14,7 +14,7 @@ draw_set_font(fText);
 draw_set_halign(fa_right);
 
 var clock_string = "Day " + string(global.data.Time.days_passed) + ", " + clock.d_days[global.week_day] + " " + clock.d_hour + ":" + clock.d_min;
-draw_text(global.gWidth, y1, clock_string);
+draw_text(global.GUI_WIDTH, y1, clock_string);
 
 draw_set_halign(fa_left);
 
@@ -54,5 +54,6 @@ switch(state) {
 		}
 		break;
 	case States.Tip:
-		draw_text(clock_width, y1, text);
+		draw_text(0, y1, text);
+		break;
 }

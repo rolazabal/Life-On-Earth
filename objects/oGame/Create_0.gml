@@ -159,8 +159,11 @@ function init_globals() {
 	scr_read_settings();
 	
 	// set by camera object create
-	global.gWidth = 0;
-	global.gHeight = 0;
+	global.GUI_WIDTH = 356 * 2;
+	global.GUI_HEIGHT = 256 * 2;
+	
+	global.gWidth = global.GUI_WIDTH;
+	global.gHeight = global.GUI_HEIGHT;
 	global.Interface.Camera = instance_create_layer(0, 0, "Persistent", oCamera);
 	
 	// textbox

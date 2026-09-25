@@ -3,7 +3,7 @@ event_inherited();
 
 priority = PRIORITY.HIGH;
 
-fade_steps = 60;
+fade_steps = 120;
 
 diag = noone;
 
@@ -23,18 +23,22 @@ function initialize() {
 }
 */
 
-START_DESERT_X = 12400;
+START_DESERT_X = 4000;
 START_DESERT_Y = 4000; // +- random
-START_TOWN_X = 0;
-START_TOWN_Y = 0;
+START_TOWN_X = 368;
+START_TOWN_Y = 1008;
+START_HQ_X = 128;
+START_HQ_Y = 64;
 
 
 C_ALARM = 2;
-WAIT_STEPS = 120;
+WAIT_STEPS = 180;
+FLASH_STEPS = 15;
+FLASH_SFX = sfxFlash;
 
-X_SPEED = -20;
-Y_SPEED = -12;
-SCROLL_STEPS = 240;
+X_SPEED = -3;
+Y_SPEED = -1;
+SCROLL_STEPS = 260;
 
 camera = global.Interface.Camera;
 
@@ -44,6 +48,11 @@ function initialize() {
 	// screen black
 	global.Interface.Hud.hide();
 	fade_out(0);
+	
+	//fade menu music
+	if (global.bgm_radio != noone) {
+		audio_sound_gain(global.bgm_radio, 0, 1000);	
+	}
 	
 	// wait
 	alarm[C_ALARM] = WAIT_STEPS;

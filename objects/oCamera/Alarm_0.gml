@@ -1,1 +1,1 @@
-update_window_dimensions();
+//update_window_dimensions();

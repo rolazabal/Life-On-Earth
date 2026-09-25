@@ -17,8 +17,8 @@
     {"$GMSpriteFrame":"v1","%Name":"fc60a83c-8b25-4825-a603-4867ea682fa3","name":"fc60a83c-8b25-4825-a603-4867ea682fa3","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"46e3c8a2-706c-4e6b-b13e-1a0f5693b54f","name":"46e3c8a2-706c-4e6b-b13e-1a0f5693b54f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"1b242e34-09a9-4c51-9815-2d43ada8da97","name":"1b242e34-09a9-4c51-9815-2d43ada8da97","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"b8cc4b62-9acc-4bbc-876e-ee182f3042dd","name":"b8cc4b62-9acc-4bbc-876e-ee182f3042dd","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"a5c8ab7e-26bb-43f1-b2b3-2a7c6da9fc58","name":"a5c8ab7e-26bb-43f1-b2b3-2a7c6da9fc58","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"b8cc4b62-9acc-4bbc-876e-ee182f3042dd","name":"b8cc4b62-9acc-4bbc-876e-ee182f3042dd","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":32,
   "gridY":32,
@@ -90,11 +90,11 @@
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"1b242e34-09a9-4c51-9815-2d43ada8da97","path":"sprites/sDrillAttack/sDrillAttack.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"10a52445-6688-4cd6-b7dd-e6d6fd28bcd8","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"b8cc4b62-9acc-4bbc-876e-ee182f3042dd","path":"sprites/sDrillAttack/sDrillAttack.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"31e7ca56-4183-4cf5-844f-85b48366ca0c","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"a5c8ab7e-26bb-43f1-b2b3-2a7c6da9fc58","path":"sprites/sDrillAttack/sDrillAttack.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"fa42d61b-c4c7-4290-974f-6c970e139edb","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+              },"Disabled":false,"id":"fa42d61b-c4c7-4290-974f-6c970e139edb","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"b8cc4b62-9acc-4bbc-876e-ee182f3042dd","path":"sprites/sDrillAttack/sDrillAttack.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"31e7ca56-4183-4cf5-844f-85b48366ca0c","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

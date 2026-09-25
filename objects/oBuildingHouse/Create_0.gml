@@ -1,8 +1,11 @@
-warp_x = 32;
-warp_y = 32;
+WARP_X = 32;
+WARP_Y = 32;
+LEVELS = [100, 1000];
+LEVEL_NO = 2;
+TARGET_ROOMS = [rHouse1, rHouse2, rHouse3];
 
-warp = instance_create_layer(x + warp_x, y + warp_y, "Instances", oDoor);
-warp.target_room = rHouse;
+warp = instance_create_layer(x + WARP_X, y + WARP_Y, "Instances", oDoor);
+warp.target_room = rHouse1;
 warp.target_x = 240;
 warp.target_y = 256;
 warp.target_dir = global.Directions.N;
@@ -10,23 +13,23 @@ warp.target_dir = global.Directions.N;
 global.Interface.Clock.add_listener(object_index);
 
 level = 0;
-levels = [500, 1000, 5000, 100000];
 
 function clock_update() {
 	warp.locked = !global.data.Cluster.house_open;
 }
 
 function update_appearance() {
-	var len = array_length(levels);
-	
 	var i = 0;
-	while (i < len) {
-		if (global.data.Shop.accumulation < levels[i]) {
+	
+	while (i < LEVEL_NO) {
+		if (global.data.Shop.accumulation < LEVELS[i]) {
 			break;	
 		}
 		
 		i ++;
 	}
+	
+	warp.target_room = TARGET_ROOMS[i];
 	
 	level = i;
 }

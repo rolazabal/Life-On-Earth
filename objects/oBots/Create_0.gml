@@ -393,12 +393,14 @@ fisher_dialogue = [
 	[["I think the fishing tournament should start^ way earlier than 8!^ Some of us are 24^ hour^ fishers??", 2, 1]],
 ];
 
+/*
 lore_dialogue = [
 	[["Lore 1", 2, 0]],
 	[["Lore 2", 2, 0]],
 	[["Lore 3", 2, 0]],
 	[["Lore 4", 2, 0]],
 ];
+*/
 
 name_dialogue = [
 	[["No one suspected % to win.^ That's me,^ I am %.", 2, 2]],
@@ -426,12 +428,14 @@ function get_dialogue(name) {
 	
 	// if name and reserve, 50 / 50
 	
+	/*
 	var days_since_lore = global.data.Time.days_passed - global.data.Progress.last_lore_day;
 	
 	if (morale > 2 && days_since_lore > 0 && random_range(0, 1) <= .05) {
 		update_lore_text(days_since_lore);
 		return lore_dialogue[global.data.Progress.lore_text];
 	}
+	*/
 	
 	var buckets = [2/3, 1/6, 1/6];
 	
@@ -484,10 +488,13 @@ function get_dialogue(name) {
 	}
 }
 
+/*
 lore_decrement_span = 7;
 lore_increment_span = 5;
+*/
 
 function update_lore_text(delta) {
+	/*
 	// set last lore day, determine whether we increment or decrement lore
 	global.data.Progress.last_lore_day = global.data.Time.days_passed;
 	
@@ -500,7 +507,7 @@ function update_lore_text(delta) {
 	}
 	
 	global.data.Progress.lore_text = clamp(global.data.Progress.lore_text, 0, array_length(lore_dialogue) - 1);
-	
+	*/
 	return;
 }
 

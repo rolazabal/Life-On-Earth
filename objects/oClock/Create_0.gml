@@ -20,8 +20,7 @@ minute_steps = 60 * 60; // minute length in steps
 day_mins = 24 * 60; // day length in minutes
 week_days = array_length(d_days);
 
-pause_flag = false;
-sync_flag = false;
+session_started = false;
 
 function update_time_display() {
 	temp = global.data.Time.minutes % 60;
@@ -88,6 +87,8 @@ function process_events() {
 }
 
 function start_time_session(save_val) {
+	session_started = true;
+	
 	// current time values
 	var ts = global.data.Time.session_ts;
 	global.week_day = date_get_weekday(ts);
@@ -185,6 +186,10 @@ function add_listener(obj_index) {
 }
 
 function sync_clock() {
+	if (!session_started) {
+		return;	
+	}
+	
 	var current_ts = date_current_datetime();
 	
 	var days_passed = date_day_span(date_date_of(global.data.Time.initial_ts), date_date_of(current_ts));

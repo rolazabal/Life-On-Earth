@@ -1,33 +1,30 @@
-camera = view_camera[0];
-var view_w = camera_get_view_width(camera);
-var view_h = camera_get_view_height(camera);
-display_set_gui_size(view_w, view_h);
-global.gWidth = display_get_gui_width();
-global.gHeight = display_get_gui_height();
-//surface_resize(application_surface, view_w, view_h);
+var camera = view_camera[0];
+global.GUI_HEIGHT = camera_get_view_height(camera);
+global.GUI_WIDTH = camera_get_view_width(camera);
+
+// purge gHeight and gWidth
+global.gHeight = global.GUI_HEIGHT;
+global.gWidth = global.GUI_WIDTH;
+
+WINDOW_HEIGHT = global.GUI_HEIGHT * 2;
+WINDOW_WIDTH = global.GUI_WIDTH * 2;
+DISPLAY_HEIGHT = display_get_height();
+DISPLAY_WIDTH = display_get_width();
+CULL_MARGIN = 128;
+CULL_WIDTH = global.GUI_WIDTH + CULL_MARGIN * 2;
+CULL_HEIGHT = global.GUI_HEIGHT + CULL_MARGIN * 2;
+PICTURE_RATIO = global.GUI_WIDTH / global.GUI_HEIGHT;
+LERP_AMT = 0.25;
+FS_TOGGLE_DELAY = 10;
 
 target_inst = noone;
-
-margin = 128;
-c_w = view_w + margin * 2;
-c_h = view_h + margin * 2;
+x_off = 0;
+y_off = 0;
 
 render_queue = ds_priority_create();
 
 culling = true;
 outside = false;
-
-x_off = 0;
-y_off = 0;
-
-wHeight = 0;
-wWidth = 0;
-wRatio = view_w / view_h;
-
-dHeight = display_get_height();
-dWidth = display_get_width();
-
-update_window_dimensions();
 
 function set_shader(_bool) {
 	outside = _bool;
@@ -46,13 +43,17 @@ function enable_culling() {
 
 function set_target(inst) {
 	target_inst = inst;
+	
 	if (!instance_exists(inst)) {
 		return;	
 	}
+	
 	var sprite = inst.sprite_index;
+	
 	if (sprite == -1) {
 		return;	
 	}
+	
 	x_off = sprite_get_width(sprite) / 2;
 	y_off = sprite_get_height(sprite) / 2;
 }
@@ -61,26 +62,19 @@ function find_target() {
 	if (!instance_exists(target_inst)) {
 		return;	
 	}
+	
 	x = target_inst.x + x_off;
 	y = target_inst.y + y_off;
 }
-
-adv = 0.25;
 
 function update_pos() {
 	if (!instance_exists(target_inst)) {
 		return;	
 	}
-	x = lerp(x, target_inst.x + x_off, adv);
-	y = lerp(y, target_inst.y + y_off, adv);
+	
+	x = lerp(x, target_inst.x + x_off, LERP_AMT);
+	y = lerp(y, target_inst.y + y_off, LERP_AMT);
 }
-
-function update_window_dimensions() {
-	wHeight = window_get_height();
-	wWidth = window_get_width();	
-}
-
-fullscreen_toggle_delay = 10; // 
 
 function toggle_fullscreen() {
 	if (alarm[0] > -1) {
@@ -90,9 +84,21 @@ function toggle_fullscreen() {
 	var val = window_get_fullscreen();
 	window_set_fullscreen(!val);
 	global.data.Settings.fullscr = !val;
+	
 	scr_write_settings();
-	alarm[0] = fullscreen_toggle_delay;	
+	
+	alarm[0] = FS_TOGGLE_DELAY;	
+	
+	if (val) {
+		window_set_size(WINDOW_WIDTH, WINDOW_HEIGHT);	
+	}
 }
+
+// set gui size
+display_set_gui_size(global.GUI_WIDTH, global.GUI_HEIGHT);
+
+// set window size
+window_set_size(WINDOW_WIDTH, WINDOW_HEIGHT);
 
 // check if game started in fullscreen
 if (global.data.Settings.fullscr && !window_get_fullscreen()) {
