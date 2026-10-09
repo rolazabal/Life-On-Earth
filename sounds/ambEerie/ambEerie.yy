@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"ambEerie.ogg",
-  "volume":0.35,
+  "volume":0.6,
 }

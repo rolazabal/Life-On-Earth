@@ -225,14 +225,14 @@ function load() {
 		var move_in = [];
 		var check = false;
 		for (var j = 0; j < bot_no; j ++) {
-			var name = ini_read_real(section, "bot_" + string(j), "");
+			var name = ini_read_string(section, "bot_" + string(j), "");
 			if (name == "") {
 				continue;	
 			}
 			check = true;
-			array_push(selected, name);
+			array_push(move_in, name);
 			// register this bot as seen
-			var _bot =  global.Bots[$ selected[i]];
+			var _bot =  global.Bots[$ move_in[i]];
 			_bot.seen = true;
 		}
 		if (!check) {
@@ -322,6 +322,7 @@ function new_lost_item(bot) {
 
 global.Interface.Clock.add_listener(object_index);
 
+// DIAG_MORALE
 morale_dialogue = [
 	[ // dire
 		[["You REALLY shouldn't bother people like this.", 2, 1]],
@@ -366,6 +367,7 @@ morale_dialogue = [
 	]
 ];
 
+// DIAG_TIME
 time_dialogue = [
 	[ // dawn
 		[["They say the early job gets the RAM.", 2, 2]],
@@ -386,6 +388,7 @@ time_dialogue = [
 	],
 ];
 
+// DIAG_FISHER
 fisher_dialogue = [
 	[["I am a fisher-bot!", 2, 0]],
 	[["Hey,^ see you this Sunday at the lagoon!^ That's when we fisher-bots host our fishing tournament.", 2, 2]],
@@ -401,15 +404,17 @@ lore_dialogue = [
 	[["Lore 4", 2, 0]],
 ];
 */
-
+// DIAG_NAME
 name_dialogue = [
 	[["No one suspected % to win.^ That's me,^ I am %.", 2, 2]],
 	[["Hi,^ my name is %.^ Nice to meet you.", 2, 2]],
 	[["I am a robot named %,^ I am proud of this name.", 2, 0]]
 ];
 
+// DESC_LOST_ITEM
 lost_item_description = "There's a note on the back; \"belongs to %.\"";
 
+// DIAG_LOST_ITEM
 lost_item_dialogue = [
 	[["Omigosh thank you for finding this.^ I thought it was lost forever.", 2, 0]],
 	[["Thanks!^ Please don't tell anyone that this belongs to me.^ Well it actually belongs to a friend.^ But don't tell anyone that it's theirs.", 2, 0]],

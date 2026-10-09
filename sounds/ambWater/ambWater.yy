@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"ambWater",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":3,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":74.30771,
+  "exportDir":"",
+  "name":"ambWater",
+  "parent":{
+    "name":"ambience",
+    "path":"folders/Audio/ambience.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"ambWater.ogg",
+  "volume":0.8,
+}

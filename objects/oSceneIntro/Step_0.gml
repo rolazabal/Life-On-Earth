@@ -2,152 +2,317 @@ if (!active) {
 	exit;	
 }
 
-if (global.start_press && seq < 8) {
-	//seq = 8;
-}
-
 switch(seq) {
 	case 0:
-		if (alarm[2] < 0) {
-			alarm[2] = fade_steps * 2; // globe
-			fade_out(0);
-			seq ++;	
-		} else {
-			overlays[frame1].alpha = (fade_steps - alarm[2]) / fade_steps;	
+		if (alarm[C_ALARM] == -1) {
+			room_goto(rDesert);
+			
+			seq ++;
 		}
 		break;
 	case 1:
-		if (alarm[2] < 0) {
-			alarm[2] = fade_steps * 2;
-			frame2 = new_overlay(sFrames, 1, 0, 0, 1, 0);
-			seq ++;	
-		}
+		// room start code sets up camera
 		break;
 	case 2:
-		if (alarm[2] < 0) {
-			alarm[2] = fade_steps * 2; // stage1
+		// move camera
+		camera.x += X_SPEED;
+		camera.y += Y_SPEED;
+		
+		if (alarm[C_ALARM] == -1) {
+			fade_out(fade_steps);
+			
 			seq ++;
-		} else {
-			overlays[frame2].alpha = (fade_steps - alarm[2]) / fade_steps;	
 		}
 		break;
 	case 3:
-		if (alarm[2] < 0) {
-			overlays[frame1].img = 2;
-			alarm[2] = fade_steps;
+		camera.x += X_SPEED;
+		camera.y += Y_SPEED;
+		
+		if (effect_time == -1) {
+			// fade done
+			//camera.disable_culling();
+			alarm[C_ALARM] = WAIT_STEPS;
+			
 			seq ++;
 		}
 		break;
 	case 4:
-		if (alarm[2] < 0) {
-			alarm[2] = fade_steps * 2; // stage 2
+		if (alarm[C_ALARM] == -1) {
+			//fade_in(0);
+			
+			//load three overlays
+			//new_overlay black bg
+			new_overlay(sFrames, 1, 0, 0, 1, 0); // alpha 0 image
+			new_overlay(sFrames, 0, 0, 0, 1, 0); // alpha 0 white
+			
+			alarm[C_ALARM] = FLASH_STEPS;
+			
 			seq ++;
-		} else {
-			overlays[frame2].alpha = alarm[2] / fade_steps;
 		}
 		break;
 	case 5:
-		if (alarm[2] < 0) {
-			overlays[frame1].img = 3;
-			alarm[2] = fade_steps * 2; // closed
+		// white in
+		overlays[1].alpha = (FLASH_STEPS - alarm[C_ALARM]) / FLASH_STEPS;
+	
+		if (alarm[C_ALARM] == -1) {
+			overlays[0].alpha = 1;
+			
+			alarm[C_ALARM] = FLASH_STEPS;
+			
+			scr_play_sfx(FLASH_SFX);
+			
 			seq ++;
 		}
 		break;
 	case 6:
-		if (alarm[2] < 0) {
-			overlays[frame2].img = 4;
-			alarm[2] = fade_steps;
+		// white out
+		overlays[1].alpha = alarm[C_ALARM] / FLASH_STEPS;
+		
+		if (alarm[C_ALARM] == -1) {
+			alarm[C_ALARM] = WAIT_STEPS - fade_steps;
+		
 			seq ++;
 		}
 		break;
 	case 7:
-		if (alarm[2] < 0) {
-			alarm[2] = fade_steps;
+		// look at picture
+		if (alarm[C_ALARM] == -1) {
+			alarm[C_ALARM] = fade_steps;
+			
 			seq ++;
-		} else {
-			overlays[frame2].alpha = (fade_steps - alarm[2]) / fade_steps;	
 		}
 		break;
 	case 8:
-		if (alarm[2] < 0) {
-			overlays[frame1].alpha = 0;
-			alarm[2] = fade_steps * 2;
-			if (global.bgm_radio != noone) {
-				audio_sound_gain(global.bgm_radio, 0, fade_steps * 60);	
-			}
+		// fade out picture
+		overlays[0].alpha = alarm[C_ALARM] / fade_steps;
+		
+		if (alarm[C_ALARM] == -1) {
+			camera.disable_culling();
+			
+			alarm[C_ALARM] = WAIT_STEPS; 
+			
 			seq ++;
 		}
 		break;
 	case 9:
-		if (alarm[2] < 0) {
-			diag = scr_dialogue([["{g...^ booting...^", 2, 0]], false)
-			seq ++;
-		} else {
-			overlays[frame2].alpha = alarm[2] / fade_steps;
-		}
-		break;
-	case 10:
-		if (!instance_exists(diag)) {
-			//global.Interface.Hud.pull();
-			global.cur_bgm = -1;
-			room_goto(rLanding);
-			seq ++;
-		}
-		break;
-	case 11:
-		fade_in(fade_steps * 3);
+		// find treasure
+		var inst = instance_find(oTreasureChest, 0);
+			
+		camera.set_target(inst);
+		camera.find_target();
+		camera.enable_culling();
+		
+		fade_in(fade_steps);
+			
 		seq ++;
 		break;
-	case 12:
-		if (effect_time < 0) {
-			skipp.move_char(global.Directions.N, 48, 16);
+	case 10:
+		if (effect_time == -1) {
+			alarm[C_ALARM] = WAIT_STEPS;
+			
 			seq ++;	
 		}
 		break;
+	case 11:
+		// show treasure
+		if (alarm[C_ALARM] == -1) {
+			// white in
+			alarm[C_ALARM] = FLASH_STEPS;
+			
+			scr_play_sfx(FLASH_SFX);
+			
+			seq ++;
+		}
+		break;
+	case 12:
+		overlays[1].alpha = (FLASH_STEPS - alarm[C_ALARM]) / FLASH_STEPS;
+		
+		if (alarm[C_ALARM] == -1) {
+			instance_deactivate_layer("Instances");
+			
+			overlays[0].img ++;
+			overlays[0].alpha = 1;
+			
+			alarm[C_ALARM] = FLASH_STEPS;
+			
+			seq ++;
+		}
+		break;
 	case 13:
-		if (skipp.distance == 0) {
-			skipp.dir = global.Directions.S;
-			diag = scr_dialogue([["Oh hey,^ you're awake!", 2, 0]], false);
+		overlays[1].alpha = alarm[C_ALARM] / FLASH_STEPS;
+		
+		if (alarm[C_ALARM] == -1) {
+			alarm[C_ALARM] = WAIT_STEPS;
+			
 			seq ++;
 		}
 		break;
 	case 14:
-		if (!instance_exists(diag)) {
-			skipp.move_char(global.Directions.S, 16, 16);
+		if (alarm[C_ALARM] == -1) {
+			overlays[1].img = overlays[0].img + 1;
+			
+			alarm[C_ALARM] = fade_steps;
+			
 			seq ++;
 		}
 		break;
 	case 15:
-		if (skipp.distance == 0) {
-			alarm[2] = fade_steps;
-			skipp.dir = global.Directions.E;
+		overlays[1].alpha = (fade_steps - alarm[C_ALARM]) / fade_steps;
+	
+		if (alarm[C_ALARM] == -1) {
+			new_overlay(sFrames, 0, 0, 0, 1, 0);
+			
+			alarm[C_ALARM] = WAIT_STEPS;
+			
 			seq ++;
 		}
 		break;
 	case 16:
-		if (alarm[2] < 0) {
-			skipp.dir = global.Directions.S;
-			diag = scr_dialogue([
-				["My name is Skipp,^ what's your name?", 2, 0],
-				[".^.^.^^ You don't know?^ That's okay.", 2, 0],
-				["Are you lost?^ Low on energy?^ It's not safe for you to be out here.", 2, 0],
-				["Follow me to the {ycluster} and I'll show you around!", 2, 2]
-			], false);
+		overlays[2].alpha = (WAIT_STEPS - alarm[C_ALARM]) / WAIT_STEPS;
+	
+		if (alarm[C_ALARM] == -1) {
+			room_goto(rTown);
+			
 			seq ++;
 		}
 		break;
 	case 17:
-		if (!instance_exists(diag)) {
-			skipp.move_char(global.Directions.N, 32, 196);
+		// room start code
+		break;
+	case 18:
+		if (alarm[C_ALARM] == -1) {
+			skipp.move_char(global.Directions.S, SKIPP_SPD, SKIPP_DIST);
+			
 			seq ++;
 		}
 		break;
-	case 18:
+	case 19:
+		if (skipp.distance == 0) {		
+			alarm[C_ALARM] = SKIPP_TURN_STEPS;
+			
+			seq ++;
+		}
+		break;
+	case 20:
+		if (alarm[C_ALARM] == -1) {
+			skipp.dir = global.Directions.W;
+			
+			alarm[C_ALARM] = SKIPP_TURN_STEPS;
+			
+			seq ++;
+		}
+		break;
+	case 21:
+		if (alarm[C_ALARM] == -1) {
+			skipp.dir = global.Directions.S;
+			
+			alarm[C_ALARM] = SKIPP_TURN_STEPS;
+			
+			seq ++;
+		}
+		break;
+	case 22:
+		if (alarm[C_ALARM] == -1) {
+			skipp.dir = global.Directions.E;
+			
+			alarm[C_ALARM] = SKIPP_TURN_STEPS / 2;
+			
+			seq ++;
+		}
+		break;
+	case 23:
+		if (alarm[C_ALARM] == -1) {
+			skipp.hop();
+			
+			seq ++;
+		}
+		break;
+	case 24:
+		if (!skipp.hopping) {
+			skipp.move_char(global.Directions.S, SKIPP_SPD * 2, player.y - skipp.y);
+			
+			seq ++;
+		}
+		break;
+	case 25:
 		if (skipp.distance == 0) {
+			skipp.move_char(global.Directions.E, SKIPP_SPD * 2, player.x - skipp.x - 32);
+			
+			seq ++;
+		}
+		break;
+	case 26:
+		if (skipp.distance == 0) {
+			alarm[C_ALARM] = SKIPP_TURN_STEPS / 2;
+			
+			seq ++;
+		}
+		break;
+	case 27:
+		if (alarm[C_ALARM] == -1) {
+			skipp.hop();
+			
+			seq ++;
+		}
+		break;
+	case 28:
+		if (!skipp.hopping) {
+			skipp.hop();
+			
+			seq ++;
+		}
+		break;
+	case 29:
+		if (!skipp.hopping) {
+			alarm[C_ALARM] = SKIPP_WAIT_STEPS;
+			
+			seq ++;
+		}
+		break;
+	case 30:
+		if (alarm[C_ALARM] == -1) {
+			fade_out(fade_steps);
+			
+			seq ++;
+		}
+		break;
+	case 31:
+		if (effect_time == -1) {
+			alarm[C_ALARM] = WAIT_STEPS;
+			
+			seq ++;
+		}
+		break;
+	case 32:
+		if (alarm[C_ALARM] == -1) {
+			instance_destroy(player);
+			
 			instance_destroy(skipp);
-			oPlayer.activate();
+			
+			room_goto(rHQ);
+			
+			seq ++;	
+		}
+		break;
+	case 33:
+		// room start code
+		break;
+	case 34:
+		if (effect_time == -1) {
 			global.Interface.Hud.pull();
+	
+			player.activate();
+	
 			end_cutscene();
 		}
 		break;
+}
+
+if (global.debug && seq < 17 && global.a_press) {
+	seq = 16;
+	alarm[C_ALARM] = -1;
+	
+	while (array_length(overlays) < 3) {
+		new_overlay(sShadow, 0, 0, 0, 0, 0);
+	}
 }

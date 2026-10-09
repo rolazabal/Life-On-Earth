@@ -1,4 +1,4 @@
-title = "Items [" + global.control_lingo.a_button + ": use an item]";
+title = "Items";
 x1 = 0;
 y1 = global.Interface.Hud.height;
 x2 = global.gWidth;

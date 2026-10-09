@@ -20,6 +20,11 @@ y_spd = 0;
 x_subspd = 0;
 y_subspd = 0;
 
+ALARMS = {
+	Move: {index: 0, steps: 0},
+	Hop: {index: 1, steps: 60},
+};
+
 // movement patterns
 Patterns = {
 	Lazy: {spd: Speeds.Creep, d_range: [32, 64], t_range: [2, 4]},
@@ -65,4 +70,15 @@ function apply_spd(s, d) {
 	x += x_spd;
 	y += y_spd;
 	return point_distance(0, 0, x_spd, y_spd);
+}
+
+HOP_HEIGHT = 16;
+HOP_ADV = 16 / (ALARMS.Hop.steps / 2);
+
+hopping = false;
+
+function hop() {
+	// do a little hop
+	hopping = true;
+	alarm[ALARMS.Hop.index] = ALARMS.Hop.steps;
 }

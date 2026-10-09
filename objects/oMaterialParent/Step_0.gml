@@ -20,7 +20,10 @@ if (!onFloor) {
 }
 
 if (alarm[Alarms.Despawn.index] == -1) {
+	audio_sound_pitch(hit_ground_sfx, 1 + random_range(0, 0.25));
+	
 	scr_play_sfx(hit_ground_sfx);
+	
 	alarm[Alarms.Despawn.index] = Alarms.Despawn.steps;
 } else if (alarm[Alarms.Anim.index] < 0 && alarm[Alarms.Despawn.index] < Alarms.Despawn.steps / 4) {
 	do_flicker();

@@ -101,6 +101,6 @@ switch(room) {
 		break;
 	case rLagoon:
 		global.Interface.Camera.set_shader(true);
-		scr_play_ambience(ambWind);
+		scr_play_ambience(ambWater);
 		break;
 }

@@ -11,6 +11,14 @@ function init_globals() {
 	scr_define_items();
 	scr_define_treasures();
 	
+	// clock controlled variables
+	global.clock_vars = {
+		shop_open: false,
+		house_open: false,
+		fishing: false,
+		easter: false,
+	};
+	
 	// save data object
 	global.data = {
 		Player: {
@@ -81,6 +89,7 @@ function init_globals() {
 			has_sword: false,
 			arrival: false,
 			dorian_intro: false,
+			bad_end: false,
 			unlock1: false,
 			unlock2: false,
 			unlock3: false,
@@ -88,8 +97,8 @@ function init_globals() {
 			unlock5: false,
 			unlock6: false,
 			unlock7: false,
-			lore_text: -1,
-			last_lore_day: 0,
+			//lore_text: -1,
+			//last_lore_day: 0,
 			fish_count: 0, // wins
 		}
 	};
@@ -383,7 +392,7 @@ function start_session() {
 		
 		global.Interface.Bots.init_random_bots();
 		
-		scene_generic(oSceneIntro_2);
+		scene_generic(oSceneIntro);
 	} else if (AWKWARD_ENDING_THRES < save_val[0]) {
 		scene_generic(oSceneAwkwardEnding);
 	} else {
