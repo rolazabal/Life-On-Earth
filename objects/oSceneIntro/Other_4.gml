@@ -1,13 +1,3 @@
-/*
-instance_create_layer(352, player_y, "Instances", oPlayer);
-oPlayer.dir = global.Directions.N;
-global.Interface.Camera.set_target(oPlayer);
-global.Interface.Camera.find_target();
-
-skipp = instance_create_layer(352, player_y - 32, "Instances", oCharMovement);
-skipp.dir = global.Directions.S;
-*/
-
 if (room == rDesert) {
 	global.Interface.Camera.x = START_DESERT_X;
 	global.Interface.Camera.y = START_DESERT_Y;
@@ -37,6 +27,10 @@ if (room == rDesert) {
 	
 	seq ++;
 } else {
+	with (oSkipp) {
+		instance_destroy();	
+	}
+	
 	player = instance_create_layer(START_HQ_X, START_HQ_Y, "Instances", oPlayer);
 	
 	player.anim_state = player.AnimStates.HURT;

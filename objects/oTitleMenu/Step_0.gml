@@ -51,7 +51,7 @@
 			}
 			switch(selection) {
 				case 2:
-					c_box2 = scr_choice(c_x1 - 96, c_y1, c_x1, c_y1 * 2, confirm_choices);
+					c_box2 = scr_choice(c_x1 - CONFIRM_BOX_WIDTH, c_y1, c_x1, c_y1 * 2, confirm_choices);
 					c_box2.cursor ++;
 					state = States.Reset;
 					break;

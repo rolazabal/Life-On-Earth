@@ -4,11 +4,13 @@ if (!active) {
 
 switch(seq) {
 	case 0:
-		if (player.y != PLAYER_Y) {
+		if (player.y < PLAYER_Y) {
 			player.anim_state = player.AnimStates.WALK;
 			
 			player.apply_spd(PLAYER_SPD, global.Directions.S);
 		} else {
+			player.y = PLAYER_Y;
+			
 			player.dir = global.Directions.E;
 			
 			player.anim_state = player.AnimStates.IDLE;
@@ -68,14 +70,30 @@ switch(seq) {
 		break;
 	case 7:
 		if (!instance_exists(diag)) {
-			scr_play_sfx(sfxPickup);
+			skipp.dir = global.Directions.N;
 			
 			diag = scr_dialogue(DIAG3, false);
 			
 			seq ++;
 		}
-		break;
 	case 8:
+		if (!instance_exists(diag)) {
+			skipp.dir = global.Directions.W;
+			
+			diag = scr_dialogue(DIAG4, false);
+			
+			seq ++;
+		}
+	case 9:
+		if (!instance_exists(diag)) {
+			scr_play_sfx(sfxPickup);
+			
+			diag = scr_dialogue(DIAG5, false);
+			
+			seq ++;
+		}
+		break;
+	case 10:
 		if (!instance_exists(diag)) {
 			scene_generic(oSceneMenu);
 			

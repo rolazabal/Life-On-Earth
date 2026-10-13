@@ -1,6 +1,12 @@
 // Inherit the parent event
 event_inherited();
 
+function initialize(recreate) {
+	if (!recreate) {
+		global.Interface.Desert.new_treasure(x, y, struct_index, state_index);
+	}
+}	
+
 t_index = 0;
 
 function open() {

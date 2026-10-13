@@ -458,7 +458,7 @@ function get_dialogue(name) {
 			var r = round(random_range(0, len - 1));
 			return morale_dialogue[morale][r];
 		case 1:
-			var delta = (global.Interface.Clock.day_mins - global.data.Time.minutes) / global.Interface.Clock.day_mins;
+			var delta = (global.Interface.Clock.day_mins - global.clock_vars.minutes) / global.Interface.Clock.day_mins;
 			
 			var arr = time_dialogue[clamp(floor(delta * 4), 0, 3)];
 			var len = array_length(arr);

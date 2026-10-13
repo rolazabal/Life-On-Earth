@@ -47,9 +47,18 @@ credits = [
 	}
 ];
 
+TITLE_STR = "Life On Earth";
+END_STR = "The End";
+
 c_len = array_length(credits);
 
 draw_x = global.gWidth / 2;
 
 padding = global.gHeight / 2;
 draw_y = global.gHeight + padding;
+
+march = false;
+
+MARCH_DELAY = 8 * 60;
+
+alarm[0] = MARCH_DELAY;

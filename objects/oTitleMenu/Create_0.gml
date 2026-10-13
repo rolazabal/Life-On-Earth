@@ -26,9 +26,11 @@ c_box2 = noone;
 
 panel = noone;
 
+CONFIRM_BOX_WIDTH = 128 + 32;
+
 basura = ds_queue_create();
 
-accent_color = c_blue;
+accent_color = c_dkgrey;
 
 angle = 0;
 

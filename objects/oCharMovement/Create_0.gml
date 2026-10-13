@@ -22,7 +22,7 @@ y_subspd = 0;
 
 ALARMS = {
 	Move: {index: 0, steps: 0},
-	Hop: {index: 1, steps: 60},
+	Hop: {index: 1, steps: 26},
 };
 
 // movement patterns
@@ -53,32 +53,48 @@ function apply_spd(s, d) {
 	x_subspd = x_tot % subp;
 	x_spd = (x_tot - x_subspd) / subp;
 	nx = x + x_spd;
-	inst = collision_rectangle(nx, y + 16, nx + 32, y + 32, oCollisionBox, false, true);
+	/*inst = collision_rectangle(nx, y + 16, nx + 32, y + 32, oCollisionBox, false, true);
 	if (inst != noone) {
 		x_spd = 0;
 		x_subspd = x_spd;
-	}
+	}*/
 	y_tot = round(lengthdir_y(s, d)) + y_subspd;
 	y_subspd = y_tot % subp;
 	y_spd = (y_tot - y_subspd) / subp;
 	ny = y + y_spd;
+	/*
 	inst = collision_rectangle(x, ny + 16, x + 32, ny + 32, oCollisionBox, false, true);
 	if (inst != noone) {
 		y_spd = 0;
 		y_subspd = y_spd;
 	}
+	*/
 	x += x_spd;
 	y += y_spd;
 	return point_distance(0, 0, x_spd, y_spd);
 }
 
 HOP_HEIGHT = 16;
-HOP_ADV = 16 / (ALARMS.Hop.steps / 2);
 
 hopping = false;
+hop_factor = 0;
 
 function hop() {
 	// do a little hop
 	hopping = true;
+	
 	alarm[ALARMS.Hop.index] = ALARMS.Hop.steps;
+	
+	var mid = ALARMS.Hop.steps / 2;
+	
+	hop_factor = parabola(mid) / HOP_HEIGHT;
+}
+
+function parabola(_x) {
+	return _x * (_x - ALARMS.Hop.steps);
+}
+
+// easter egg
+if (room == rWorkshop && global.clock_vars.easter) {
+	sprite_index = sChar;
 }

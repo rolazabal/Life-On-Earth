@@ -14,9 +14,10 @@ function init_globals() {
 	// clock controlled variables
 	global.clock_vars = {
 		shop_open: false,
-		house_open: false,
+		house_open: true,
 		fishing: false,
 		easter: false,
+		minutes: 0,
 	};
 	
 	// save data object
@@ -33,10 +34,8 @@ function init_globals() {
 			{item: global.Items.bread_crumbs, quant: 30}
 		],
 		Time: {
-			initial_ts: 0,
 			session_ts: 0,
-			i_timestamp: 0,
-			minutes: 0,
+			//minutes: 0,
 			days_passed: 0,
 		},
 		Settings: {
@@ -73,21 +72,18 @@ function init_globals() {
 			grave: [
 				//{bot: global.Bots.bot1, day: 0, type: 0},
 			],
-			fishing: false,
 			lost_item: noone,
-			house_open: false
 		},
 		DayQueue: ds_list_create(),
 		Milestones: ds_priority_create(),
 		Shop: {
 			accumulation: 0,
-			open: false,
 			sale: noone
 		},
 		Progress: {
 			locked_treasures: [],
 			has_sword: false,
-			arrival: false,
+			arrival: false, // TODO: get rid of this
 			dorian_intro: false,
 			bad_end: false,
 			unlock1: false,
@@ -97,6 +93,7 @@ function init_globals() {
 			unlock5: false,
 			unlock6: false,
 			unlock7: false,
+			dorian_upgrades: 0,
 			//lore_text: -1,
 			//last_lore_day: 0,
 			fish_count: 0, // wins
@@ -292,7 +289,7 @@ function play_hourly_bgm() {
 	while (i < len - 1) {
 		i ++;
 		var s_min = global.hourly_songs[i].hour;
-		if (global.data.Time.minutes < s_min) {
+		if (global.clock_vars.minutes < s_min) {
 			i --;
 			break;
 		}
@@ -375,28 +372,28 @@ function upgrade_solar_panel(index) {
 	ds_priority_add(global.data.Milestones, milestone, global.data.Time.days_passed + 1);
 }
 
-AWKWARD_ENDING_THRES = 90;
+BAD_END_THRES = 90;
 
 function start_session() {
 	global.data.Time.session_ts = date_current_datetime();
 	// create clock dependent interfaces
 	global.Interface.Hud = instance_create_layer(0, 0, "Persistent", oHud);
 	global.Interface.Bots =  instance_create_layer(0, 0, "Persistent", oBots);
+	
+	global.Interface.Clock.add_listener(global.Interface.Desert);
 	// load save
-	var save_val = scr_load_save(global.data.Time.i_timestamp);
+	var save_val = scr_load_save(global.data.Time.session_ts);
 	
 	global.Interface.Clock.start_time_session(save_val);
 	
 	if (save_val == noone) {
-		global.data.Time.initial_ts = global.data.Time.session_ts;
-		
 		global.Interface.Bots.init_random_bots();
 		
 		scene_generic(oSceneIntro);
-	} else if (AWKWARD_ENDING_THRES < save_val[0]) {
-		scene_generic(oSceneAwkwardEnding);
+	} else if (BAD_END_THRES < save_val[0]) {
+		global.data.Progress.bad_end = true;
 	} else {
-		scr_save_game(); // lock in rolls to prevent soft reset exploits
+		scr_save_game();
 		
 		scene_generic(oSceneContinue);
 	}
@@ -450,7 +447,7 @@ function set_effect(effect) {
 }
 
 function get_day_pct() {
-	return global.data.Time.minutes / global.Interface.Clock.day_mins;
+	return global.clock_vars.minutes / global.Interface.Clock.day_mins;
 }
 
 function add_event(event) {

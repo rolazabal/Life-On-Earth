@@ -11,8 +11,8 @@
   "name":"oSceneIntro",
   "overriddenProperties":[],
   "parent":{
-    "name":"Cutscenes",
-    "path":"folders/Objects/Cutscenes.yy",
+    "name":"Intro Tutorial",
+    "path":"folders/Objects/Cutscenes/Intro Tutorial.yy",
   },
   "parentObjectId":{
     "name":"oSceneParent",

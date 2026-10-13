@@ -23,9 +23,9 @@ week_days = array_length(d_days);
 session_started = false;
 
 function update_time_display() {
-	temp = global.data.Time.minutes % 60;
+	temp = global.clock_vars.minutes % 60;
 	d_min = (temp < 10) ? "0" + string(temp) : string(temp);
-	d_hour = string((global.data.Time.minutes - d_min) / 60);
+	d_hour = string((global.clock_vars.minutes - d_min) / 60);
 }
 
 bot_drain_rate = 3;
@@ -77,7 +77,7 @@ day_queue_index = 0;
 function process_events() {
 	var event = ds_list_find_value(global.data.DayQueue, day_queue_index);
 	
-	while(event != undefined && event != 0 && event.time < global.data.Time.minutes) {
+	while(event != undefined && event != 0 && event.time < global.clock_vars.minutes) {
 		script_execute_ext(event._id, event.params);
 		
 		day_queue_index ++;
@@ -92,7 +92,7 @@ function start_time_session(save_val) {
 	// current time values
 	var ts = global.data.Time.session_ts;
 	global.week_day = date_get_weekday(ts);
-	global.data.Time.minutes = get_ts_minutes(ts);
+	global.clock_vars.minutes = get_ts_minutes(ts);
 	update_time_display();
 	
 	// check save values
@@ -113,14 +113,14 @@ function start_time_session(save_val) {
 		if (save_val[0] < 1) {
 			// game was saved today
 			init_day(true);
-			var mins = global.data.Time.minutes - save_val[1];
+			var mins = global.clock_vars.minutes - save_val[1];
 			process_energy(mins);
 		} else {
 			// game was not saved today
 			global.data.Time.days_passed ++;
 			global.Interface.Bots.death();
 			init_day(false);
-			process_energy(global.data.Time.minutes);
+			process_energy(global.clock_vars.minutes);
 		}
 	} else {
 		// no save, load defaults
@@ -163,6 +163,10 @@ function init_day(is_simulated) {
 	} else {
 		global.data.Shop.sale = noone;	
 	}
+	
+	// easter egg
+	var ts = date_current_datetime();
+	global.clock_vars.easter = (date_get_month(ts) == 10 && date_get_day(ts) == 3);
 }
 
 function process_milestones() {
@@ -192,17 +196,17 @@ function sync_clock() {
 	
 	var current_ts = date_current_datetime();
 	
-	var days_passed = date_day_span(date_date_of(global.data.Time.initial_ts), date_date_of(current_ts));
+	var days_passed = date_day_span(date_date_of(global.data.Time.session_ts), date_date_of(current_ts));
 	
 	var diff = days_passed - global.data.Time.days_passed;
 	
 		for (i = 0; i < diff; i ++) {
 			if (i == 0) {
-				var minute_diff = day_mins - global.data.Time.minutes;
+				var minute_diff = day_mins - global.clock_vars.minutes;
 				process_energy(minute_diff);
 				
 				// set time and process events
-				global.data.Time.minutes = day_mins;
+				global.clock_vars.minutes = day_mins;
 				
 				process_events();
 				continue;
@@ -219,7 +223,7 @@ function sync_clock() {
 		
 		// set time and process energy and events
 		global.week_day = date_get_weekday(current_ts);
-		global.data.Time.minutes = get_ts_minutes(current_ts);
+		global.clock_vars.minutes = get_ts_minutes(current_ts);
 		
 		process_events();
 
@@ -231,3 +235,4 @@ function sync_clock() {
 }
 
 add_listener(oSolarPanel);
+add_listener(oDorian); // kick player out of shop

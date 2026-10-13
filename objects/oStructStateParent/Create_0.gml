@@ -24,6 +24,6 @@ function default_state() {
 }
 
 // code to run after create according to state
-function initialize() {
+function initialize(recreate) {
 	;	
 }

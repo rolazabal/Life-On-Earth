@@ -1,4 +1,5 @@
-title = "Treasure";
+STR_TITLE = "Treasure";
+FNT_TITLE = fItalyText;
 x1 = 0;
 y1 = global.Interface.Hud.height;
 x2 = global.gWidth;

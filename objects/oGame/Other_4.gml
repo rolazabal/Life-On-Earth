@@ -15,22 +15,12 @@ switch(room) {
 			exit;
 		}
 		scr_play_bgm(bgmTown);
-		if (!global.data.Progress.arrival) {
-			//global.Interface.Bots.hide();
-			//scene_generic(oSceneTutorial);
+		if (global.data.Progress.dorian_intro) {
+			scene_generic(oSceneDorianIntro);
 		}
 		break;
 	case rWorkshop:
 		global.Interface.Camera.set_shader(false);
-		if (array_length(global.data.Cluster.bots) < 1) {
-			with (oDorian) {
-				instance_destroy();	
-			}
-			with (oSignInvisible) {
-				instance_destroy();	
-			}
-			exit;
-		}
 		scr_play_bgm(bgmShop);
 		break;
 	case rDesert:

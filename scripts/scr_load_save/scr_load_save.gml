@@ -1,5 +1,4 @@
-function scr_load_save(ts){
-	var time_penalty = 7;
+function scr_load_save(ts) {
 	show_debug_message("Load from " + SAVE_FILE);
 	// check save file
 	if (!file_exists(SAVE_FILE)) {
@@ -132,23 +131,18 @@ function scr_load_save(ts){
 	// shop
 	section = "Shop";
 	var file_acc = ini_read_real(section, "accumulation", 0);
-	var file_open = ini_read_real(section, "open", -1);
-	var file_house_open = ini_read_real(section, "house_open", -1);
 	global.data.Shop.accumulation = file_acc;
-	//global.data.Shop.open = file_open;
-	//global.data.Shop.house_open = file_house_open;
 		
 	// load time values
 	section = "Time"
-	//global.data.Time.days_passed = ini_read_real(section, "days_passed", -1);
-	var initial_ts = ini_read_real(section, "initial_ts", 0);
-	global.data.Time.initial_ts = initial_ts;
 	
 	// check if user saved properly
-	var past_ts = -1;
-	var file_i_ts = ini_read_real(section, "load_ts", -1);
+	//var file_i_ts = ini_read_real(section, "session_ts", -1);
 	var file_f_ts = ini_read_real(section, "save_ts", -1);
-	if (file_i_ts >= file_f_ts) {
+	
+	/*
+	var past_ts = -1;
+	if (date_compare_datetime(file_i_ts, file_f_ts) == 1) {
 		// user did not save, use initial as reference
 		show_debug_message("no save");
 		past_ts = file_i_ts;
@@ -157,10 +151,12 @@ function scr_load_save(ts){
 		show_debug_message("normal");
 		past_ts = file_f_ts;
 	}
+	*/
+	
 	// check for time travel penalty
-	var date_diff = time_penalty;
-	if (past_ts > ts) {
-		// time travel penalty
+	var date_diff = 7;
+	
+	if (date_compare_datetime(file_f_ts, ts) == 1) {
 		show_debug_message("time penalty enacted");
 	} else {
 		show_debug_message("no time penalty");
@@ -168,38 +164,11 @@ function scr_load_save(ts){
 		var this_date = date_date_of(ts);
 		date_diff = date_day_span(past_date, this_date);
 	}
-		
-	// day queue
-	/*
-	if (date_diff == 0) {
-		section = "DayQueue";
-		var event_no = ini_read_real(section, "event_no", 0);
-		for (var i = 0; i < event_no; i ++) {
-			section = "Event_" + string(i);
-			var time = ini_read_real(section, "time", 0);
-			var scr_name = ini_read_string(section, "scr", "");
-			if (scr_name == "") {
-				continue;
-			}
-			var param_len = ini_read_real(section, "param_no", 0);
-			var params = [];
-			for (var j = 0; j < param_len; j ++) {
-				var param = ini_read_string(section, "param_" + string(j), "");
-				if (param == "") {
-					continue;	
-				}
-				// add parameter
-				array_push(params, param);
-			}
-			// create value
-			var _script = {
-				_id: asset_get_index(scr_name),
-				params: params
-			};
-			ds_priority_add(global.data.DayQueue, _script, time);
-		}
-	}
-	*/
+	
+	// overwrite load timestamp
+	//ini_write_real("Time", "session_ts", ts);
+	
+	// event queue
 	if (date_diff == 0) {
 		section = "DayQueue";
 		
@@ -231,7 +200,6 @@ function scr_load_save(ts){
 			};
 			
 			global.Interface.Game.add_event(event);
-			//ds_list_add(global.data.DayQueue, event); this should be custom script function
 		}
 	}
 	
@@ -258,18 +226,12 @@ function scr_load_save(ts){
 		global.data.Progress[$ names[i]] = value;
 	}
 	
-	// write load timestamp
-	ini_write_real("Time", "load_ts", ts);
-	
 	// calculate days passed
-	var days_passed = date_day_span(date_date_of(initial_ts), date_date_of(file_f_ts)); // from initial to creation of save
-	global.data.Time.days_passed = days_passed;
+	//var days_passed = date_day_span(date_date_of(initial_ts), date_date_of(file_f_ts)); // from initial to creation of save
+	//global.data.Time.days_passed = days_passed;
 	
 	
-	var file_minutes = ini_read_real("Time", "minutes", -1);
-	var test_minutes = date_get_hour(file_f_ts) * 60 + date_get_minute(file_f_ts);
-	
-	show_debug_message(string(file_minutes) + " == " + string(test_minutes));
+	var file_minutes = date_get_hour(file_f_ts) * 60 + date_get_minute(file_f_ts);
 	
 	ini_close();
 		

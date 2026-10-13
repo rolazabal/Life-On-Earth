@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":92.30771,
+  "duration":92.307686,
   "exportDir":"",
   "name":"bgmNova",
   "parent":{

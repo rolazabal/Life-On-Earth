@@ -7,6 +7,6 @@ function warp() {
 	if (global.data.Progress.has_sword) {
 		scene_warp(self);	
 	} else if (global.active_cutscene == noone) {
-		scene_generic(oSceneAnts);	
+		scene_generic(oSceneAnts_old);	
 	}
 }

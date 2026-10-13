@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_set_data",
+  "%Name":"scr_set_var",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_set_data",
+  "name":"scr_set_var",
   "parent":{
     "name":"day events",
     "path":"folders/Scripts/events/day events.yy",

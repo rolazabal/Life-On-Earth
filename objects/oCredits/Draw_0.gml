@@ -1,13 +1,16 @@
+if (!march) {
+	exit;
+}
+
 draw_set_color(c_white);
 draw_set_halign(fa_middle);
 draw_set_valign(fa_center);
 
 var space_mult = 3;
+var r_y = 0;
 
 draw_set_font(fTitle);
-
-var r_y = 0;
-draw_text(draw_x, draw_y + r_y, "Life On Earth");
+draw_text(draw_x, draw_y + r_y, TITLE_STR);
 
 for (var i = 0; i < c_len; i ++) {
 	var cur = credits[i];
@@ -24,6 +27,10 @@ for (var i = 0; i < c_len; i ++) {
 		r_y += string_height("A");
 	}
 }
+
+draw_set_font(fTitle);
+draw_text(draw_x, draw_y + r_y, END_STR);
+r_y += string_height("A") * space_mult;
 
 if (-draw_y > r_y + padding) {
 	// end of crawl

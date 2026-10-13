@@ -14,12 +14,18 @@ DIAG1 = [
 DIAG2 = [
 	["...^ I see...^ You cannot recall your own name or where you were headed.", 2, 0],
 	["Are you still low on {yenergy}?^ It seems you are not supported by my charging station.", 2, 0],
+];
+
+DIAG3 = [
 	["That's no good,^ that's the only kind we have in our cluster.", 2, 0],
+];
+
+DIAG4 = [
 	["Now that I think of it,^ you don't look like any other robot I've ever seen.", 2, 0],
 	["...^ Ah,^ maybe this'll work.^ Here,^ try using this.", 2, 0],
 ];
 
-DIAG3 = [
+DIAG5 = [
 	["{gSkipp tossed you a {ymega battery{g.^ You can use it from the {yItems{g screen in the menu.", 2, 0],
 ];
 
@@ -28,8 +34,8 @@ skipp = noone;
 player = oPlayer;
 
 PLAYER_Y = 272;
-PLAYER_SPD = 16;
-SKIPP_SPD = 16;
+PLAYER_SPD = 20;
+SKIPP_SPD = 20;
 SKIPP_X = 256;
 SKIPP_Y = 320;
 
@@ -39,8 +45,8 @@ C_ALARM = 2;
 
 function initialize() {
 	global.Interface.Game.inventory_add_item(global.Items.mega_batteries, 3);
-	//global.data.Progress.has_sword = true;
+
 	player.deactivate();
-	//diag = scr_dialogue(text1, false);
+
 	active = true;
 }

@@ -20,7 +20,7 @@ if (!onFloor) {
 }
 
 if (alarm[Alarms.Despawn.index] == -1) {
-	audio_sound_pitch(hit_ground_sfx, 1 + random_range(0, 0.25));
+	audio_sound_pitch(hit_ground_sfx, 1 + random_range(-.5, .5));
 	
 	scr_play_sfx(hit_ground_sfx);
 	

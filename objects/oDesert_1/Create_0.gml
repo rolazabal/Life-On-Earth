@@ -88,6 +88,7 @@ function structure_get_area(struct) {
 function clear() {
 	res_dict = [];
 	struct_state = [];
+	treasures = [];
 }
 
 function process_structures() {

@@ -19,7 +19,7 @@ global.Interface.Clock.add_listener(object_index);
 level = 0;
 
 function clock_update() {
-	warp.locked = !global.data.Cluster.house_open;
+	warp.locked = !global.clock_vars.house_open;
 }
 
 function update_appearance() {

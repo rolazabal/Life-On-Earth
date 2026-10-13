@@ -308,11 +308,22 @@ switch(seq) {
 		break;
 }
 
-if (global.debug && seq < 17 && global.a_press) {
-	seq = 16;
-	alarm[C_ALARM] = -1;
+if (!global.debug) {
+	exit;
+}
+
+if (global.a_press) {
+	if (seq < 17) {
+		seq = 16;
+		
+		alarm[C_ALARM] = -1;
 	
-	while (array_length(overlays) < 3) {
-		new_overlay(sShadow, 0, 0, 0, 0, 0);
+		while (array_length(overlays) < 3) {
+			new_overlay(sShadow, 0, 0, 0, 0, 0);
+		}
+	} else if (seq < 33) {
+		seq = 32;
+		
+		alarm[C_ALARM] = -1;
 	}
 }

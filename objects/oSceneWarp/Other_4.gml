@@ -13,6 +13,8 @@ if (room == rTown) {
 
 var player = instance_create_layer(warp_obj.target_x, warp_obj.target_y, "Instances", oPlayer);
 
+global.Interface.Camera.set_target(player);
+
 global.Interface.Camera.find_target();
 
 player.dir = warp_obj.target_dir;

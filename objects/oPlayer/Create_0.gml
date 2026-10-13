@@ -288,8 +288,8 @@ function process_hits(hit_box) {
 }
 
 function clock_update() {
-	var mins = global.data.Time.minutes;
-	is_hot = (mins >= 8 * 60 && mins <= 20 * 60);
+	var mins = global.clock_vars.minutes;
+	is_hot = global.active_effect != global.Effects.HeatResist && (mins >= 8 * 60 && mins <= 20 * 60);
 }
 
 global.Interface.Clock.add_listener(object_index);

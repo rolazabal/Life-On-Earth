@@ -4,39 +4,33 @@ function scr_populate_DayQueue() {
 	var recurring_events = [
 		{
 			days: [0, 1, 2, 3, 4, 5, 6],
-			time: 8 * 60,
-			_id: scr_set_shop,
-			params: [true]
+			time: 2 * 60,
+			_id: scr_set_var,
+			params: ["house_open", false]
 		},
 		{
 			days: [0, 1, 2, 3, 4, 5, 6],
-			time: 10 * 60,
-			_id: scr_set_data,
-			params: ["Cluster", "house_open", true]
+			time: 8 * 60,
+			_id: scr_set_var,
+			params: ["shop_open", true]
 		},
 		{
 			days: [1, 2, 3, 4, 5],
 			time: 22 * 60,
-			_id: scr_set_shop,
-			params: [false]
+			_id: scr_set_var,
+			params: ["shop_open", false]
 		},
 		{
-			days: [1, 2, 3, 4, 5],
-			time: 23 * 60,
-			_id: scr_set_data,
-			params: ["Cluster", "house_open", false]
+			days: [0, 1, 2, 3, 4, 5, 6],
+			time: 22 * 60,
+			_id: scr_set_var,
+			params: ["house_open", true]
 		},
 		{
 			days: [0, 6],
 			time: 20 * 60,
-			_id: scr_set_shop,
-			params: [false]
-		},
-		{
-			days: [0, 6],
-			time: 21 * 60,
-			_id: scr_set_data,
-			params: ["Cluster", "house_open", false]
+			_id: scr_set_var,
+			params: ["shop_open", false]
 		},
 		{
 			days: [FISHING_DAY],

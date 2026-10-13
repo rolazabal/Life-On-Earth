@@ -1,6 +1,7 @@
 if (global.debug) {
-	draw_set_font(fDebug);
+	draw_set_font(fSmallText);
 	draw_set_color(c_white);
+	draw_text(x, y - 32, string(x) + ", " + string(y));
 	draw_text(x, y - 16, string(alarm[4]) + " - " + string(Alarms.Heat.store));
 }
 

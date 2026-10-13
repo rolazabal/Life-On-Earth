@@ -109,7 +109,7 @@ switch(state) {
 					
 					var item = get_prize(pct);
 					
-					array_push(global.data.Inventory, item);
+					global.Interface.Game.inventory_add_item(item, 1);
 					
 					t_box = scr_text(t_x1, t_y1, c_x2, t_y2, "You reeled in " + item.name + "!", 2, 2, false, true);
 					

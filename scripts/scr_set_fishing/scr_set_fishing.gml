@@ -3,5 +3,5 @@ function scr_set_fishing(isTrue){
 		scene_generic(oSceneReloadRoom);
 	}
 	
-	scr_set_data("Cluster", "fishing", isTrue);
+	global.clock_vars.fishing = isTrue;
 }

@@ -1,4 +1,5 @@
-title = "Save";
+STR_TITLE = "Save";
+FNT_TITLE = fItalyText;
 x1 = 0;
 y1 = global.Interface.Hud.height;
 x2 = global.gWidth;

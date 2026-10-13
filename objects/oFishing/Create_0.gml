@@ -1,4 +1,4 @@
-if (!global.data.Cluster.fishing) {
+if (!global.clock_vars.fishing) {
 	instance_destroy();
 	exit;	
 }

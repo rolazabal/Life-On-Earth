@@ -10,5 +10,5 @@ warp.target_dir = global.Directions.N;
 global.Interface.Clock.add_listener(object_index);
 
 function clock_update() {
-	warp.locked = !global.data.Shop.open;
+	warp.locked = !global.clock_vars.shop_open;
 }

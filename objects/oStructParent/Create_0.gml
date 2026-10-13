@@ -93,7 +93,7 @@ function initialize(recreate) {
 		if (!recreate) {
 			array_push(global.Interface.Desert.struct_state[struct_index], stateful_obj[i].default_state());
 		}
-		stateful_obj[i].initialize();
+		stateful_obj[i].initialize(recreate);
 	}
 	
 	if (safe) {

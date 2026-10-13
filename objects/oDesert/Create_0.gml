@@ -77,6 +77,19 @@ struct_dict = []; // structures that can generate
 struct_state = []; // structure states in spawn order
 struct_state_index = -1; // index to spawned struct state
 
+treasures = [];
+
+function new_treasure(_x, _y, struct_index, state_index) {
+	var tres = {
+		_x: _x,
+		_y: _y,
+		struct_index: struct_index,
+		state_index: state_index
+	};
+	
+	array_push(treasures, tres);	
+}
+
 function dict_get_structure(_ind) {
 	var index = struct_dict[_ind];
 	if (index < b_len) {
@@ -94,6 +107,7 @@ function structure_get_area(struct) {
 function clear() {
 	res_dict = [];
 	struct_state = [];
+	treasures = [];
 }
 
 NOMAD_THRES = 14;
@@ -165,11 +179,15 @@ function process_structures() {
 	}
 }
 
+function is_valid() {
+	return (global.data.Time.days_passed - day) < lifespan;
+}
+
 function generate() {
-	var day_diff = global.data.Time.days_passed - day;
-	var recreate = day_diff < lifespan;
+	var recreate = is_valid();
 	
 	if (!recreate) {
+		// regenerate
 		clear();
 		process_structures();
 		seed = random(10000);
@@ -346,6 +364,17 @@ function save() {
 		}
 	}
 	
+	len = array_length(treasures);
+	ini_write_real("Info", "tres_no", len);
+	for (var i = 0; i < len; i ++) {
+		var section = "Tres_" + string(i);
+		var tres = treasures[i];
+		ini_write_real(section, "x", tres._x);
+		ini_write_real(section, "y", tres._y);
+		ini_write_real(section, "struct", tres.struct_index);
+		ini_write_real(section, "state", tres.state_index);
+	}
+	
 	ini_close();
 }
 
@@ -398,9 +427,30 @@ function load() {
 		array_push(struct_state, state_arr);
 	}
 	
+	// load treasures
+	var tres_len = ini_read_real("Info", "tres_no", 0);
+	for (var i = 0; i < tres_len; i ++) {
+		var section = "Tres_" + string(i);
+		var _x = ini_read_real(section, "x", 0);
+		var _y = ini_read_real(section, "y", 0);
+		var struct_index = ini_read_real(section, "struct", 0);
+		var state_index = ini_read_real(section, "state", 0);
+		new_treasure(_x, _y, struct_index, state_index);
+	}
+	
 	ini_close();
 }
 
 DEBUG_NUMBER = 7;
 spawn_player = false;
 debug_states = array_create(DEBUG_NUMBER, false);
+
+function clock_update() {
+	if (room == rDesert) {
+		return;	
+	}
+	
+	if (!is_valid()) {
+		clear();
+	}
+}

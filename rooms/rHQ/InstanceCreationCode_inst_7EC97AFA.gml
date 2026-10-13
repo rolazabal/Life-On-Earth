@@ -3,3 +3,7 @@ function warp() {
 	
 	instance_destroy();
 }
+
+if (global.data.Progress.has_sword) {
+	instance_destroy();	
+}

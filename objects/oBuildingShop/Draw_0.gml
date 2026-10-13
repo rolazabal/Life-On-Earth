@@ -1,1 +1,1 @@
-draw_sprite(sShop, global.data.Shop.open, x, y);
+draw_sprite(sShop, global.clock_vars.shop_open, x, y);

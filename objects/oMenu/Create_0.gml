@@ -1,3 +1,6 @@
+STR_TITLE = "Menu";
+FNT_TITLE = fItalyText;
+
 options = [
 	"Items",
 	"Treasure",
@@ -32,7 +35,7 @@ p_y2 = c_y2;
 p_cur = noone;
 active = true;
 
-accent_color = c_navy;
+accent_color = c_dkgrey;
 
 function new_panel(_id) {
 	if (instance_exists(p_cur)) {

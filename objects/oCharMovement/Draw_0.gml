@@ -21,14 +21,15 @@ var y_off = 0;
 
 if (hopping) {
 	// draw shadow
-	draw_sprite(sShadow, 0, x, y);
+	var x_off = sprite_get_width(sprite_index) / 2 - sprite_get_xoffset(sprite_index);
 	
-	// set y_off
-	if (alarm[ALARMS.Hop.index] > ALARMS.Hop.steps / 2) {
-		y_off = lerp(y_off, HOP_HEIGHT, HOP_ADV);	
-	} else {
-		y_off = lerp(y_off, 0, 1 - HOP_ADV);
-	}
+	y_off = sprite_get_height(sprite_index) - sprite_get_yoffset(sprite_index);
+	
+	draw_sprite(sShadow, 0, x + x_off, y + y_off);
+	
+	var _x = ALARMS.Hop.steps - alarm[ALARMS.Hop.index];
+	
+	y_off = parabola(_x) / hop_factor;
 }
 
-draw_sprite(sprite_index, image_index, x, y + y_off);
+draw_sprite(sprite_index, image_index, x, y - y_off);

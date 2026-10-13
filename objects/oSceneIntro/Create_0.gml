@@ -49,7 +49,7 @@ SCROLL_STEPS = 260;
 camera = global.Interface.Camera;
 
 player = noone;
-skip = noone;
+skipp = noone;
 
 function initialize() {
 	// screen black
