@@ -14,7 +14,7 @@ draw_set_font(fText);
 draw_set_halign(fa_right);
 
 var clock_string = "Day " + string(global.data.Time.days_passed) + ", " + clock.d_days[global.week_day] + " " + clock.d_hour + ":" + clock.d_min;
-draw_text(global.GUI_WIDTH, y1, clock_string);
+draw_text(global.GUI_WIDTH - SPACING, y1, clock_string);
 
 draw_set_halign(fa_left);
 
@@ -27,7 +27,9 @@ switch(state) {
 			draw_set_color(health_color);		
 		}
 		
-		draw_text(0, y1, hp_string);
+		draw_text(SPACING, y1, hp_string);
+		
+		var hp_string_width = SPACING + string_width(hp_string);
 		
 		for (var i = 0; i < global.data.Player.max_hp; i ++) {
 			var img = 0;

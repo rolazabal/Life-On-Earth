@@ -136,6 +136,10 @@ function scr_load_save(ts) {
 	// load time values
 	section = "Time"
 	
+	var file_days_passed = ini_read_real(section, "days_passed", 0);
+	
+	global.data.Time.days_passed = file_days_passed;
+	
 	// check if user saved properly
 	//var file_i_ts = ini_read_real(section, "session_ts", -1);
 	var file_f_ts = ini_read_real(section, "save_ts", -1);
@@ -241,7 +245,6 @@ function scr_load_save(ts) {
 	// move ins
 	global.Interface.Bots.load();
 	
-	// lost item
 	// something
 		
 	// return time info tuple

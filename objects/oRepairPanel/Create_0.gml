@@ -32,6 +32,8 @@ cost = noone;
 info_width = 128;
 info_x = global.gWidth - info_width;
 
+SPACING = 4;
+
 function fetch_active_panels() {
 	panels = [];
 	var len = array_length(global.data.Cluster.panels);

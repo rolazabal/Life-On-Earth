@@ -22,7 +22,7 @@ y_subspd = 0;
 
 ALARMS = {
 	Move: {index: 0, steps: 0},
-	Hop: {index: 1, steps: 26},
+	Hop: {index: 1, steps: 10},
 };
 
 // movement patterns
@@ -53,28 +53,18 @@ function apply_spd(s, d) {
 	x_subspd = x_tot % subp;
 	x_spd = (x_tot - x_subspd) / subp;
 	nx = x + x_spd;
-	/*inst = collision_rectangle(nx, y + 16, nx + 32, y + 32, oCollisionBox, false, true);
-	if (inst != noone) {
-		x_spd = 0;
-		x_subspd = x_spd;
-	}*/
+
 	y_tot = round(lengthdir_y(s, d)) + y_subspd;
 	y_subspd = y_tot % subp;
 	y_spd = (y_tot - y_subspd) / subp;
 	ny = y + y_spd;
-	/*
-	inst = collision_rectangle(x, ny + 16, x + 32, ny + 32, oCollisionBox, false, true);
-	if (inst != noone) {
-		y_spd = 0;
-		y_subspd = y_spd;
-	}
-	*/
+
 	x += x_spd;
 	y += y_spd;
 	return point_distance(0, 0, x_spd, y_spd);
 }
 
-HOP_HEIGHT = 16;
+HOP_HEIGHT = 12;
 
 hopping = false;
 hop_factor = 0;

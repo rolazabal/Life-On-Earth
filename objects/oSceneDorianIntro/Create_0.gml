@@ -14,8 +14,8 @@ dorian = noone;
 
 diag = noone;
 
-DORIAN_SPD = 24;
-PLAYER_SPD = 24;
+DORIAN_SPD = 32;
+PLAYER_SPD = 32;
 
 WAIT_STEPS = 80;
 C_ALARM = 2;

@@ -124,11 +124,16 @@ function death() {
 	}
 	// roll for bot
 	r = round(random_range(0, len - 1));
-	// in case instance is active, deactivate it
-	set_state(r, false);
 	// remove bot and add grave
-	var _bot = global.data.Cluster.bots[r].bot;
-	array_delete(global.data.Cluster.bots, r, 1);
+	bury_bot(r);
+}
+
+function bury_bot(index) {
+	// in case instance is active, deactivate it
+	set_state(index, false);
+	
+	var _bot = global.data.Cluster.bots[index].bot;
+	array_delete(global.data.Cluster.bots, index, 1);
 	var grave = {
 		bot: _bot,
 		type: round(random_range(0, sprite_get_number(sTomb) - 1)),
@@ -174,7 +179,7 @@ function move_in() {
 		};
 		array_push(global.data.Cluster.bots, entry);
 	}
-	// queue cutscene
+	// queue move in
 	ds_queue_enqueue(move_in_queue, selected);
 }
 
@@ -241,6 +246,13 @@ function load() {
 		ds_queue_enqueue(move_in_queue, move_in);
 	}
 	
+	// lost item
+	var lost_item_owner = ini_read_string("Cluster", "lost_item", "");
+	
+	if (lost_item_owner != "") {
+		new_lost_item(lost_item_owner);
+	}
+	
 	ini_close();
 	
 	register_bots();
@@ -292,7 +304,7 @@ function clock_update(isNewDay) {
 	
 	r = round(random_range(0, b_len - 1));
 	var bot = global.data.Cluster.bots[r].bot;
-	new_lost_item(bot);
+	new_lost_item(bot.name);
 }
 
 function init_random_bots() {
@@ -316,8 +328,10 @@ function init_random_bots() {
 	}	
 }
 
-function new_lost_item(bot) {	
-	global.data.Cluster.lost_item = bot.name;
+function new_lost_item(name) {	
+	global.data.Cluster.lost_item = name;
+	
+	global.Items.lost_item.description = string_replace_all(lost_item_description, "%", name);
 }
 
 global.Interface.Clock.add_listener(object_index);
@@ -369,6 +383,10 @@ morale_dialogue = [
 
 // DIAG_TIME
 time_dialogue = [
+	[ // dusk
+		[["It's scary at this hour,^ no?", 2, 2]],
+		[["Sometimes things don't go according to plan.^ That's okay.", 2, 0]],
+	],
 	[ // dawn
 		[["They say the early job gets the RAM.", 2, 2]],
 		[["Good morning!", 2, 0]],
@@ -382,11 +400,9 @@ time_dialogue = [
 		[["The stars inspire me.", 2, 2]],
 		[["This is the perfect time to be outside.", 2, 0]],
 	],
-	[ // dusk
-		[["It's scary at this hour,^ no?", 2, 2]],
-		[["Sometimes things don't go according to plan.^ That's okay.", 2, 0]],
-	],
 ];
+
+TIME_THRES = [5, 9, 17, 24];
 
 // DIAG_FISHER
 fisher_dialogue = [
@@ -458,9 +474,19 @@ function get_dialogue(name) {
 			var r = round(random_range(0, len - 1));
 			return morale_dialogue[morale][r];
 		case 1:
-			var delta = (global.Interface.Clock.day_mins - global.clock_vars.minutes) / global.Interface.Clock.day_mins;
+			var hour = floor(global.clock_vars.minutes / 60);
 			
-			var arr = time_dialogue[clamp(floor(delta * 4), 0, 3)];
+			var i = 0;
+			
+			while (i < 4) {
+				if (hour < TIME_THRES[i]) {
+					break;	
+				}
+				
+				i ++;
+			}
+			
+			var arr = time_dialogue[clamp(i, 0, 3)];
 			var len = array_length(arr);
 			var r = round(random_range(0, len - 1));
 			

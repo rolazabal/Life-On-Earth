@@ -4,10 +4,8 @@ States = {
 };
 state = States.Normal;
 text = "";
-hp_string = " E: ";
-hp_string_width = string_width(hp_string);
+hp_string = "E:";
 hp_bar_width = sprite_get_width(sHpBar);
-hp_display_width = hp_string_width + hp_bar_width * (global.data.Player.max_hp + 1);
 
 hidden = false;
 
@@ -20,6 +18,8 @@ health_color = c_white;
 health_warn = false;
 
 opaque = false;
+
+SPACING = 4;
 
 function hide() {
 	hidden = true;	

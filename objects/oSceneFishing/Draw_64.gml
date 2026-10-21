@@ -5,7 +5,7 @@ draw_set_font(fText);
 
 switch(state) {
 	case States.game:
-		draw_text(draw_x, button_gui_y + 64, "score: " + string(points));
+		//draw_text(draw_x, button_gui_y + 64, "score: " + string(points));
 
 		for (var i = 0; i < b_len; i++) {
 			var cur = buttons[i];
@@ -28,6 +28,25 @@ switch(state) {
 			draw_set_color(m.color);
 			draw_text(m._x, m._y, m.text);
 		}
+		
+		// draw progress bar
+		if (level == noone) {
+			exit;	
+		}
+		
+		var pct = (level.total_time - alarm[3]) / level.total_time;
+		
+		draw_set_color(P_BAR_COLOR);
+		draw_rectangle(0, global.GUI_HEIGHT - P_BAR_HEIGHT, global.GUI_WIDTH * pct, global.GUI_HEIGHT, false);
+		
+		pct = points / (level.track_len * Awards.perfect.amt);
+		
+		draw_set_color(c_black);
+		draw_set_font(fText);
+		draw_set_halign(fa_center);
+		draw_text(global.GUI_WIDTH / 2, global.GUI_HEIGHT - P_BAR_HEIGHT, string(pct) + "%");
+		
+		draw_set_halign(fa_left);
 		break;
 	case States.done:
 		var pct = points / (level.track_len * Awards.perfect.amt);

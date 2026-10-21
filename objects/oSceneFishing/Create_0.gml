@@ -285,6 +285,9 @@ function init_game() {
 	points = 0;
 
 	alarm[alarm_index] = start_delay;
+	
+	alarm[3] = level.total_time;
+	
 	state = States.game;
 	
 	run_time = 0;
@@ -398,3 +401,6 @@ function get_prize(pct) {
 	
 	return arr[r].item;
 }
+
+P_BAR_COLOR = c_yellow;
+P_BAR_HEIGHT = 20;

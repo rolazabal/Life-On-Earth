@@ -174,6 +174,8 @@ switch(seq) {
 		break;
 	case 19:
 		if (dorian.distance == 0) {
+			scr_play_sfx(sfxDoor);
+			
 			instance_destroy(dorian);
 			
 			global.Interface.Hud.pull();

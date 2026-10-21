@@ -1,5 +1,5 @@
 global.Interface.Hud.set_opaque(true);
-
+// TODO: make sale on all items if monday (then no saving is required)
 title = "Trade";
 x1 = 0;
 y1 = global.Interface.Hud.height;
@@ -19,13 +19,18 @@ held = 0;
 
 parent = oShopMenu;
 
-sale = (room == rWorkshop && global.data.Shop.sale != noone);
+SALE_DAY = 1;
+
+sale = (room == rWorkshop && global.week_day == SALE_DAY);
+
+SALE_MULT = .6;
 
 inventory = global.Interface.Game.get_shop_inventory();
 
 selected_item = noone;
 selected_cost = {};
-onSale = false;
+
+SPACING = 4;
 
 function _delete() {
 	global.Interface.Hud.set_opaque(false);
@@ -41,18 +46,16 @@ function update_desc() {
 	
 	selected_item = inventory[c_box.cursor];
 	
-	onSale = (sale && selected_item == global.data.Shop.sale);
-	
 	update_cost();
 	
 	t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, selected_item.description, 1, 0, true, false);
 }
 
 function update_cost() {
-	selected_cost = get_number_cost(selected_item.cost, onSale);	
+	selected_cost = get_number_cost(selected_item.cost);	
 }
 
-function get_number_cost(cost, onSale) {
+function get_number_cost(cost) {
 	var ret = {};
 	
 	var names = struct_get_names(cost);
@@ -61,8 +64,8 @@ function get_number_cost(cost, onSale) {
 	for (var i = 0; i < n_len; i ++) {
 		var price = cost[$ names[i]];
 		
-		if (onSale) {
-			price = ceil(price / 2);
+		if (sale) {
+			price = ceil(price * SALE_MULT);
 		}
 		
 		struct_set(ret, names[i], price * number);

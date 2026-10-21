@@ -1,5 +1,7 @@
 global.Interface.Hud.set_opaque(true);
 
+SPACING = 4;
+
 States = {
 	Select: 0,
 	Place: 1,

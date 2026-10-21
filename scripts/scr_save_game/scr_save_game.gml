@@ -99,8 +99,9 @@ function scr_save_game() {
 					ini_write_real(section, "day", g.day);
 				}
 				// lost item
-				ini_write_real(sections[i], "lost_item", global.data.Cluster.lost_item != noone);
-				ini_write_string(sections[i], "item_owner", global.data.Cluster.lost_item);
+				if (global.data.Cluster.lost_item != noone) {
+					ini_write_string(sections[i], "lost_item", global.data.Cluster.lost_item);
+				}
 				break;
 			case "Progress":
 				var keys = struct_get_names(global.data[$ sections[i]]);

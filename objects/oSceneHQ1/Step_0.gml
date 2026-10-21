@@ -5,8 +5,6 @@ if (!active) {
 switch(seq) {
 	case 0:
 		if (player.y < PLAYER_Y) {
-			player.anim_state = player.AnimStates.WALK;
-			
 			player.apply_spd(PLAYER_SPD, global.Directions.S);
 		} else {
 			player.y = PLAYER_Y;

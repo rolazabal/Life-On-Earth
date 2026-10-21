@@ -1,7 +1,6 @@
 WARP_X = 32;
 WARP_Y = 32;
-LEVELS = [100, 1000];
-LEVEL_NO = 2;
+
 WARPS = [
 	{_room: rHouse1, _x: 240, _y: 256},
 	{_room: rHouse2, _x: 240, _y: 256},
@@ -23,15 +22,7 @@ function clock_update() {
 }
 
 function update_appearance() {
-	var i = 0;
-	
-	while (i < LEVEL_NO) {
-		if (global.data.Shop.accumulation < LEVELS[i]) {
-			break;	
-		}
-		
-		i ++;
-	}
+	var i = global.Interface.Game.linn_get_level();
 	
 	warp.target_room = WARPS[i]._room;
 	warp.target_x = WARPS[i]._x;

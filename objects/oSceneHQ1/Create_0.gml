@@ -34,8 +34,8 @@ skipp = noone;
 player = oPlayer;
 
 PLAYER_Y = 272;
-PLAYER_SPD = 20;
-SKIPP_SPD = 20;
+PLAYER_SPD = 32;
+SKIPP_SPD = 32;
 SKIPP_X = 256;
 SKIPP_Y = 320;
 
@@ -47,6 +47,10 @@ function initialize() {
 	global.Interface.Game.inventory_add_item(global.Items.mega_batteries, 3);
 
 	player.deactivate();
+	
+	player.anim_state = player.AnimStates.WALK;
+	
+	player.dir = global.Directions.S;
 
 	active = true;
 }

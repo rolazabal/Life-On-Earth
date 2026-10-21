@@ -151,18 +151,21 @@ function init_day(is_simulated) {
 		return;	
 	}
 	
+	// bad ending checks
+	if (global.data.Progress.bad_end) {
+		return;	
+	}
+	
+	var b_len = array_length(global.data.Cluster.bots);
+	
+	if (b_len == 0) {
+		global.Interface.Game.bad_ending();
+		
+		return;
+	}
+	
 	// populate day queue
 	scr_populate_DayQueue();
-	
-	// shop sale
-	if (global.week_day == 1) {
-		var arr = global.Interface.Game.get_shop_inventory();
-		
-		var r = round(random_range(0, array_length(arr) - 1));
-		global.data.Shop.sale = arr[r];
-	} else {
-		global.data.Shop.sale = noone;	
-	}
 	
 	// easter egg
 	var ts = date_current_datetime();

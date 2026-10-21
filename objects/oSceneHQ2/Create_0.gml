@@ -31,8 +31,8 @@ skipp = noone;
 
 player = noone;
 
-PLAYER_SPD = 20;
-SKIPP_SPD = 20;
+PLAYER_SPD = 32;
+SKIPP_SPD = 32;
 
 PAUSE_STEPS = 30;
 

@@ -35,7 +35,6 @@ function init_globals() {
 		],
 		Time: {
 			session_ts: 0,
-			//minutes: 0,
 			days_passed: 0,
 		},
 		Settings: {
@@ -78,7 +77,6 @@ function init_globals() {
 		Milestones: ds_priority_create(),
 		Shop: {
 			accumulation: 0,
-			sale: noone
 		},
 		Progress: {
 			locked_treasures: [],
@@ -255,6 +253,23 @@ function init_globals() {
 			global.Items.bread_crumbs
 		]
 	];
+	
+	global.LINN_LEVEL_THRES = [100, 1000];
+	global.LINN_LEVEL_NO = 2;
+}
+
+function linn_get_level() {
+	var i = 0;
+	
+	while (i < global.LINN_LEVEL_NO) {
+		if (global.data.Shop.accumulation < global.LINN_LEVEL_THRES[i]) {
+			break;	
+		}
+		
+		i ++;
+	}
+	
+	return i;
 }
 
 function get_shop_inventory() {
@@ -384,15 +399,21 @@ function start_session() {
 	// load save
 	var save_val = scr_load_save(global.data.Time.session_ts);
 	
-	global.Interface.Clock.start_time_session(save_val);
-	
 	if (save_val == noone) {
 		global.Interface.Bots.init_random_bots();
 		
+		global.Interface.Clock.start_time_session(save_val);
+		
 		scene_generic(oSceneIntro);
-	} else if (BAD_END_THRES < save_val[0]) {
-		global.data.Progress.bad_end = true;
+	} else if (BAD_END_THRES < save_val[0] || (global.debug && keyboard_check(ord("B")))) {
+		global.Interface.Clock.start_time_session(save_val);
+		
+		bad_ending();
+		
+		scene_generic(oSceneContinue);
 	} else {
+		global.Interface.Clock.start_time_session(save_val);
+		
 		scr_save_game();
 		
 		scene_generic(oSceneContinue);
@@ -509,7 +530,6 @@ function return_lost_item() {
 	global.data.Cluster.lost_item = noone;
 		
 	var index = inventory_has_item(global.Items.lost_item);
-	//var index = array_get_index(global.data.Inventory, global.Items.lost_item);
 	
 	if (index == -1) {
 		return;	
@@ -523,12 +543,6 @@ randomize();
 init_globals();
 
 inputs();
-
-slot_inventory = [
-	{item: global.Items.batteries, quant: 5},
-	{item: global.Items.attruff_juice, quant: 6},
-	{item: global.Items.locator, quant: 10}
-];
 
 function inventory_add_item(item, quantity) {
 	var index = inventory_has_item(item);
@@ -587,4 +601,22 @@ function inventory_has_item(item) {
 	}
 	
 	return -1;	
+}
+
+function bad_ending() {
+	global.data.Progress.bad_end = true;
+	
+	var b_len = array_length(global.data.Cluster.bots);
+			
+	repeat (b_len) {
+		// bury all bots
+		global.Interface.Bots.bury_bot(0);	
+	}
+	
+	// get rid of move ins
+	ds_queue_clear(global.Interface.Bots.move_in_queue);
+	
+	// fix clock vars
+	global.clock_vars.shop_open = true;
+	global.clock_vars.house_open = true;
 }
