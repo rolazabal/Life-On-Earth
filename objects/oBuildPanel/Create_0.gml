@@ -58,7 +58,6 @@ cursor = noone;
 
 function return_to_shop() {
 	global.Interface.Bots.show();
-	global.Interface.Hud.display_hp();
 	instance_destroy(cursor);
 	room_goto(rWorkshop);
 }

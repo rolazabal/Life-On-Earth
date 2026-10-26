@@ -8,8 +8,8 @@
   "name":"oStructFarm3",
   "overriddenProperties":[],
   "parent":{
-    "name":"Structures",
-    "path":"folders/Objects/Desert/Structures.yy",
+    "name":"Farms",
+    "path":"folders/Objects/Desert/Structures/Farms.yy",
   },
   "parentObjectId":{
     "name":"oStructParent",

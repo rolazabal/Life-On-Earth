@@ -41,13 +41,20 @@ function default_state() {
 
 function initialize() {
 	image_speed = 0;
+	
 	var state = get_state();
+	
 	image_index = state;
+	
 	if (!state) {
 		l_len = array_length(loot);
-		if (l_len < 1) {
-			add_loot(global.Items.batteries, 1);
-			l_len ++;
+		
+		if (l_len > 0) {
+			return;
 		}
+		
+		add_loot(global.Items.batteries, 1);
+		
+		l_len ++;
 	}
 }

@@ -12,10 +12,10 @@ switch(room) {
 		
 		global.Interface.Camera.set_shader(true);
 		
-		handle_panels();
-		
 		if (global.data.Progress.bad_end) {
 			scr_play_bgm(ambEerie);
+			
+			handle_panels();
 			
 			exit;
 		}
@@ -24,7 +24,11 @@ switch(room) {
 		
 		if (global.data.Progress.dorian_intro) {
 			scene_generic(oSceneDorianIntro);
+			
+			method_call(create_solar_panel, DORIAN_INTRO_PANEL);
 		}
+		
+		handle_panels();
 		break;
 	case rWorkshop:
 		global.Interface.Camera.set_shader(false);

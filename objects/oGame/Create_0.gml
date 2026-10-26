@@ -1,7 +1,7 @@
 function init_globals() {
 	// TODO: change variables that dont change to be immutable macros
 	
-	global.debug = true;
+	global.debug = false;
 	
 	global.week_day = 0;
 	
@@ -27,11 +27,11 @@ function init_globals() {
 			hp: 1,
 		},
 		Inventory: [
-			{item: global.Items.batteries, quant: 5},
+			/*{item: global.Items.batteries, quant: 5},
 			{item: global.Items.attruff_juice, quant: 20},
 			{item: global.Items.bomb, quant: 20},
 			{item: global.Items.locator, quant: 20},
-			{item: global.Items.bread_crumbs, quant: 30}
+			{item: global.Items.bread_crumbs, quant: 30}*/
 		],
 		Time: {
 			session_ts: 0,
@@ -45,14 +45,14 @@ function init_globals() {
 			completed: false,
 		},
 		Resources: {
-			rock: 4000,
-			metal: 4000,
-			plastic: 4000,
+			rock: 0,
+			metal: 0,
+			plastic: 0,
 		},
 		Reserve: {
-			rock: 500,
-			metal: 500,
-			plastic: 500,
+			rock: 0,
+			metal: 0,
+			plastic: 0,
 		},
 		Cluster: {
 			bots: [
@@ -250,7 +250,8 @@ function init_globals() {
 			global.Items.invisibility_juice,
 			global.Items.mega_batteries,
 			global.Items.attract_juice,
-			global.Items.bread_crumbs
+			global.Items.bread_crumbs,
+			global.Items.ultra_battery,
 		]
 	];
 	
@@ -348,6 +349,8 @@ function inputs() {
 	right_latch = !(h_axis > 0);
 	left_latch = !(h_axis < 0);
 }
+
+DORIAN_INTRO_PANEL = [128 - 32, 576, 0];
 
 function create_solar_panel(_x, _y, type) {
 	// add solar panel
@@ -527,6 +530,8 @@ function deduct_cost(cost, shopAccumulate) {
 }
 
 function return_lost_item() {
+	global.Interface.Bots.boost_morale(global.Interface.Bots.return_lost_item_morale_boost);
+	
 	global.data.Cluster.lost_item = noone;
 		
 	var index = inventory_has_item(global.Items.lost_item);

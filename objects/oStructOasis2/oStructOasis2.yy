@@ -8,8 +8,8 @@
   "name":"oStructOasis2",
   "overriddenProperties":[],
   "parent":{
-    "name":"Structures",
-    "path":"folders/Objects/Desert/Structures.yy",
+    "name":"Oasis",
+    "path":"folders/Objects/Desert/Structures/Oasis.yy",
   },
   "parentObjectId":{
     "name":"oStructParent",

@@ -67,6 +67,15 @@ function scr_load_save(ts) {
 	global.data.Resources.rock = file_rock;
 	global.data.Resources.metal = file_metal;
 	global.data.Resources.plastic = file_plastic;
+	
+	// reserve
+	section = "Reserve";
+	file_rock = ini_read_real(section, "rock", 0);
+	file_metal = ini_read_real(section, "metal", 0);
+	file_plastic = ini_read_real(section, "plastic", 0);
+	global.data.Reserve.rock = file_rock;
+	global.data.Reserve.metal = file_metal;
+	global.data.Reserve.plastic = file_plastic;
 		
 	// bots
 	global.data.Cluster.bots = [];

@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sWallVertical",
-    "path":"sprites/sWallVertical/sWallVertical.yy",
+    "name":"sWallV",
+    "path":"sprites/sWallV/sWallV.yy",
   },
   "spriteMaskId":null,
   "visible":false,

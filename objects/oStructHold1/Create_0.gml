@@ -112,9 +112,10 @@ add_obj(480, 256, oBlock2Hor);
 add_obj(288, 256, oBlock2Hor);
 add_obj(448, 256, oBattery);
 add_obj(288, 256, oBattery);
-/*
+
 set_chest();
-chest.add_loot(global.Items.invisibility_juice, 0.25);
-chest.add_loot(global.Items.attract_juice, 0.25);
-chest.add_loot(global.Items.buff_juice, .5);
-*/
+
+chest.add_loot(global.Items.invisibility_juice, .15);
+chest.add_loot(global.Items.buff_juice, .15);
+chest.add_loot(global.Items.bread_crumbs, .1);
+chest.add_loot(global.Items.batteries, .6);

@@ -16,6 +16,7 @@ morale_allowance = morale_daily_allowance;
 talk_morale_boost = .1;
 build_morale_boost = .5;
 repair_morale_bost = .25;
+return_lost_item_morale_boost = .25;
 
 function boost_morale(amount) {
 	var n_allowance = clamp(morale_allowance - amount, 0, morale_daily_allowance);
@@ -493,13 +494,13 @@ function get_dialogue(name) {
 			return arr[r];
 		case 2:
 			if (morale > 2 && random_range(0, 1) <= 0.5) {
-				var check = get_gift();
+				var check = get_reserve_gift();
 				
 				if (check != false) {
 					global.data.Reserve[$ check[0]] -= check[1];
 					global.data.Resources[$ check[0]] += check[1];
 					
-					return [["Here have " + string(check[1]) + " " + check[0], 2, 2]];
+					return [["Here,^ have " + string(check[1]) + " " + check[0] + "(s).", 2, 2]];
 				}
 			}
 			
@@ -543,7 +544,7 @@ function update_lore_text(delta) {
 }
 
 /// @desc	returns false if reserve is empty, an array [{string} name of the resource, {real} amount] otherwise
-function get_gift() {
+function get_reserve_gift() {
 	var names = struct_get_names(global.data.Reserve);
 	
 	var havers = [];
@@ -578,8 +579,16 @@ function get_gift() {
 }
 
 // TODO: make morale update EOD in clock init_day function
+
+RESERVE_MORALE_THRES = 2;
+
+RESERVE_ADD_RANGES = [
+	[1, 10],
+	[10, 20]
+];
+
 function update_reserve() {
-	if (morale <= 2) {
+	if (morale < RESERVE_MORALE_THRES) {
 		return;	
 	}
 	
@@ -587,8 +596,10 @@ function update_reserve() {
 	
 	repeat (array_length(global.data.Cluster.bots)) {
 		var r = round(random_range(0, array_length(names) - 1));
+		
+		var range = RESERVE_ADD_RANGES[clamp(morale - RESERVE_MORALE_THRES, 0, 1)];
 	
-		var amount = round(random_range(1, 5));
+		var amount = round(random_range(range[0], range[1]));
 	
 		global.data.Reserve[$ names[r]] += amount;
 	}

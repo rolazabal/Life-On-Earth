@@ -20,14 +20,6 @@ switch(state) {
 
 			draw_sprite_ext(sButtonRing, 0, draw_x + butt._x, draw_y + butt._y, 1 + pct, 1 + pct, 0, c_yellow, 1);
 		}
-		// draw messages
-		var m_len = array_length(messages);
-		for (var i = 0; i < m_len; i ++) {
-			var m = messages[i];
-	
-			draw_set_color(m.color);
-			draw_text(m._x, m._y, m.text);
-		}
 		
 		// draw progress bar
 		if (level == noone) {
@@ -47,6 +39,16 @@ switch(state) {
 		draw_text(global.GUI_WIDTH / 2, global.GUI_HEIGHT - P_BAR_HEIGHT, string(pct) + "%");
 		
 		draw_set_halign(fa_left);
+		
+		// draw messages
+		var m_len = array_length(messages);
+		draw_set_font(fMsgText);
+		for (var i = 0; i < m_len; i ++) {
+			var m = messages[i];
+	
+			draw_set_color(m.color);
+			draw_text(m._x, m._y, m.text);
+		}
 		break;
 	case States.done:
 		var pct = points / (level.track_len * Awards.perfect.amt);

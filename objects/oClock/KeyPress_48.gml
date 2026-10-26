@@ -1,3 +1,7 @@
+if (!global.debug) {
+	exit;	
+}
+
 process_energy(day_mins - global.clock_vars.minutes + 1);
 
 global.clock_vars.minutes = day_mins;

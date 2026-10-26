@@ -6,7 +6,7 @@ chest = noone;
 
 //
 signs = [];
-sign_index = 0;
+sign_index = -1;
 
 safe = true;
 
@@ -22,7 +22,9 @@ function next_sign() {
 	var len = array_length(signs);
 	
 	if (len == 0) {
-		array_push(signs, "I forgot to set the sign text,^ sorry!");	
+		array_push(signs, "I forgot to set the sign text,^ sorry!");
+		
+		len ++;
 	}
 	
 	var ret = sign_index + 1;

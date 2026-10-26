@@ -8,8 +8,8 @@
   "name":"oStructShrine5",
   "overriddenProperties":[],
   "parent":{
-    "name":"Structures",
-    "path":"folders/Objects/Desert/Structures.yy",
+    "name":"Shrines",
+    "path":"folders/Objects/Desert/Structures/Shrines.yy",
   },
   "parentObjectId":{
     "name":"oStructParent",

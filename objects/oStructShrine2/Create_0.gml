@@ -21,7 +21,8 @@ add_obj(192, 0, oPillar);
 add_obj(96, 0, oPillar);
 
 set_chest();
-chest.add_loot(global.Items.batteries, .4);
-chest.add_loot(global.Items.buff_juice, .2);
-chest.add_loot(global.Items.hot_juice, .2);
-chest.add_loot(global.Items.bread_crumbs, .2);
+
+chest.add_loot(global.Items.battery, .35);
+chest.add_loot(global.Items.batteries, .35);
+chest.add_loot(global.Items.hot_juice, .15);
+chest.add_loot(global.Items.buff_juice, .15);

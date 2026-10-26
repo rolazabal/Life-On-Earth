@@ -331,3 +331,11 @@ add_obj(128, 1952, oBlock2Ver);
 add_obj(160, 2112, oBlock2Hor);
 add_obj(128, 2112, oBlock);
 add_obj(128, 2048, oBlock2Ver);
+
+set_chest();
+
+chest.add_loot(global.Items.invisibility_juice, .15);
+chest.add_loot(global.Items.buff_juice, .15);
+chest.add_loot(global.Items.bread_crumbs, .1);
+chest.add_loot(global.Items.mega_batteries, .3);
+chest.add_loot(global.Items.ultra_battery, .3);

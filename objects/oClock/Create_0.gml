@@ -143,8 +143,9 @@ function init_day(is_simulated) {
 	// execute milestone scripts
 	process_milestones();
 	
-	//update bot morale
+	//update bot stuff
 	global.Interface.Bots.update_morale();
+	global.Interface.Bots.update_reserve();
 
 	// end if simulated
 	if (is_simulated) {

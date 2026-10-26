@@ -8,8 +8,8 @@
   "name":"oStructPost3",
   "overriddenProperties":[],
   "parent":{
-    "name":"Structures",
-    "path":"folders/Objects/Desert/Structures.yy",
+    "name":"Posts",
+    "path":"folders/Objects/Desert/Structures/Posts.yy",
   },
   "parentObjectId":{
     "name":"oStructParent",

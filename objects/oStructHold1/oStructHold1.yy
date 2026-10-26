@@ -8,8 +8,8 @@
   "name":"oStructHold1",
   "overriddenProperties":[],
   "parent":{
-    "name":"Structures",
-    "path":"folders/Objects/Desert/Structures.yy",
+    "name":"Holds",
+    "path":"folders/Objects/Desert/Structures/Holds.yy",
   },
   "parentObjectId":{
     "name":"oStructParent",

@@ -31,9 +31,18 @@ switch(state) {
 				var cost = global.panel_types[selected_type].cost;
 				global.Interface.Game.deduct_cost(cost, true);
 				
-				oGame.create_solar_panel(cursor.x, cursor.y, selected_type);
+				global.Interface.Game.create_solar_panel(cursor.x, cursor.y, selected_type);
+				
 				instance_destroy(cursor);
-				return_to_shop();
+				
+				global.Interface.Game.handle_panels();
+				
+				//return_to_shop();
+				scr_play_sfx(sfxBuild);
+				
+				global.Interface.Hud.display_hp();
+				
+				t_box = scr_dialogue([[build_text, 2, 0]], false);
 				
 				state = States.End;
 			} else {
@@ -48,7 +57,8 @@ switch(state) {
 		break;
 	case States.End:
 		if (!instance_exists(t_box)) {
-			_delete();	
+			return_to_shop();
+			state = States.Transition;
 		}
 		break;
 }

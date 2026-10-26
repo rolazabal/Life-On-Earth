@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sWallHorizontal",
-    "path":"sprites/sWallHorizontal/sWallHorizontal.yy",
+    "name":"sWallH",
+    "path":"sprites/sWallH/sWallH.yy",
   },
   "spriteMaskId":null,
   "visible":false,
