@@ -51,7 +51,7 @@
 			}
 			switch(selection) {
 				case 2:
-					c_box2 = scr_choice(c_x1 - CONFIRM_BOX_WIDTH, c_y1, c_x1, c_y1 * 2, confirm_choices);
+					c_box2 = scr_choice(c_x1 - CONFIRM_BOX_WIDTH, c_y1, c_x1, 0/*c_y1 * 2*/, confirm_choices);
 					c_box2.cursor ++;
 					state = States.Reset;
 					break;
@@ -67,8 +67,9 @@
 					state = States.Settings;
 					panel = instance_create_layer(0, c_y1, "Persistent", oSettingsPanel);
 					panel.menu = id;
-					panel.y2 = c_y2;
-					panel.x2 = c_x1
+					panel.y1 = c_y1;
+					panel.y2 = c_box.y2;
+					panel.x2 = c_x1;
 					break; // settings
 				case 4:
 					game_end();

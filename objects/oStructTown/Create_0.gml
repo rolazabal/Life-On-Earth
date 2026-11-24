@@ -112,8 +112,8 @@ add_obj(448, 192, oPillar);
 add_obj(256, 192, oPillar);
 add_obj(448, 288, oPillar);
 
-set_sign("{gThanks to you, ... act ... service of this world.");
-set_sign("{g... accept ... allowance for passion.");
+set_sign("ruins1");
+set_sign("ruins2");
 
 set_chest();
 

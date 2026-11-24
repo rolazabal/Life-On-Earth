@@ -1,0 +1,11 @@
+{
+	"default": [["{gI forgot to set this sign's text.^ Oops.", 2, 0]],
+	"town-sw": [["{gWest - Lagoon\n^South - ???\nJoin us on Sunday's!^ -the fishing association", 2, 0]],
+	"town-ne": [["{gNorth - Cemetery\n^East - Desert", 2, 0]],
+	"hq": [["{gHeadquarters for the treasurehunters guild.", 2, 0]],
+	"workshop": [["{gMy workshop is open 8-22 on weekdays and 8-20 otherwise!^ Sales on Monday's!^\n- Dorian", 2, 0]],
+	"desert": [["{gI'm not lost,^ you are! ^\nSigned,^ a fellow wanderer.", 2, 0]],
+	"ruins1": [["{gThanks to you, ... act ... service of this world.", 2, 0]],
+	"ruins2": [["{g... accept ... allowance for passion.", 2, 0]],
+	"door": [["The door is locked.", 2, 0]],
+}

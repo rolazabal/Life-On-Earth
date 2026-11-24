@@ -1,1 +1,1 @@
-dialogue = [["{gNorth - Cemetery\n^East - Desert", 2, 0]];
+key = "town-ne";

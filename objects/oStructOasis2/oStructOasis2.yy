@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sStructOasis2",
-    "path":"sprites/sStructOasis2/sStructOasis2.yy",
+    "name":"sOasis2",
+    "path":"sprites/sOasis2/sOasis2.yy",
   },
   "spriteMaskId":null,
   "visible":false,

@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":105.0,
+  "duration":105.68252,
   "exportDir":"",
   "name":"bgmHarpy",
   "parent":{

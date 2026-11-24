@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"sTreasureChest",
-    "path":"sprites/sTreasureChest/sTreasureChest.yy",
+    "name":"sChest",
+    "path":"sprites/sChest/sChest.yy",
   },
   "spriteMaskId":null,
   "visible":false,

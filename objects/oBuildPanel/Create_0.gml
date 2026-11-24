@@ -1,5 +1,9 @@
 global.Interface.Hud.set_opaque(true);
 
+FNT_TITLE = fItalyText;
+STR_TITLE = "Build";
+TITLE_HEIGHT = global.Interface.Hud.height;
+
 SPACING = 4;
 
 States = {
@@ -15,21 +19,21 @@ draw_set_font(fText);
 line_height = string_height("A");
 
 c_x1 = 0;
-c_y1 = global.Interface.Hud.height;
+c_y1 = TITLE_HEIGHT * 2;
 c_x2 = global.gWidth - info_width;
 c_y2 = global.textbox_y1;
 
 var choices = ["Solar panel I"];
 
-if (global.data.Progress.unlock2) {
+if (global.data.Progress.dorian_upgrades > 0) {
 	array_push(choices, "Solar panel II");
 }
 
-if (global.data.Progress.unlock4) {
+if (global.data.Progress.dorian_upgrades > 1) {
 	array_push(choices, "Solar panel III");
 }
 
-if (global.data.Progress.unlock6) {
+if (global.data.Progress.dorian_upgrades > 2) {
 	array_push(choices, "Solar panel IV");
 }
 

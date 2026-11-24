@@ -83,10 +83,39 @@ TREASURE_DIAG_PCT = .4;
 function talk() {
 	var dialogue = [];
 
-	var collected = global.data.Progress.locked_treasures;
+	//var collected = [];//global.data.Progress.locked_treasures;
 	
 	var check = false;
 	
+	var t_len = array_length(global.data.Progress.treasure);
+	
+	for (var i = 0; i < t_len; i ++) {
+		if (global.data.Progress.treasure[i] != 1) {
+			continue;
+		}
+		
+		if (check) {
+			array_push(dialogue, unlock_chain_text);	
+		}
+		
+		check = true;
+		
+		global.data.Progress.treasure[i] = 2;
+		
+		dialogue = array_concat(dialogue, treasure_dialogue[i]);
+		
+		switch(i) {
+			case 0:
+				global.data.Progress.dorian_intro = true;
+				break;
+			case 6:
+				scene_generic(oSceneCredits);
+				break;
+			default:
+				break;
+		}
+	}
+	/*
 	while(array_length(collected) > 0) {
 		check = true;
 		
@@ -112,7 +141,7 @@ function talk() {
 		if (index == 6) {
 			scene_generic(oSceneCredits);
 		}
-	}
+	}*/
 	// check results
 	if (!check) {
 		// no locked treasures

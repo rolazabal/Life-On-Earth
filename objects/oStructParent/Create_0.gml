@@ -14,26 +14,22 @@ function set_chest() {
 	chest = instance_create_layer(0, 0, "Instances", oChest);	
 }
 
-function set_sign(text) {
-	array_push(signs, text);	
+function set_sign(key) {
+	array_push(signs, key);	
 }
 
 function next_sign() {
 	var len = array_length(signs);
 	
 	if (len == 0) {
-		array_push(signs, "I forgot to set the sign text,^ sorry!");
+		array_push(signs, "default");
 		
 		len ++;
 	}
 	
-	var ret = sign_index + 1;
+	sign_index ++;
 	
-	if (ret < len) {
-		return ret;	
-	}
-	
-	return sign_index;
+	return clamp(sign_index, 0, len - 1);
 }
 
 function chest_set_loot(inst) {
@@ -72,11 +68,12 @@ function initialize(recreate) {
 			if (map[i].index == oChest) {
 				chest_set_loot(inst);
 			}
+			
 			array_push(stateful_obj, inst);
 			continue;
 		}
 		if (map[i].index == oSign) {
-			inst.dialogue = [[signs[next_sign()], 2, 0]];
+			inst.key = signs[next_sign()];
 		}
 	}
 	chest_destroy();

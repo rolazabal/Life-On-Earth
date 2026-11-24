@@ -45,30 +45,40 @@ struct_range = [.4, .5];
 
 // structures
 base_structures = [
-	{index: oStructShrine1, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine2, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine3, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine4, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine5, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine6, weight: 1, singleton: false, safe: false},
-	{index: oStructOil, weight: 1, singleton: false, safe: false},
-	{index: oStructOasis1, weight: 1, singleton: false, safe: true},
-	{index: oStructOasis2, weight: 3, singleton: false, safe: true},
+	{index: oStructOil, weight: 2, singleton: false, safe: false},
+	{index: oStructOasis1, weight: .25, singleton: false, safe: false},
+	{index: oStructOasis2, weight: 3, singleton: false, safe: false},
+	{index: oStructOasis3, weight: .25, singleton: false, safe: false},
+	{index: oStructOasis4, weight: 3, singleton: false, safe: false},
+	{index: oStructOasis5, weight: 2, singleton: false, safe: false},
+	{index: oStructOasis6, weight: 2, singleton: false, safe: false},
 ];
 b_len = array_length(base_structures);
 
 other_structures = [
-	{index: oStructTown, weight: 20, singleton: true, safe: false},
+	{index: oStructTown, weight: 1, singleton: true, safe: false},
 	{index: oStructFarm1, weight: 1, singleton: true, safe: false},
 	{index: oStructHold1, weight: 1, singleton: true, safe: true},
 	{index: oStructFarm2, weight: 1, singleton: true, safe: false},
 	{index: oStructHold2, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm3, weight: 1, singleton: true, safe: false},
+	{index: oStructFarm3, weight: .5, singleton: true, safe: false},
 	{index: oStructHold3, weight: 1, singleton: true, safe: true},
-	{index: oStructPost1, weight: 1, singleton: false, safe: true},
-	{index: oStructPost2, weight: 1, singleton: false, safe: true},
-	{index: oStructPost3, weight: 1, singleton: false, safe: true},
-	{index: oStructNomad, weight: 1, singleton: true, safe: true},
+	{index: oStructPost1, weight: 2, singleton: false, safe: true},
+	{index: oStructPost2, weight: 1.25, singleton: false, safe: true},
+	{index: oStructPost3, weight: 1.25, singleton: false, safe: true},
+	{index: oStructNomad, weight: .25, singleton: true, safe: true},
+	{index: oStructShrine1, weight: 2, singleton: false, safe: false},
+	{index: oStructShrine2, weight: 2, singleton: false, safe: false},
+	{index: oStructShrine3, weight: 2, singleton: false, safe: false},
+	{index: oStructShrine4, weight: 2, singleton: false, safe: false},
+	{index: oStructShrine5, weight: 3, singleton: false, safe: false},
+	{index: oStructShrine6, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine1, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine2, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine3, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine4, weight: 1, singleton: false, safe: false},
+	{index: oStructShrine5, weight: 2, singleton: false, safe: false},
+	{index: oStructShrine6, weight: .5, singleton: false, safe: false},
 ];
 o_len = array_length(other_structures);
 
@@ -126,24 +136,32 @@ function process_structures() {
 	
 	_spawn[0] = true;
 	
-	if (prog.unlock1 || debug_states[0]) {
+	// shrines
+	_spawn[11] = true;
+	_spawn[12] = true;
+	_spawn[13] = true;
+	_spawn[14] = true;
+	_spawn[15] = true;
+	_spawn[16] = true;
+	
+	if (prog.treasure[0] == 2|| debug_states[0]) {
 			_spawn[0] = false;
 			_spawn[1] = true;
 	}
 	
-	if (prog.unlock2 || debug_states[1]) {
+	if (prog.treasure[1] == 2 || debug_states[1]) {
 		_spawn[1] = false;
 		_spawn[2] = true;
 		_spawn[3] = true;
 	}
 	
-	if (prog.unlock3 || debug_states[2]) {
+	if (prog.treasure[2] == 2 || debug_states[2]) {
 		_spawn[2] = false;
 	}
 	
-	if (prog.unlock4 || debug_states[3]) {
+	if (prog.treasure[3] == 2 || debug_states[3]) {
 		_spawn[3] = false;
-		if (prog.unlock3 || debug_states[2]) {
+		if (prog.treasure[2] == 2 || debug_states[2]) {
 			_spawn[4] = true;
 			_spawn[5] = true;
 			// posts
@@ -152,18 +170,32 @@ function process_structures() {
 		}
 	}
 	
-	if (prog.unlock5 || debug_states[4]) {
+	if (prog.treasure[4] == 2 || debug_states[4]) {
 		_spawn[4] = false;
 		_spawn[6] = true;
 		// posts
 		_spawn[9] = true;
+		// lower shrines
+		_spawn[11] = false;
+		_spawn[12] = false;
+		_spawn[13] = false;
+		_spawn[14] = false;
+		_spawn[15] = false;
+		_spawn[16] = false;
+		
+		_spawn[17] = true;
+		_spawn[18] = true;
+		_spawn[19] = true;
+		_spawn[20] = true;
+		_spawn[21] = true;
+		_spawn[22] = true;
 	}
 	
-	if (prog.unlock6 || debug_states[5]) {
+	if (prog.treasure[5] == 2 || debug_states[5]) {
 		_spawn[5] = false;	
 	}
 	
-	if (prog.unlock7 || debug_states[6]) {
+	if (prog.treasure[6] == 2 || debug_states[6]) {
 		_spawn[6] = false;	
 	}
 	
@@ -210,7 +242,7 @@ function generate() {
 	var alloted_area = random_range(w_area * struct_range[0], w_area * struct_range[1]);
 	w_area -= alloted_area;
 	
-	// get total weight
+	// get total weight structures
 	var struct_len = array_length(struct_dict);
 	var probability = [];
 	var weight_total = 0;
@@ -242,7 +274,9 @@ function generate() {
 		}
 	}
 	
-	var min_area = 1; //structure_get_area(base_structures[0]);
+	var p_len = struct_len;
+	
+	var min_area = 1;
 	while (alloted_area > min_area) {
 		var s_i = scr_random_index(probability);
 		var s = dict_get_structure(s_i);
@@ -250,7 +284,25 @@ function generate() {
 		ds_priority_add(structs, s, area);
 		alloted_area -= area;
 		if (s.singleton) {
-			probability[s_i] = 0;
+			struct_len --; // i think this is safe to manipulate here
+			
+			var dist = probability[s_i] / struct_len;
+			
+			// redistribute probabilities
+			for (var i = 0; i < p_len; i ++) {
+				if (i == s_i) {
+					probability[i] = 0;
+					
+					continue;
+				}
+				
+				if (probability[i] == 0) {
+					// singleton structure already placed, dont add dist
+					continue;	
+				}
+				
+				probability[i] += dist;
+			}
 		}
 	}
 	
@@ -294,16 +346,16 @@ function generate() {
 		var width = sprite_get_width(resource.type.sprite);
 		var height = sprite_get_height(resource.type.sprite);
 		var y_off = sprite_get_yoffset(resource.type.sprite);
-		var r_x = random_range(0, r_width);
-		var r_y = random_range(0, r_height);
+		var r_x = 0;
+		var r_y = 0;
 		var tries = 3;
 		while (tries > 0 && collision_rectangle(r_x, r_y + y_off, r_x + width, r_y + height, oCollisionBox, false, true) != noone) {
-			r_x = random_range(0, r_width);
-			r_y = random_range(0, r_height);
+			r_x = random_range(32, r_width - 64);
+			r_y = random_range(32, r_height - 64);
 			tries --;
 		}
 		w_area -= resource.area;
-		if (tries < 1) {
+		if (tries == 0) {
 			continue;
 		}
 		if (!recreate) {

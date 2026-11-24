@@ -37,6 +37,13 @@ function hit(points) {
 	} else {
 		global.Interface.Desert.res_dict[index] = hp;
 	}
+	
+	var pitch = 1;
+	
+	pitch = random_range(0.75, 1.15);
+	
+	audio_sound_pitch(type.sfx, pitch);
+	
 	scr_play_sfx(type.sfx);
 	alarm[0] = shake_time;	
 }

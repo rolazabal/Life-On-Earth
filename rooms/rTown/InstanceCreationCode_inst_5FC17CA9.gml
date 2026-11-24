@@ -1,1 +1,1 @@
-dialogue = [["{gMy workshop is open 8-22 on weekdays and 8-20 otherwise!^ Sales on Monday's!^\n- Dorian", 2, 0]];
+key = "workshop";

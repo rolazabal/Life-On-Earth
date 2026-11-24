@@ -1,0 +1,5 @@
+ANIM_STEPS = 15;
+
+alarm[0] = ANIM_STEPS;
+
+FRAMES = 4;

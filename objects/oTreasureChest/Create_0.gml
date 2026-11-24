@@ -1,7 +1,15 @@
 // Inherit the parent event
 event_inherited();
 
+fallback = true;
+
 function initialize(recreate) {
+	image_speed = 0;
+	
+	var state = get_state();
+	
+	image_index = state;
+	
 	if (!recreate) {
 		global.Interface.Desert.new_treasure(x, y, struct_index, state_index);
 	}
@@ -22,4 +30,8 @@ function open() {
 	var treasure = global.Treasures[t_index];
 	scene_dialogue([["You found the {y" + treasure.name + "}!", 2, 0]], noone);
 	scr_play_sfx(sfxPositive);
+}
+
+function default_state() {
+	return !(global.data.Progress.treasure[t_index] == 0);
 }

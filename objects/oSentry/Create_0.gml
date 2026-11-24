@@ -110,16 +110,20 @@ function despawn() {
 	state = States.Fade;
 }
 
+LOOT_RANGE = [4, 8];
+
 function defeat() {
 	spawner.deactivate();
 	
 	scr_play_sfx(sfxHitMetal);
 	
-	var yeild = round(random_range(1, 3));
+	var yeild = round(random_range(LOOT_RANGE[0], LOOT_RANGE[1]));
 	
 	repeat (yeild) {
 		instance_create_layer(x, y, "Instances", oMaterialMetal);	
 	}
+	
+	instance_create_layer(x, y, "Instances", oKill);
 	
 	instance_destroy();
 }

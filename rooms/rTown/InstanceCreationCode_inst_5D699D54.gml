@@ -1,1 +1,1 @@
-dialogue = [["{gWest - Lagoon\n^South - ???\nJoin us on Sunday's!^ -the fishing association", 2, 0]];
+key = "town-sw";

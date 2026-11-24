@@ -30,7 +30,20 @@ switch(anim_state) {
 	case AnimStates.HURT:
 		sprite_index = sPlayerFloor;
 	case AnimStates.ATTACK1:
+		break;
 	case AnimStates.ATTACK2:
+		if (!global.debug) {
+			break;
+		}
+		
+		var cur_box = S_Hit[image_index];
+		
+		var x1 = x + cur_box.x_off;
+		var x2 = x + cur_box.x_off + cur_box.width;
+		var y1 = y + cur_box.y_off;
+		var y2 = y + cur_box.y_off + cur_box.height;
+		
+		draw_sprite_ext(sFade, 0, x1, y1, (x2 - x1) / sprite_get_width(sFade), (y2 - y1) / sprite_get_height(sFade), 0, c_red, .5);
 		break;
 	default:
 		sprite_index = sPlayerIdle;

@@ -1,10 +1,10 @@
-dialogue = [["Hello!^ My name is Linn,^ pleasure to make your aquaintance.", 2, 2]];
+//dialogue = [["Hello!^ My name is Linn,^ pleasure to make your aquaintance.", 2, 2]];
 
 // facing
 dir = global.Directions.S;
 
 items = [
-	global.Items.ultra_battery,
+	global.Items.locator,
 	global.Items.bomb,
 	global.Items.attruff_juice
 ];

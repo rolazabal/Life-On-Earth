@@ -13,23 +13,26 @@ locked_desc = "???";
 treasures = [];
 names = [];
 
-var t_len = array_length(global.Treasures);
-for (var i = 0; i < t_len; i ++) {
+var t_len = array_length(global.data.Progress.treasure);
+for (var i = 0; i < t_len; i ++) {	
+	if (global.data.Progress.treasure[i] == 0) {
+		continue;
+	}
+	
 	var t = global.Treasures[i];
 	
-	if (global.data.Progress[$ t.unlock]) {
-		array_push(treasures, t);
-		array_push(names, t.name);
-	}
+	array_push(treasures, t);
+	array_push(names, t.name);
 }
 
+/*
 t_len = array_length(global.data.Progress.locked_treasures);
 for (var i = 0; i < t_len; i ++) {
 	var t = global.Treasures[global.data.Progress.locked_treasures[i]];
 	
 	array_push(treasures, t);	
 	array_push(names, t.name);
-}
+}*/
 
 image_width = sprite_get_width(sTreasures);
 
@@ -54,9 +57,9 @@ function update_desc() {
 	
 	selected_treasure = treasures[c_box.cursor];
 	
-	var desc = locked_desc
+	var desc = locked_desc;
 	
-	if (global.data.Progress[$ selected_treasure.unlock]) {
+	if (global.data.Progress.treasure[selected_treasure.slot] == 2) {
 		desc = selected_treasure.description;
 	}
 	

@@ -1,4 +1,4 @@
-if (!global.data.Progress.unlock1) {
+if (global.data.Progress.treasure[0] != 2) {
 	with (oCharMovement) {
 		instance_destroy();	
 	}

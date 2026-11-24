@@ -17,7 +17,7 @@ state = States.Select;
 c_x1 = global.gWidth - global.gWidth / 3 + 16;
 c_y1 = global.gHeight / 3;
 c_x2 = global.gWidth;
-c_y2 = c_y1 * 2 + 32;
+c_y2 = 0;// c_y1 * 2 + 32;
 
 confirm_choices = ["Delete all data", "Nevermind"];
 

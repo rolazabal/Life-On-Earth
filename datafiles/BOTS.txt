@@ -1,0 +1,82 @@
+{
+	"morale": [
+		[
+			[["You REALLY shouldn't bother people like this.", 2, 1]],
+			[["Happiness seems like a distant memory now.", 2, 0]],
+			[["I long for the days before you were around.", 2, 0]],
+			[["I want to leave this place,^ but I just don't know where I could go.", 2, 1]],
+			[["I believe we should start turning people away.^ It's not nice but,^ honestly,^ what do we have to offer them?", 2, 0]],
+			[["Have you been able to sleep lately?", 2, 1]],
+			[["...", 4, 0]],
+		],
+		[
+			[["Are you a tourist?", 2, 0]],
+			[["I am worried about our future...", 2, 0]],
+			[["Some people have no consideration for others,^ do they?", 2, 0]],
+			[["I had a nightmare last night.", 2 , 1]],
+			[["I'm sorry,^ have we met before?", 2, 0]],
+			[["My friend hangs around some bad people.", 2, 0], ["You didn't hear that from me though.", 2, 2]],
+			[["I can't keep asking Dorian for batteries everyday, can I?^ Please let things get better soon.", 2, 0]],
+			[["You ever notice how...^ Hm...^ Nevermind.^ I lost my train of thought.", 2, 0]],
+			[["As it turns out,^ I am capable inaction in the face of danger.", 2, 0]],
+		],
+		[ 
+			[["I have never seen a robot with hair.^ Wow.", 2, 2]],
+			[["Are you with the treasurehunters guild?", 2, 0]],
+			[["I've heard many stories of great treasures found in the desert.^ I find them hard to believe.", 2, 0]],
+			[["The solar farm powers our community.^ I don't think people thank Dorian enough,^ though.", 2, 0]],
+			[["Nice to meet you!", 2, 0]],
+			[["Some people are optimists,^ others are pessimists.^ Oh,^ me?^ I am actually a narcissist.", 2, 0]],
+			[["We can't help repeating ourselves sometimes.", 2, 0]],
+			[["I like to watch the sunset.", 2, 0], ["Sorry,^ are you more of a moon person?", 2, 0]],
+			[["As time passes, our solar panels degrade and eventually need maintenance.", 2, 0]],
+		],
+		[ 
+			[["Can I have hair like yours?", 2, 0]],
+			[["The head of treasurehunters guild has been away for quite a while.", 2, 0]],
+			[["Do you really think its true that Earth is billions of years old?", 2, 0]],
+			[["How dangerous is it out there?", 2, 0]],
+			[["So what if others think I am somehow defective?^ I know myself.", 2, 2]],
+			[["Fishing is such a thrill,^ there's all sorts of garbage in the lagoon!", 2, 2]],
+			[["It's a good day for a stroll,^ don't you think?", 2, 2]],
+			[["I met the silliest robot the other day...^ Don't get me started on them.", 2, 2]],
+		],
+	],
+	"time": [
+		[ 
+			[["It's scary at this hour,^ no?", 2, 2]],
+			[["Sometimes things don't go according to plan.^ That's okay.", 2, 0]],
+		],
+		[ 
+			[["They say the early job gets the RAM.", 2, 2]],
+			[["Good morning!", 2, 0]],
+			[["Any plans for today?", 2, 0]],
+		],
+		[ 
+			[["The sun shines brightest during the day?", 2, 2]],
+			[["I hope your day goes by nicely.", 2, 0]],
+		],
+		[ 
+			[["The stars inspire me.", 2, 2]],
+			[["This is the perfect time to be outside.", 2, 0]],
+		],
+	],
+	"fisher": [
+		[["I am a fisher-bot!", 2, 0]],
+		[["Hey,^ see you this Sunday at the lagoon!^ That's when we fisher-bots host our fishing tournament.", 2, 2]],
+		[["I often dream of a trout swimming in a river...^^^ Except those don't exist in our world.^ Haha...^^^ ?", 2, 0]],
+		[["I think the fishing tournament should start^ way earlier than 8!^ Some of us are 24^ hour^ fishers??", 2, 1]],
+	],
+	"name": [
+		[["No one suspected % to win.^ That's me,^ I am %.", 2, 2]],
+		[["Hi,^ my name is %.^ Nice to meet you.", 2, 2]],
+		[["I am a robot named %,^ I am proud of this name.", 2, 0]]
+	],
+	"lost-item": [
+		[["Omigosh thank you for finding this.^ I thought it was lost forever.", 2, 0]],
+		[["Thanks!^ Please don't tell anyone that this belongs to me.^ Well it actually belongs to a friend.^ But don't tell anyone that it's theirs.", 2, 0]],
+	],
+	"reserve-plastic": [["I found this!", 2, 0], ["{gYou got # plastic(s).", 2, 0]],
+	"reserve-rock": [["I found this!", 2, 0], ["{gYou got # rock(s).", 2, 0]],
+	"reserve-metal": [["I found this!", 2, 0], ["{gYou got # metal(s).", 2, 0]],
+}

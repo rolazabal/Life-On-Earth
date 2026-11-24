@@ -24,6 +24,11 @@ function initialize() {
 	len = array_length(choices);
 	draw_set_font(font);
 	line_height = string_height("A");
+	
+	if (y2 == 0) {
+		y2 = y1 + (len + .5) * line_height;
+	}
+	
 	temp_y = y1 + line_height;
 	while(temp_y < y2) {
 		line_no ++;

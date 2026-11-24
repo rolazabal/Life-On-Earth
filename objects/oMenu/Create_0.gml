@@ -23,7 +23,7 @@ c_y1 = global.Interface.Hud.height;
 c_x2 = global.gWidth / 4;
 c_y2 = global.gHeight;
 
-c_box = scr_choice(c_x1, c_y1 + 64 - 20, c_x2, c_y2 - 64, options);
+c_box = scr_choice(c_x1, c_y1 + 64 - 10, c_x2, 0, options);
 
 basura = ds_queue_create();
 

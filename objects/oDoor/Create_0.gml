@@ -3,8 +3,6 @@ event_inherited();
 
 locked = false;
 
-locked_dialogue = [["The door is locked.", 2, 0]];
-
 image_speed = 0;
 animation_steps = round(15 / image_number);
 
@@ -19,7 +17,7 @@ function talk() {
 	if (!locked) {
 		return;
 	}
-	scene_dialogue(locked_dialogue, noone);
+	scene_dialogue(global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "door"), noone);
 }
 
 function do_open() {

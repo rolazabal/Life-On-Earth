@@ -77,7 +77,7 @@ switch(room) {
 			place_bots();	
 		}
 	
-		scr_play_bgm(bgmLinn1);
+		scr_play_bgm(bgmLinn2);
 		break;
 	case rHouse2:
 		global.Interface.Camera.set_shader(false);
@@ -94,7 +94,7 @@ switch(room) {
 			place_bots();	
 		}
 		
-		scr_play_bgm(bgmLinn2);
+		scr_play_bgm(bgmLinn3);
 		break;
 	case rHouse3:
 		global.Interface.Camera.set_shader(false);
@@ -111,7 +111,7 @@ switch(room) {
 			place_bots();	
 		}
 		
-		scr_play_bgm(bgmLinn3);
+		scr_play_bgm(bgmHQ);
 		break;
 	case rHQ:
 		global.Interface.Camera.set_shader(false);
@@ -128,6 +128,7 @@ switch(room) {
 			exit;
 		}
 		scr_play_bgm(bgmTreasure);
+		//scr_play_bgm(bgmHQ);
 		break;
 	case rCemetery:
 		global.Interface.Camera.set_shader(true);

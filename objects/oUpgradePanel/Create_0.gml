@@ -32,13 +32,15 @@ cost = noone;
 info_width = 128;
 info_x = global.gWidth - info_width;
 
+SPACING = 4;
+
 function fetch_valid_panels() {
 	panels = [];
 	var len = array_length(global.data.Cluster.panels);
 	for (var i = 0; i < len; i ++) {
 		var cur = global.data.Cluster.panels[i];
-		var type = global.data.Progress.unlock2 + global.data.Progress.unlock4 + global.data.Progress.unlock6;
-		if (cur.active && cur.type < type) {
+		//var type = global.data.Progress.unlock2 + global.data.Progress.unlock4 + global.data.Progress.unlock6;
+		if (cur.active && cur.type < global.data.Progress.dorian_upgrades) { //type) {
 			array_push(panels, i);	
 		}
 	}

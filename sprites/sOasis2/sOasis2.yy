@@ -4,7 +4,7 @@
   "bboxMode":0,
   "bbox_bottom":125,
   "bbox_left":2,
-  "bbox_right":221,
+  "bbox_right":189,
   "bbox_top":2,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -19,6 +19,7 @@
   "height":128,
   "HTile":false,
   "layers":[
+    {"$GMImageLayer":"","%Name":"34ec9f16-d46e-4a50-ac0c-36534372bac8","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"34ec9f16-d46e-4a50-ac0c-36534372bac8","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":false,},
     {"$GMImageLayer":"","%Name":"ef027163-2575-4c35-8af5-67267d835e15","blendMode":0,"displayName":"default","isLocked":false,"name":"ef027163-2575-4c35-8af5-67267d835e15","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sOasis2",
@@ -86,5 +87,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":224,
+  "width":192,
 }

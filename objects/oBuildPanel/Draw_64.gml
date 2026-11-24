@@ -1,5 +1,13 @@
 switch(state) {
 	case States.Select:
+		draw_set_color(c_dkgrey);
+		draw_rectangle(c_x1, TITLE_HEIGHT, global.GUI_WIDTH, c_y1, false);
+
+		draw_set_color(c_white);
+		draw_set_font(FNT_TITLE);
+	
+		draw_text(c_x1, TITLE_HEIGHT, STR_TITLE);
+		
 		var draw_x = c_x2;
 		//draw_set_color(c_navy);
 		//draw_rectangle(draw_x, c_y1, global.gWidth, global.gHeight, false);

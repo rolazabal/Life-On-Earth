@@ -26,6 +26,9 @@ render_queue = ds_priority_create();
 culling = true;
 outside = false;
 
+flame_radio = noone;
+flame_rendered = false;
+
 function set_shader(_bool) {
 	outside = _bool;
 	application_surface_draw_enable(!_bool);

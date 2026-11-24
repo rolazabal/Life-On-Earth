@@ -8,6 +8,7 @@ d_box = noone;
 
 function initialize() {
 	oPlayer.deactivate();
+	oPlayer.anim_state = oPlayer.AnimStates.HURT;
 	
 	fade_out(fade_steps);
 	global.Interface.Hud.push();

@@ -4,7 +4,17 @@ var x_off = 0;
 var y_off = 0;
 
 if (state == States.Attack) {
-	image_index = round(attack_steps - alarm[Alarms.Action.index] / image_number);
+	image_index = floor(attack_img);
+	
+	if (alarm[Alarms.Attack] < 7) {
+		attack_img = alarm[Alarms.Attack];	
+	} else if (attack_img < 5) {
+		attack_img += .5;	
+	} else if (attack_img < 6) {
+		attack_img ++;
+	} else {
+		attack_img = 5;	
+	}
 	
 	if (was_hit) {
 		x_off = random_range(-1, 1);

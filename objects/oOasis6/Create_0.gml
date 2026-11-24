@@ -1,0 +1,27 @@
+depth = 250;
+
+var block = instance_create_layer(x + 32, y, "Instances", oCollisionBox);
+block.image_xscale = 2;
+block = instance_create_layer(x + 32, y + 32, "Instances", oCollisionBox);
+block.image_xscale = 3;
+block.image_yscale = 4;
+block = instance_create_layer(x, y + 64, "Instances", oCollisionBox);
+block.image_yscale = 2;
+block = instance_create_layer(x + 128, y + 128, "Instances", oCollisionBox);
+block.image_xscale = 3;
+block.image_yscale = 3;
+block = instance_create_layer(x + 224, y + 160, "Instances", oCollisionBox);
+block.image_xscale = 2;
+block.image_yscale = 3;
+block = instance_create_layer(x + 288, y + 192, "Instances", oCollisionBox);
+block.image_xscale = 2;
+block.image_yscale = 3;
+block = instance_create_layer(x + 352, y + 224, "Instances", oCollisionBox);
+block.image_yscale = 5;
+block = instance_create_layer(x + 384, y + 288, "Instances", oCollisionBox);
+block.image_xscale = 2;
+block.image_yscale = 4;
+block = instance_create_layer(x + 128, y + 96, "Instances", oCollisionBox);
+block = instance_create_layer(x + 96, y + 160, "Instances", oCollisionBox);
+block = instance_create_layer(x + 384, y + 256, "Instances", oCollisionBox);
+block = instance_create_layer(x + 320, y + 288, "Instances", oCollisionBox);

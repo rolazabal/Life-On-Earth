@@ -6,7 +6,13 @@ if (state == States.kb) {
 	y_off = random_range(-1, 1);
 }
 
-draw_sprite(sFlamethrower, 0, x + x_off, y + y_off);
+var img = round(((rows[row_len - 1].dir % 90) / 90) * ANIM_FRAMES);
+
+if (!clockwise) {
+	img = ANIM_FRAMES - img;
+}
+
+draw_sprite(sFlamethrower, img, x + x_off, y + y_off);
 
 for (var i = 0; i < row_len; i ++) {
 	var c_x = x + 16;
@@ -22,7 +28,7 @@ for (var i = 0; i < row_len; i ++) {
 		
 		draw_sprite(sFlame, cur.dir + j, f_x - sprite_get_width(sFlame) / 2, f_y - sprite_get_height(sFlame));
 	}
-	
+
 	if (!global.debug) {
 		continue;	
 	}

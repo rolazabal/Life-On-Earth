@@ -32,4 +32,4 @@ if (hopping) {
 	y_off = parabola(_x) / hop_factor;
 }
 
-draw_sprite(sprite_index, image_index, x, y - y_off);
+draw_sprite_ext(sprite_index, image_index, x, y - y_off, 1, 1, 0, color, 1);

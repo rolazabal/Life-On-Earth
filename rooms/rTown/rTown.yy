@@ -52,10 +52,15 @@
     {"name":"inst_5DA22398","path":"rooms/rTown/rTown.yy",},
     {"name":"inst_6E773E37","path":"rooms/rTown/rTown.yy",},
     {"name":"inst_1AC40E08","path":"rooms/rTown/rTown.yy",},
+    {"name":"inst_41D0315E","path":"rooms/rTown/rTown.yy",},
+    {"name":"inst_1EE9A5E3","path":"rooms/rTown/rTown.yy",},
   ],
   "isDnd":false,
   "layers":[
-    {"$GMRInstanceLayer":"","%Name":"Persistent","depth":0,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[],"layers":[],"name":"Persistent","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
+    {"$GMRInstanceLayer":"","%Name":"Persistent","depth":0,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
+        {"$GMRInstance":"v4","%Name":"inst_41D0315E","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_41D0315E","objectId":{"name":"oCharMovement","path":"objects/oCharMovement/oCharMovement.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":256.0,"y":960.0,},
+        {"$GMRInstance":"v4","%Name":"inst_1EE9A5E3","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1EE9A5E3","objectId":{"name":"oCharMovement","path":"objects/oCharMovement/oCharMovement.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":288.0,"y":1056.0,},
+      ],"layers":[],"name":"Persistent","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"walls","depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"walls","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":72,"SerialiseWidth":60,"TileCompressedData":[
           4,105,106,105,106,-39,0,-7,-2147483648,-6,0,8,80,81,69,70,117,118,117,118,-39,0,-7,-2147483648,-6,0,
           8,68,69,81,82,129,130,129,130,-39,0,-7,-2147483648,-6,0,8,80,81,69,70,141,142,141,142,-39,0,-7,-2147483648,

@@ -1,0 +1,1 @@
+image_index = round(((ANIM_STEPS - alarm[0]) / ANIM_STEPS) * (FRAMES - 1));

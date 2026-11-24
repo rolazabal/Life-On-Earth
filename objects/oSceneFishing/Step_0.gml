@@ -51,6 +51,9 @@ switch(state) {
 					global.Interface.Camera.set_target(fisher);
 					global.Interface.Camera.find_target();
 					
+					global.Interface.Camera.set_target(noone);
+					global.Interface.Camera.y -= CAM_Y_OFFSET;
+					
 					seq = 0;
 					
 					state = States.game;
@@ -105,9 +108,7 @@ switch(state) {
 				if (fisher.complete) {
 					audio_stop_sound(radio);
 					
-					var pct = points / (level.track_len * Awards.perfect.amt);
-					
-					var item = get_prize(pct);
+					var item = process_result();
 					
 					global.Interface.Game.inventory_add_item(item, 1);
 					
@@ -168,8 +169,6 @@ switch(state) {
 				break;
 			case 2:
 				if (effect_time < 0) {
-					global.data.Progress.fish_count ++;
-					
 					reac([oPlayer]);	
 					end_cutscene();
 				}

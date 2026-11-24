@@ -219,7 +219,7 @@ function scr_load_save(ts) {
 	// progress
 	section = "Progress";
 	
-	global.data.Progress.locked_treasures = [];
+	/*global.data.Progress.locked_treasures = [];
 	var locked_no = ini_read_real(section, "locked_tres_no", 0);
 	for (var i = 0; i < locked_no; i ++) {
 		var tres = ini_read_real(section, "locked_tres_" + string(i), -1);
@@ -227,16 +227,24 @@ function scr_load_save(ts) {
 			continue;	
 		}
 		array_push(global.data.Progress.locked_treasures, tres);
-	}
+	}*/
 	
 	var names = struct_get_names(global.data.Progress);
 	var len = array_length(names);
 	for (var i = 0; i < len; i ++) {
-		if (names[i] == "locked_treasures") {
-			continue;	
+		switch(names[i]) {
+			case "treasure":
+				var t_len = array_length(global.data.Progress.treasure);
+				for (var j = 0; j < t_len; j ++) {
+					global.data.Progress.treasure[j] = ini_read_real(section, "tres_" + string(j), 0);	
+				}
+				break;
+			default:
+				var value = ini_read_real(section, names[i], 0);
+				global.data.Progress[$ names[i]] = value;
+				break;
 		}
-		var value = ini_read_real(section, names[i], 0);
-		global.data.Progress[$ names[i]] = value;
+
 	}
 	
 	// calculate days passed

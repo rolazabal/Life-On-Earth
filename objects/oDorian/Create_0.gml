@@ -8,7 +8,7 @@ function queue_upgrade_scene(index, str) {
 }
 
 function talk() {
-	if (!global.data.Progress.unlock1) {
+	if (global.data.Progress.treasure[0] != 2) {
 		scr_play_sfx(sfxCursor);
 		
 		return;	
@@ -18,17 +18,17 @@ function talk() {
 	
 	switch(prog.dorian_upgrades) {
 		case 0:
-			if (prog.unlock2) {
+			if (prog.treasure[1]  == 2) {
 				queue_upgrade_scene(1, "wow,^ advancement 1!^ very cool!");
 			}
 			break;
 		case 1:
-			if (prog.unlock4) {
+			if (prog.treasure[3]  == 2) {
 				queue_upgrade_scene(3, "wow,^ advancement 2!^ super cool!");
 			}
 			break;
 		case 2:
-			if (prog.unlock6) {
+			if (prog.treasure[5]  == 2) {
 				queue_upgrade_scene(5, "wowza,^ advancement 3!^ ultra cool!");
 			}
 			break;

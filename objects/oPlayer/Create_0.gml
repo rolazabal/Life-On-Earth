@@ -27,6 +27,8 @@ b_y2 = 29;
 
 is_hot = false;
 
+SPECIAL_SPEED_BOOST = 1.2;
+
 function handle_collision(_num, _list, isHorizontal) {
 	if (_num < 1) {
 		return;	

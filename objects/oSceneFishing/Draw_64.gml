@@ -5,15 +5,24 @@ draw_set_font(fText);
 
 switch(state) {
 	case States.game:
-		//draw_text(draw_x, button_gui_y + 64, "score: " + string(points));
-
+		// draw button gui
 		for (var i = 0; i < b_len; i++) {
 			var cur = buttons[i];
+			
+			var pressed = global[$ cur.key_held];
 	
-			draw_sprite(sButton, global[$ cur.key_held], draw_x + cur._x, draw_y + cur._y);
-			draw_text(draw_x + cur._x - 8, draw_y + cur._y - 8, cur.text);
+			draw_sprite(sButton, pressed, draw_x + cur._x, draw_y + cur._y);
+			
+			if (pressed) {
+				draw_set_color(c_grey);	
+			} else {
+				draw_set_color(c_white);	
+			}
+			
+			draw_text(draw_x + cur._x - 8, draw_y + cur._y - 8 - ((pressed) ? 2 : 0), cur.text);
 		}
 
+		// draw button ring
 		if (track_pos != -1 && !was_hit && track_pos < level.track_len) {
 			var pct = clamp(alarm[alarm_index] - ring_step_offset, 0, level.track[track_pos].steps) / (level.track[track_pos].steps - ring_step_offset);
 			var butt = buttons[level.track[track_pos].index];
@@ -31,7 +40,7 @@ switch(state) {
 		draw_set_color(P_BAR_COLOR);
 		draw_rectangle(0, global.GUI_HEIGHT - P_BAR_HEIGHT, global.GUI_WIDTH * pct, global.GUI_HEIGHT, false);
 		
-		pct = points / (level.track_len * Awards.perfect.amt);
+		pct = round((points / (level.track_len * Awards.perfect.amt)) * 100);
 		
 		draw_set_color(c_black);
 		draw_set_font(fText);

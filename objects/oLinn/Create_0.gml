@@ -51,7 +51,16 @@ function talk() {
 	scene_dialogue(d_arr[r], self);
 }
 
+MORALE_THRES = 3;
+
 function place_bots() {
+	// morale check
+	if (global.Interface.Bots.morale < MORALE_THRES) {
+		scr_play_bgm(ambEerie); // TODO: change this track
+		
+		return;
+	}
+	
 	// get list of inactive bots
 	var bots = [];
 	

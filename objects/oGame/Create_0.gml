@@ -1,5 +1,15 @@
+#macro SAVE_FILE "save.ini"
+#macro DESERT_FILE "desert.ini"
+#macro SETTINGS_FILE "settings.ini"
+#macro SIGNS_FILE_DIAG "SIGNS"
+#macro MAX_POPULATION 20
+#macro VER_STR "beta 3"
+	
+#macro FISHING_DAY 0 // sunday
+
 function init_globals() {
 	// TODO: change variables that dont change to be immutable macros
+	global.pad_device = 0;
 	
 	global.debug = false;
 	
@@ -65,8 +75,8 @@ function init_globals() {
 			battery: {charge: 749, max_charge: 10000},
 			next_panel_index: 2,
 			panels: [
-				{type: 0, active: true, efficiency: 80, _x: 192, _y: 576, _id: noone},
-				{type: 0, active: true, efficiency: 88, _x: 288, _y: 576, _id: noone},
+				{type: 0, active: true, efficiency: 80, _x: 96, _y: 576, _id: noone},
+				{type: 0, active: true, efficiency: 88, _x: 192, _y: 576, _id: noone},
 			],
 			grave: [
 				//{bot: global.Bots.bot1, day: 0, type: 0},
@@ -79,22 +89,13 @@ function init_globals() {
 			accumulation: 0,
 		},
 		Progress: {
-			locked_treasures: [],
+			treasure: [0, 0, 0, 0, 0, 0, 0],
 			has_sword: false,
-			arrival: false, // TODO: get rid of this
 			dorian_intro: false,
 			bad_end: false,
-			unlock1: false,
-			unlock2: false,
-			unlock3: false,
-			unlock4: false,
-			unlock5: false,
-			unlock6: false,
-			unlock7: false,
 			dorian_upgrades: 0,
-			//lore_text: -1,
-			//last_lore_day: 0,
-			fish_count: 0, // wins
+			fish_count: 0,
+			linn_intro: true,
 		}
 	};
 	
@@ -143,14 +144,6 @@ function init_globals() {
 		HIGH = 2
 	}
 	
-	#macro SAVE_FILE "save.ini"
-	#macro DESERT_FILE "desert.ini"
-	#macro SETTINGS_FILE "settings.ini"
-	#macro MAX_POPULATION 20
-	#macro VER_STR "beta 3"
-	
-	#macro FISHING_DAY 0 // sunday
-	
 	global.Interface = {
 		Clock: instance_create_layer(0, 0, "Persistent", oClock),
 		Camera: noone,
@@ -158,6 +151,7 @@ function init_globals() {
 		Hud: noone,
 		Bots: noone,
 		Game: object_index,
+		Dialogue: instance_create_layer(0, 0, "Persistent", oStrings)
 	};
 	// load settings
 	scr_read_settings();
@@ -274,11 +268,11 @@ function linn_get_level() {
 }
 
 function get_shop_inventory() {
-	if (global.data.Progress.unlock6) {
+	if (global.data.Progress.treasure[5] == 2) {
 		return global.shop_inventories[3];
-	} else if (global.data.Progress.unlock4) {
+	} else if (global.data.Progress.treasure[3] == 2) {
 		return global.shop_inventories[2];
-	} else if (global.data.Progress.unlock2) {
+	} else if (global.data.Progress.treasure[1] == 2) {
 		return global.shop_inventories[1];
 	} else {
 		return global.shop_inventories[0];
@@ -320,29 +314,37 @@ left_latch = 1;
 
 function inputs() {	
 	// axis
-	h_axis = round(gamepad_axis_value(0, gp_axislh));
-	v_axis = round(gamepad_axis_value(0, gp_axislv));
+	h_axis = round(gamepad_axis_value(global.pad_device, gp_axislh));
+	v_axis = round(gamepad_axis_value(global.pad_device, gp_axislv));
 	// held
-	global.h_in = (h_axis == 0) ? (keyboard_check(vk_right) - keyboard_check(vk_left)) : h_axis;
-	global.v_in = (v_axis == 0) ? (keyboard_check(vk_down) - keyboard_check(vk_up)) : v_axis;
+	global.h_in = (h_axis == 0) ? 
+		((keyboard_check(vk_right) || gamepad_button_check(global.pad_device, gp_padr))
+		- (keyboard_check(vk_left) || gamepad_button_check(global.pad_device, gp_padl)))
+	:
+		h_axis;
+	global.v_in = (v_axis == 0) ?
+		((keyboard_check(vk_down) || gamepad_button_check(global.pad_device, gp_padd))
+		- (keyboard_check(vk_up) || gamepad_button_check(global.pad_device, gp_padu)))
+	:
+		v_axis;
 	
 	var b_button = ord("X");//ord("M");
 	var a_button = ord("Z");//ord("N");
 	
-	global.b = keyboard_check(b_button) || gamepad_button_check(0, gp_face1);
-	global.a = keyboard_check(a_button) || gamepad_button_check(0, gp_face2);
-	global.pad_x = keyboard_check(ord("M")) || gamepad_button_check(0, gp_face4);
-	global.pad_y = keyboard_check(ord("N")) || gamepad_button_check(0, gp_face3);
+	global.b = keyboard_check(b_button) || gamepad_button_check(global.pad_device, gp_face1);
+	global.a = keyboard_check(a_button) || gamepad_button_check(global.pad_device, gp_face2);
+	global.pad_x = keyboard_check(ord("M")) || gamepad_button_check(global.pad_device, gp_face4);
+	global.pad_y = keyboard_check(ord("N")) || gamepad_button_check(global.pad_device, gp_face3);
 	// pressed
-	global.up_press = keyboard_check_pressed(vk_up) || (up_latch && v_axis < 0);
-	global.down_press = keyboard_check_pressed(vk_down) || (down_latch && v_axis > 0);
-	global.right_press = keyboard_check_pressed(vk_right) || (right_latch && h_axis > 0);
-	global.left_press = keyboard_check_pressed(vk_left) || (left_latch && h_axis < 0);
-	global.b_press = keyboard_check_pressed(b_button) || gamepad_button_check_pressed(0, gp_face1);
-	global.a_press = keyboard_check_pressed(a_button) || gamepad_button_check_pressed(0, gp_face2);
-	global.x_press = keyboard_check_pressed(ord("M")) || gamepad_button_check_pressed(0, gp_face4);
-	global.y_press = keyboard_check_pressed(ord("N")) || gamepad_button_check_pressed(0, gp_face3);
-	global.start_press = keyboard_check_pressed(ord("C")) || /*keyboard_check_pressed(ord("W")) || keyboard_check_pressed(ord("A")) || keyboard_check_pressed(ord("S")) || keyboard_check_pressed(ord("D")) ||*/ gamepad_button_check_pressed(0, gp_start);
+	global.up_press = keyboard_check_pressed(vk_up) || gamepad_button_check_pressed(global.pad_device, gp_padu) || (up_latch && v_axis < 0);
+	global.down_press = keyboard_check_pressed(vk_down) || gamepad_button_check_pressed(global.pad_device, gp_padd) || (down_latch && v_axis > 0);
+	global.right_press = keyboard_check_pressed(vk_right) || gamepad_button_check_pressed(global.pad_device, gp_padr) || (right_latch && h_axis > 0);
+	global.left_press = keyboard_check_pressed(vk_left) || gamepad_button_check_pressed(global.pad_device, gp_padl) || (left_latch && h_axis < 0);
+	global.b_press = keyboard_check_pressed(b_button) || gamepad_button_check_pressed(global.pad_device, gp_face1);
+	global.a_press = keyboard_check_pressed(a_button) || gamepad_button_check_pressed(global.pad_device, gp_face2);
+	global.x_press = keyboard_check_pressed(ord("M")) || gamepad_button_check_pressed(global.pad_device, gp_face4);
+	global.y_press = keyboard_check_pressed(ord("N")) || gamepad_button_check_pressed(global.pad_device, gp_face3);
+	global.start_press = keyboard_check_pressed(ord("C")) || /*keyboard_check_pressed(ord("W")) || keyboard_check_pressed(ord("A")) || keyboard_check_pressed(ord("S")) || keyboard_check_pressed(ord("D")) ||*/ gamepad_button_check_pressed(global.pad_device, gp_start);
 	// axis stuff
 	up_latch = !(v_axis < 0);
 	down_latch = !(v_axis > 0);
@@ -350,7 +352,7 @@ function inputs() {
 	left_latch = !(h_axis < 0);
 }
 
-DORIAN_INTRO_PANEL = [128 - 32, 576, 0];
+DORIAN_INTRO_PANEL = [288, 576, 0];
 
 function create_solar_panel(_x, _y, type) {
 	// add solar panel
@@ -433,7 +435,7 @@ function hurt_player(damage) {
 }
 
 function collect_treasure(index) {
-	array_push(global.data.Progress.locked_treasures, index);
+	global.data.Progress.treasure[index] = 1;
 }
 
 function toggle_bgm() {
@@ -553,9 +555,7 @@ function inventory_add_item(item, quantity) {
 	var index = inventory_has_item(item);
 	
 	if (index != -1) {
-		//slot_inventory[index].quant += quantity;
 		global.data.Inventory[index].quant += quantity;
-		
 		return;
 	}
 	
@@ -564,31 +564,22 @@ function inventory_add_item(item, quantity) {
 		quant: quantity
 	};
 	
-	//array_push(slot_inventory, slot);
 	array_push(global.data.Inventory, slot);
 }
 
 function inventory_remove_item(slot_index) {
-	//var slot = slot_inventory[slot_index];
 	var slot = global.data.Inventory[slot_index];
 	
-	//var check = script_execute(slot.item.use_script);
-	
-	//if (check) {
-		if (slot.quant < 2) {
-			//array_delete(slot_inventory, slot_index, 1);
-			array_delete(global.data.Inventory, slot_index, 1);
+	if (slot.quant < 2) {
+		array_delete(global.data.Inventory, slot_index, 1);
 			
-			return true;
-		}
+		return true;
+	}
 		
-		slot.quant --;	
+	slot.quant --;
 		
 		
-		return false;
-	//}
-	
-	//scr_play_sfx(sfxNegative);
+	return false;
 }
 
 /// @desc: returns slot number if found, -1 if not found

@@ -1,8 +1,11 @@
 global.Interface.Hud.set_opaque(true);
-// TODO: make sale on all items if monday (then no saving is required)
-title = "Trade";
+
+FNT_TITLE = fItalyText;
+STR_TITLE = "Trade";
+TITLE_HEIGHT = global.Interface.Hud.height;
+
 x1 = 0;
-y1 = global.Interface.Hud.height;
+y1 = TITLE_HEIGHT;
 x2 = global.gWidth;
 y2 = global.gHeight;
 
@@ -90,7 +93,7 @@ function init_choices() {
 		array_push(names, inventory[i].name);	
 	}
 	
-	c_box = scr_choice(x1, y1, x2 - cost_box_width, t_box_y, names);
+	c_box = scr_choice(x1, y1 + TITLE_HEIGHT, x2 - cost_box_width, t_box_y, names);
 	c_box.parent = id;
 	update_desc();
 }

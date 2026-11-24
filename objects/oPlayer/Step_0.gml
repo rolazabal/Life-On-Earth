@@ -20,6 +20,11 @@ if (controllable) {
 	// movement
 	if ((global.h_in != 0 || global.v_in != 0)) {
 		spd = (global.b) ? Speeds.Run : Speeds.Walk;
+		
+		if (anim_state = AnimStates.ATTACK2) {
+			spd *= SPECIAL_SPEED_BOOST;
+		}
+		
 		dir = round(point_direction(0, 0, global.h_in, global.v_in));
 		var dist = apply_spd(spd, dir);
 		if (dist > 0) {

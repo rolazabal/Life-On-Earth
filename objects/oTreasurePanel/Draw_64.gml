@@ -15,4 +15,4 @@ if (selected_treasure == noone) {
 
 draw_sprite_ext(sNine, 0, x1, t_box_y, image_width / 64, (global.GUI_HEIGHT - t_box_y) / 64, 0, c_white, 1);
 
-draw_sprite(sTreasures, selected_treasure.img, x1, t_box_y);
+draw_sprite(sTreasures, selected_treasure.slot, x1, t_box_y);

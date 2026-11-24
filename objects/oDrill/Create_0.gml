@@ -32,29 +32,39 @@ Alarms = {
 spr_normal = sDrill;
 spr_attack = sDrillAttack;
 
+attack_img = 0;
+
 sprite_index = spr_normal;
+
+LOOT_RANGE = [8, 12];
 
 function knockback(points, _spd, _dir) {
 	if (state != States.Attack || was_hit) {
 		return;	
 	}
 	
+	show_debug_message("drill was hit!");
+	
 	scr_play_sfx(sfxHitMetal);
 	
 	hp = clamp(hp - points, 0, max_hp);
 
 	if (hp < 1) {
-		var yeild = round(random_range(3, 5));
+		var yeild = round(random_range(LOOT_RANGE[0], LOOT_RANGE[1]));
 	
 		repeat (yeild) {
-			var r = random_range(0, 1);
-			
-			instance_create_layer(x, y, "Instances", (r > .5) ? oMaterialMetal : oMaterialRock);	
+			//var r = random_range(0, 1);
+			//instance_create_layer(x, y, "Instances", (r > .5) ? oMaterialMetal : oMaterialRock);
+			instance_create_layer(x, y, "Instances", oMaterialMetal);
 		}
 	
 		instance_destroy();
 		
 		return;
+	}
+	
+	if (alarm[Alarms.Attack] > 7) {
+		alarm[Alarms.Attack] = 7;
 	}
 
 	was_hit = true;
@@ -75,16 +85,12 @@ function deactivate() {
 was_hit = false;
 
 function do_attack() {
-	// check if under plate
-	if (false) {
-		return;	
-	}
-	
 	was_hit = false;
 	
 	scr_play_sfx(sfxSwing);
 	
 	sprite_index = spr_attack;
+	attack_img = 0;
 	alarm[Alarms.Action.index] = attack_steps;
 	state = States.Attack;
 }

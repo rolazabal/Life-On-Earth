@@ -37,6 +37,8 @@ patt = Patterns.Lazy;
 // distance counter
 distance = 0;
 
+color = c_white;
+
 function move_char(move_dir, move_spd, move_distance) {
 	if (!active) {
 		return;	
@@ -82,6 +84,19 @@ function hop() {
 
 function parabola(_x) {
 	return _x * (_x - ALARMS.Hop.steps);
+}
+
+
+function become(bot_name) {
+	var bot = scr_find_bot(bot_name);
+	
+	if (bot == false) {
+		return;	
+	}
+	
+	patt = bot.walk_pattern;
+	sprite_index = bot.sprite;
+	color = bot.color;
 }
 
 // easter egg

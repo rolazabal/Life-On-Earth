@@ -47,7 +47,7 @@ switch(seq) {
 		break;
 	case 4:
 		if (skipp.distance == 0) {
-			diag = scr_dialogue(DIAG1, false);
+			diag = scr_dialogue(fetch_diag("line1"), false);
 			
 			seq ++;
 		}
@@ -61,7 +61,7 @@ switch(seq) {
 		break;
 	case 6:
 		if (alarm[C_ALARM] == -1) {
-			diag = scr_dialogue(DIAG2, false);	
+			diag = scr_dialogue(fetch_diag("line2"), false);	
 			
 			seq ++;
 		}
@@ -70,7 +70,7 @@ switch(seq) {
 		if (!instance_exists(diag)) {
 			skipp.dir = global.Directions.N;
 			
-			diag = scr_dialogue(DIAG3, false);
+			diag = scr_dialogue(fetch_diag("line3"), false);
 			
 			seq ++;
 		}
@@ -78,7 +78,7 @@ switch(seq) {
 		if (!instance_exists(diag)) {
 			skipp.dir = global.Directions.W;
 			
-			diag = scr_dialogue(DIAG4, false);
+			diag = scr_dialogue(fetch_diag("line4"), false);
 			
 			seq ++;
 		}
@@ -86,7 +86,7 @@ switch(seq) {
 		if (!instance_exists(diag)) {
 			scr_play_sfx(sfxPickup);
 			
-			diag = scr_dialogue(DIAG5, false);
+			diag = scr_dialogue(fetch_diag("line5"), false);
 			
 			seq ++;
 		}

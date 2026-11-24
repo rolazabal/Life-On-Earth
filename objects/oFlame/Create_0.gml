@@ -5,11 +5,14 @@ active = true;
 var r = random_range(0, 1);
 clockwise = (r < 0.5);
 
+ANIM_FRAMES = 4;
+
 States = {
 	normal: 0,
 	kb: 1,
 };
 state = States.normal;
+silent = true;
 
 rows = [
 	{
@@ -37,8 +40,8 @@ row_len = array_length(rows);
 
 max_hp = 3;
 hp = max_hp;
-max_yield = 4;
-min_yield = 2;
+max_yield = 16;
+min_yield = 8;
 yield_mat = oMaterialMetal;
 radius = 64;
 flame_len = 3;
@@ -86,6 +89,8 @@ function knockback(points, _spd, _dir) {
 		
 		return;
 	}
+	
+	silent = true;
 	
 	for (var i = 0; i < row_len; i ++) {
 		var cur = rows[i];

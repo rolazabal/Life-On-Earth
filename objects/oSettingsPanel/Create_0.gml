@@ -1,9 +1,11 @@
 STR_TITLE = "Settings";
 FNT_TITLE = fItalyText;
 x1 = 0;
-y1 = 20;//global.Interface.Hud.height;
+y1 = 0;//20;//global.Interface.Hud.height;
 x2 = global.gWidth;
 y2 = global.gHeight;
+
+HEAD_HEIGHT = 20;
 
 draw_set_font(fText);
 height = string_height("A");
@@ -37,7 +39,7 @@ function update_choices() {
 	var cur = c_box.cursor;
 	ds_queue_enqueue(menu.basura, c_box);
 	options = get_options();
-	c_box = scr_choice(x1, y1 * 2, x2, y2, options);
+	c_box = scr_choice(x1, y1 + HEAD_HEIGHT, x2, y2, options);
 	c_box.cursor = cur;
 }
 

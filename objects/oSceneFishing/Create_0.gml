@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+CAM_Y_OFFSET = 40;
+
 target_npc = noone;
 
 fisher_x = 320 - 48;
@@ -119,7 +121,7 @@ grav = .25;
 draw_x = global.gWidth / 2;
 draw_y = global.gHeight + 64;
 button_gui_lerp = .10;
-button_gui_y = global.gHeight / 2 - 64;
+button_gui_y = (global.gHeight / 2) - 64 + CAM_Y_OFFSET;
 ring_step_offset = 4; // rings will hug their buttons for this many frames
 
 function new_level() {
@@ -143,12 +145,12 @@ Awards = {
 	},
 	okay: {
 		amt: 5,
-		msg: "OKAY!",
+		msg: "EARLY!",
 		sfx: sfxPickup,
 	},
 	bad: {
 		amt: 1,
-		msg: "BAD!",
+		msg: "TOO EARLY!",
 		sfx: sfxCursor
 	}
 };
@@ -164,6 +166,101 @@ function level_add_input(level, delay_steps, button_index) {
 	level.total_time += delay_steps;
 }
 
+level = noone;
+difficulty = 0;
+
+DIFFICULTIES = [
+	{
+		THRES: 5,
+		NEXT: 1,
+		LEVELS: [],
+		PRIZES: [
+			[
+				{item: global.Items.battery, weight: 2},
+				{item: global.Items.batteries, weight: 1}
+			],
+			[
+				{item: global.Items.batteries, weight: 1},
+			],
+			[
+				{item: global.Items.buff_juice, weight: 1},
+				{item: global.Items.batteries, weight: 4},
+				{item: global.Items.hot_juice, weight: 1}
+			],
+			[
+				{item: global.Items.buff_juice, weight: 2},
+				{item: global.Items.batteries, weight: 2},
+				{item: global.Items.hot_juice, weight: 2}
+			]
+		],
+	},
+	{
+		THRES: 20,
+		NEXT: 2,
+		LEVELS: [],
+		PRIZES: [
+			[
+				{item: global.Items.battery, weight: 1},
+				{item: global.Items.batteries, weight: 2}
+			],
+			[
+				{item: global.Items.buff_juice, weight: 1},
+				{item: global.Items.hot_juice, weight: 1},
+				{item: global.Items.batteries, weight: 4}
+			],
+			[
+				{item: global.Items.invisibility_juice, weight: 1},
+				{item: global.Items.buff_juice, weight: 2},
+				{item: global.Items.batteries, weight: 1},
+				{item: global.Items.hot_juice, weight: 2}
+			],
+			[
+				{item: global.Items.invisibility_juice, weight: 2},
+				{item: global.Items.buff_juice, weight: 2},
+				{item: global.Items.batteries, weight: 2},
+				{item: global.Items.hot_juice, weight: 2},
+				{item: global.Items.mega_batteries, weight: 1},
+			]
+		],
+	},
+	{
+		THRES: 0,
+		NEXT: 2,
+		LEVELS: [],
+		PRIZES: [
+			[
+				{item: global.Items.invisibility_juice, weight: 1},
+				{item: global.Items.buff_juice, weight: 2},
+				{item: global.Items.batteries, weight: 1},
+				{item: global.Items.hot_juice, weight: 2}
+			],
+			[
+				{item: global.Items.invisibility_juice, weight: 2},
+				{item: global.Items.buff_juice, weight: 2},
+				{item: global.Items.batteries, weight: 2},
+				{item: global.Items.hot_juice, weight: 2},
+				{item: global.Items.mega_batteries, weight: 1},
+			],
+			[
+				{item: global.Items.invisibility_juice, weight: 2},
+				{item: global.Items.attract_juice, weight: 2},
+				{item: global.Items.buff_juice, weight: 1},
+				{item: global.Items.hot_juice, weight: 1},
+				{item: global.Items.mega_batteries, weight: 2},
+				{item: global.Items.ultra_battery, weight: 1}
+			],
+			[
+				{item: global.Items.invisibility_juice, weight: 2},
+				{item: global.Items.attract_juice, weight: 2},
+				{item: global.Items.ultra_battery, weight: 2},
+			]
+		],
+	},
+];
+
+scr_define_fishing_levels();
+
+/*
 levels = [];
 level = noone;
 
@@ -233,19 +330,20 @@ level_add_input(lev, 30, 2);
 level_add_input(lev, 30, 2);
 
 array_push(levels, lev);
+*/
 
-perfect_frames = 5;
-good_frames = 8;
-okay_frames = 15;
+FRAMES_PERFECT = 5;
+FRAMES_GOOD = 8;
+FRAMES_OKAY = 15;
 
 function award_points() {
 	var award = Awards.bad;
 	
-	if (alarm[alarm_index] <= perfect_frames) {
+	if (alarm[alarm_index] <= FRAMES_PERFECT) {
 		award = Awards.perfect;
-	} else if (alarm[alarm_index] <= good_frames) {
+	} else if (alarm[alarm_index] <= FRAMES_GOOD) {
 		award = Awards.good;
-	} else if (alarm[alarm_index] <= okay_frames) {
+	} else if (alarm[alarm_index] <= FRAMES_OKAY) {
 		award = Awards.okay;
 	}
 	
@@ -275,17 +373,27 @@ function new_message(text, color = c_white) {
 run_time = 0;
 
 function init_game() {
-	// roll for level
-	var l_len = array_length(levels);
-	var r = round(random_range(0, l_len - 1));
-	level = levels[r];
+	// determine difficulty
+	while (global.data.Progress.fish_count >= DIFFICULTIES[difficulty].THRES) {
+		difficulty = DIFFICULTIES[difficulty].NEXT;
+		
+		if (difficulty == 2) {
+			break;	
+		}
+	}
 	
+	// roll for level
+	var l_len = array_length(DIFFICULTIES[difficulty].LEVELS);
+	var r = round(random_range(0, l_len - 1));
+	
+	level = DIFFICULTIES[difficulty].LEVELS[r];
+	
+	// initialize vars
 	track_pos = -1;
 	was_hit = false;
 	points = 0;
 
 	alarm[alarm_index] = start_delay;
-	
 	alarm[3] = level.total_time;
 	
 	state = States.game;
@@ -347,41 +455,29 @@ function initialize() {
 	active = true;
 }
 
-prizes = [
-	[
-		{item: global.Items.battery, weight: 2},
-		{item: global.Items.batteries, weight: 1}
-	],
-	[
-		{item: global.Items.batteries, weight: 2},
-		{item: global.Items.hot_juice, weight: 2},
-		{item: global.Items.mega_batteries, weight: 1}
-	],
-	[
-		{item: global.Items.invisibility_juice, weight: 2},
-		{item: global.Items.buff_juice, weight: 2},
-		{item: global.Items.mega_batteries, weight: 1},
-		{item: global.Items.hot_juice, weight: 2}
-	],
-	[
-		{item: global.Items.invisibility_juice, weight: 1},
-		{item: global.Items.attract_juice, weight: 1},
-		{item: global.Items.buff_juice, weight: 1},
-		{item: global.Items.bread_crumbs, weight: 1}
-	],
-];
+RESULT_PERFECT = .95;
+RESULT_GOOD = .8;
+RESULT_OKAY = .5;
 
-function get_prize(pct) {
+function process_result() {
+	var pct = points / (level.track_len * Awards.perfect.amt);
+	
 	var arr;
 	
-	if (pct >= .95) {
-		arr = prizes[3];
-	} else if (pct >= .8) {
-		arr = prizes[2];
-	} else if (pct >= .5) {
-		arr = prizes[1];
+	if (pct >= RESULT_PERFECT) {
+		arr = DIFFICULTIES[difficulty].PRIZES[3];
+		
+		global.data.Progress.fish_count ++;
+	} else if (pct >= RESULT_GOOD) {
+		arr = DIFFICULTIES[difficulty].PRIZES[2];
+		
+		global.data.Progress.fish_count ++;
+	} else if (pct >= RESULT_OKAY) {
+		arr = DIFFICULTIES[difficulty].PRIZES[1];
 	} else {
-		arr = prizes[0];
+		arr = DIFFICULTIES[difficulty].PRIZES[0];
+		
+		global.data.Progress.fish_count --;
 	}
 	
 	var total = 0;

@@ -9,8 +9,6 @@ if (!active) {
 
 switch(state) {
 	case States.normal:
-		var silent = true;
-	
 		for (var i = 0; i < row_len; i ++) {
 			var cur = rows[i];
 	
@@ -29,10 +27,12 @@ switch(state) {
 	
 			var inst = collision_line(c_x, c_y, x2, y2, oCollisionBox, false, true);
 	
-			cur.active = (inst == noone || inst.object_index == oPlayer);
+			cur.active = (inst == noone || inst.object_index == oPlayer || object_is_ancestor(inst.object_index, oMaterialParent));
 			
 			if (!cur.active) {
 				cur.n_flames = 0;
+				
+				silent = true;
 				continue;
 			}
 			
@@ -49,12 +49,12 @@ switch(state) {
 				inst.knockback(10, point_direction(c_x, c_y, inst.x, inst.y));
 			}
 		}
-		
+		/*
 		if (silent) {
 			audio_stop_sound(radio);
 		} else if (radio == noone && global.data.Settings.sfx) {
 			radio = audio_play_sound(sfxFlamethrower, 2, true);
-		}
+		}*/
 		
 		if (alarm[Alarms.normal.index] == -1) {
 			alarm[Alarms.normal.index] = Alarms.normal.steps;	

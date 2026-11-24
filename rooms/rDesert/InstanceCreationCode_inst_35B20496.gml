@@ -1,1 +1,1 @@
-dialogue = [["{gYou're not lost, ^I am! ^\nSigned, ^a fellow wanderer.", 2, 0]];
+key = "desert";
