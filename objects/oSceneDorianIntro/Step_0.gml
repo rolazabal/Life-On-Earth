@@ -78,7 +78,7 @@ switch(seq) {
 		break;
 	case 8:
 		if (alarm[C_ALARM] == -1) {
-			diag = scr_dialogue(DIAG1, false);
+			diag = scr_dialogue(fetch_diag("line1"), false);
 			
 			seq ++;
 		}
@@ -142,7 +142,7 @@ switch(seq) {
 		break;
 	case 15:
 		if (!dorian.hopping) {
-			diag = scr_dialogue(DIAG2, false);
+			diag = scr_dialogue(fetch_diag("line2"), false);
 			
 			seq ++;
 		}
@@ -158,7 +158,7 @@ switch(seq) {
 		if (dorian.distance == 0) {
 			dorian.dir = global.Directions.W;
 			
-			diag = scr_dialogue(DIAG3, false);
+			diag = scr_dialogue(fetch_diag("line3"), false);
 			
 			seq ++;
 		} else if (dorian.distance < 32) {

@@ -5,8 +5,19 @@ States = {
 }
 state = States.Greeting;
 
+FILE_DIAG = "DORIAN";
+
+global.Interface.Dialogue.load_diag(FILE_DIAG);
+
+function fetch_diag(key) {
+	return global.Interface.Dialogue.get_diag(FILE_DIAG, key);	
+}
+
+/*
 text_spd = 2;
 text_effect = 0;
+
+
 greetings = [
 	"Hey,^ what can I help you with?",
 	"How's it going?",
@@ -19,7 +30,7 @@ goodbyes = [
 	"Thanks for visiting!",
 	"Your support is everything."
 ];
-bye_len = array_length(goodbyes);
+bye_len = array_length(goodbyes);*/
 options = [
 	"Trade",
 	"Build",
@@ -45,7 +56,13 @@ t_y1 = global.textbox_y1;
 t_x2 = global.textbox_x2 - choice_width;
 t_y2 = global.textbox_y2;
 
-t_box = scr_text(t_x1, t_y1, t_x2, t_y2, greetings[round(random_range(0, greet_len - 1))], text_spd, text_effect, false, true);
+var diag = fetch_diag("greetings");
+
+var greet_len = array_length(diag);
+
+diag = diag[round(random_range(0, greet_len - 1))];
+
+t_box = scr_text(t_x1, t_y1, t_x2, t_y2, diag[0], diag[1], diag[2], false, true);
 
 c_x1 = t_x2;
 c_y1 = t_y1;

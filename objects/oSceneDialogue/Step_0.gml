@@ -5,13 +5,11 @@ if (!active) {
 switch(seq) {
 	case 0:
 		if (!instance_exists(d_box)) {
-			oPlayer.activate();
-			
 			if (target_npc != noone) {
 				target_npc.activate();	
 			}
 			
-			reac(unwanted);
+			reac(global.SCENE_UNWANTED_OBJECTS);
 			
 			end_cutscene();
 		}

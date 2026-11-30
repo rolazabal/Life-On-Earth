@@ -10,12 +10,6 @@ state = States.Select;
 var lingo = global.control_lingo;
 select_tip = lingo.b_button + ": back, " + lingo.a_button + ": repair";
 
-error_text = "You don't have any repairable panels,^ actually.";
-question_text = "Which panel do you want to repair?";
-transaction_fail_text = "You lack the resources for this repair.";
-transaction_text = "Great!^ All fixed!";
-no_need_text = "This panel is doing fine right now,^ no need to repair it!";
-
 panels = [];
 panel_index = 0;
 
@@ -73,9 +67,9 @@ function select_next_panel(isNext) {
 len = fetch_active_panels();
 if (len < 1) {
 	state = States.Error;
-	t_box = scr_dialogue([[error_text, 2, 0]], false);
+	t_box = scr_dialogue(oShopMenu.fetch_diag("repair-deny1"), false);
 } else {
 	state = States.Question;
 	cost = global.panel_types[panels[panel_index].type].repair_cost;
-	t_box = scr_dialogue([[question_text, 2, 0]], false);
+	t_box = scr_dialogue(oShopMenu.fetch_diag("repair"), false);
 }

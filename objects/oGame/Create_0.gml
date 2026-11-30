@@ -251,6 +251,9 @@ function init_globals() {
 	
 	global.LINN_LEVEL_THRES = [100, 1000];
 	global.LINN_LEVEL_NO = 2;
+	
+	// objects to deactivate during cutscenes
+	global.SCENE_UNWANTED_OBJECTS = [oPlayer, oSentry, oFlame, oDrill, oMaterialMetal, oMaterialPlastic, oMaterialRock];
 }
 
 function linn_get_level() {
@@ -419,7 +422,7 @@ function start_session() {
 	} else {
 		global.Interface.Clock.start_time_session(save_val);
 		
-		scr_save_game();
+		//scr_save_game();
 		
 		scene_generic(oSceneContinue);
 	}

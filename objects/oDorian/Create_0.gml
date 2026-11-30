@@ -1,10 +1,9 @@
-function queue_upgrade_scene(index, str) {
+function queue_upgrade_scene(index) {
 	global.data.Progress.dorian_upgrades ++;
 	
 	var inst = scene_generic(oSceneDorianUpgrade);
 	
 	inst.TREASURE_INDEX = index;
-	inst.INSPIRATION_STR = str;
 }
 
 function talk() {
@@ -18,18 +17,18 @@ function talk() {
 	
 	switch(prog.dorian_upgrades) {
 		case 0:
-			if (prog.treasure[1]  == 2) {
-				queue_upgrade_scene(1, "wow,^ advancement 1!^ very cool!");
+			if (prog.treasure[1] == 2) {
+				queue_upgrade_scene(1);
 			}
 			break;
 		case 1:
-			if (prog.treasure[3]  == 2) {
-				queue_upgrade_scene(3, "wow,^ advancement 2!^ super cool!");
+			if (prog.treasure[3] == 2) {
+				queue_upgrade_scene(3);
 			}
 			break;
 		case 2:
-			if (prog.treasure[5]  == 2) {
-				queue_upgrade_scene(5, "wowza,^ advancement 3!^ ultra cool!");
+			if (prog.treasure[5] == 2) {
+				queue_upgrade_scene(5);
 			}
 			break;
 	}

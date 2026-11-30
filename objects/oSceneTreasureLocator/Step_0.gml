@@ -6,7 +6,7 @@ switch(seq) {
 	case 0:
 		if (effect_time == -1) {
 			if (treasure == noone) {
-				diag = scr_dialogue(DIAG_NOT_FOUND, false);
+				diag = scr_dialogue(fetch_diag("not-found"), false);
 			} else {
 				CAM.set_target(noone);
 				CAM.x = treasure._x + 16;
@@ -15,7 +15,7 @@ switch(seq) {
 				c_dir = point_direction(CAM.x, CAM.y, P_X, P_Y);
 				c_dist = abs(point_distance(CAM.x, CAM.y, P_X, P_Y));
 			
-				diag = scr_dialogue(DIAG_FOUND, false);
+				diag = scr_dialogue(fetch_diag("found"), false);
 			}
 			
 			seq ++;
@@ -31,7 +31,7 @@ switch(seq) {
 	case 2:
 		if (effect_time == -1) {
 			if (treasure == noone) {
-				reac(UNWANTED);
+				reac(global.SCENE_UNWANTED_OBJECTS);
 			
 				end_cutscene();
 			}
@@ -59,7 +59,7 @@ switch(seq) {
 	case 5:
 		CAM.set_target(oPlayer);
 		
-		reac(UNWANTED);
+		reac(global.SCENE_UNWANTED_OBJECTS);
 		
 		end_cutscene();
 		break;

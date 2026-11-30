@@ -170,7 +170,7 @@ function init_day(is_simulated) {
 	
 	// easter egg
 	var ts = date_current_datetime();
-	global.clock_vars.easter = (date_get_month(ts) == 10 && date_get_day(ts) == 3);
+	global.clock_vars.easter = ((date_get_month(ts) == 10 && date_get_day(ts) == 3) || (date_get_month(ts) == 8 && date_get_day(ts) == 26));
 }
 
 function process_milestones() {

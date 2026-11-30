@@ -11,9 +11,6 @@ var lingo = global.control_lingo;
 select_tip = lingo.b_button + ": back, " + lingo.a_button + ": select";
 place_tip = lingo.b_button + ": back, " + lingo.a_button + ": place";
 
-error_text = "You don't have any movable panels,^ actually.";
-question_text = "Which panel do you want to move?";
-
 panels = [];
 panel_index = 0;
 
@@ -63,8 +60,8 @@ function select_next_panel(isNext) {
 len = fetch_active_panels();
 if (len < 1) {
 	state = States.Error;
-	t_box = scr_dialogue([[error_text, 2, 0]], false);
+	t_box = scr_dialogue(oShopMenu.fetch_diag("move-deny"), false);
 } else {
 	state = States.Question;
-	t_box = scr_dialogue([[question_text, 2, 0]], false);
+	t_box = scr_dialogue(oShopMenu.fetch_diag("move"), false);
 }

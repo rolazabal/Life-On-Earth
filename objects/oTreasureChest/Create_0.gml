@@ -20,7 +20,7 @@ t_index = 0;
 function open() {
 	var state = get_state();
 	if (state) {
-		scene_dialogue([["It's an empty chest...", 2, 2]], noone);
+		scene_dialogue(global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "chest-opened"), noone);
 		return;
 	}
 	set_state(true);
@@ -28,7 +28,7 @@ function open() {
 	oGame.collect_treasure(t_index);
 	// treasure chest cutscene
 	var treasure = global.Treasures[t_index];
-	scene_dialogue([["You found the {y" + treasure.name + "}!", 2, 0]], noone);
+	scene_dialogue(global.Interface.Dialogue.get_diag_replace(SIGNS_FILE_DIAG, "chest-treasure", treasure.name), noone);
 	scr_play_sfx(sfxPositive);
 }
 

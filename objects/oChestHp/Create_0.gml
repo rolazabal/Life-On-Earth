@@ -3,7 +3,7 @@ event_inherited();
 function open() {
 	var state = get_state();
 	if (state) {
-		scene_dialogue([["It's an empty chest...", 2, 2]], noone);
+		scene_dialogue(global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "chest-opened"), noone);
 		return;
 	}
 	set_state(true);
@@ -12,7 +12,7 @@ function open() {
 	global.data.Player.max_hp ++;
 	
 	// chest cutscene
-	scene_dialogue([["Inside was an energy bar!", 2, 0]], noone);
+	scene_dialogue(global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "chest-hp"), noone);
 }
 
 function default_state() {

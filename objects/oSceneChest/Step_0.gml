@@ -8,11 +8,7 @@ switch(seq) {
 			
 			scr_play_sfx(sfxPickup);
 			
-			oPlayer.activate();
-			
-			with (oSentry) {
-				activate();	
-			}
+			reac(global.SCENE_UNWANTED_OBJECTS);
 			
 			end_cutscene();
 			

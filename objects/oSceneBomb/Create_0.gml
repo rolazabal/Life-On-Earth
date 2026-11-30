@@ -7,12 +7,6 @@ fade_steps = 60;
 
 bomb_radius = 128;
 
-unwanted = [oSentry, oFlame, oDrill];
-
-function initialize() {
-	//oPlayer.deactivate();
-	
-	//deac(unwanted);
-	
+function initialize() {	
 	active = true;
 }

@@ -6,12 +6,8 @@ priority = PRIORITY.LOW;
 fade_steps = 7;
 menu = noone;
 
-unwanted = [oSentry, oMaterialMetal, oMaterialPlastic, oMaterialRock, oFlame];
-
 function initialize() {
-	oPlayer.deactivate();
-	
-	deac(unwanted);
+	deac(global.SCENE_UNWANTED_OBJECTS);
 	
 	fade_out(fade_steps);
 	

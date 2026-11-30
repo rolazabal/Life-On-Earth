@@ -2,19 +2,8 @@
 event_inherited();
 
 TREASURE_INDEX = 1;
-INSPIRATION_STR = "Straight to the point,^ eh?^ Wow,^ I am inspired by this!^ Hold on a minute.";
 
-REPLACE = "*";
-
-DIAG1 = [
-	["{gYou show Dorian " + REPLACE + ".", 2, 0],
-	["", 2, 0]
-];
-
-DIAG2 = [
-	["I've made a new solar panel upgrade available!", 2, 0],
-	["I've also updated my inventory of items.", 2, 0],
-];
+FILE_DIAG = "SCENE_DORIAN_UPGRADE";
 
 C_ALARM = 2;
 
@@ -33,10 +22,22 @@ priority = PRIORITY.MEDIUM;
 function initialize() {
 	oPlayer.deactivate();
 	
-	DIAG1[0][0] = string_replace(DIAG1[0][0], REPLACE, global.Treasures[TREASURE_INDEX].name);
-	DIAG1[1][0] = INSPIRATION_STR;
-
-	diag = scr_dialogue(DIAG1, false);
+	var dialogue = global.Interface.Dialogue.get_diag_replace(FILE_DIAG, "line1", global.Treasures[TREASURE_INDEX].name);
+	
+	var key = "upgrade1";
+	
+	switch (TREASURE_INDEX) {
+		case 5:
+			key = "upgrade3";
+			break;
+		case 3:
+			key = "upgrade2";
+			break;
+	}
+	
+	dialogue = array_concat(dialogue, fetch_diag(key));
+	
+	diag = scr_dialogue(dialogue, false);
 	
 	dorian = oCharMovement;
 	

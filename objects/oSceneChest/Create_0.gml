@@ -4,23 +4,17 @@ event_inherited();
 priority = PRIORITY.MEDIUM;
 
 item = global.Items.batteries;
-dialogue = [];
 
 
 function initialize() {
 	
-	oPlayer.deactivate();
+	deac(global.SCENE_UNWANTED_OBJECTS);
 	
-	dialogue = [["You found {y" + item.name + "} inside the chest!", 2, 0]];
-	d_box = scr_dialogue(dialogue, false);
+	var diag = global.Interface.Dialogue.get_diag_replace(SIGNS_FILE_DIAG, "chest", item.name);
 	
-	//array_push(global.data.Inventory, item);
+	d_box = scr_dialogue(diag, false);
 	
 	oGame.inventory_add_item(item, 1);
-	
-	with (oSentry) {
-		deactivate();	
-	}
 	
 	active = true;
 	

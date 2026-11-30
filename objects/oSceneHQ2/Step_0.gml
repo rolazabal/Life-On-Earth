@@ -71,12 +71,21 @@ switch(seq) {
 		if (skipp.distance = 0) {
 			skipp.dir = global.Directions.S;
 			
-			diag = scr_dialogue(DIAG3, false);
+			diag = scr_dialogue(fetch_diag("line3"), false);
 			
 			seq ++;
 		}
 		break;
 	case 7:
+		if (!instance_exists(diag)) {
+			scr_play_sfx(sfxGetSword);
+			
+			diag = scr_dialogue(fetch_diag("line4"), false);
+			
+			seq ++;
+		}
+		break;
+	case 8:
 		if (!instance_exists(diag)) {
 			scr_save_game();
 			

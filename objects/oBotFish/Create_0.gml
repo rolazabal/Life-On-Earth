@@ -18,9 +18,11 @@ function talk() {
 	&& array_contains(global.data.Inventory, global.Items.lost_item)) {
 		global.Interface.Game.return_lost_item();
 		
-		var r = round(random_range(0, array_length(global.Interface.Bots.lost_item_dialogue) - 1));
+		var diag = global.Interface.Dialogue.get_diag("BOTS", "lost-item");
+		
+		var r = round(random_range(0, array_length(diag) - 1));
 		//dialogue = array_concat(dialogue, global.Interface.Bots.lost_item_dialogue[r]);
-		scene_dialogue(global.Interface.Bots.lost_item_dialogue[r], self);
+		scene_dialogue(diag[r], self);
 	}
 	
 	if (primary) {

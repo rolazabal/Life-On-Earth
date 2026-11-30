@@ -13,7 +13,7 @@ switch(state) {
 		if (global.a_press) {
 			state = States.Transaction;
 			if (panels[panel_index].efficiency > 66) {
-				t_box = scr_dialogue([[no_need_text, 2, 0]], false);
+				t_box = scr_dialogue(oShopMenu.fetch_diag("repair-deny3"), false);
 				exit;
 			}
 			var trans = oShopMenu.transaction(cost);
@@ -21,10 +21,10 @@ switch(state) {
 				scr_play_sfx(sfxUpgrade);
 				panels[panel_index].efficiency = 100;
 				panels[panel_index]._id.refresh();
-				t_box = scr_dialogue([[transaction_text, 2, 0]], false);
+				t_box = scr_dialogue(oShopMenu.fetch_diag("repair-done"), false);
 			} else {
 				scr_play_sfx(sfxNegative);
-				t_box = scr_dialogue([[transaction_fail_text, 2, 0]], false);
+				t_box = scr_dialogue(oShopMenu.fetch_diag("repair-deny2"), false);
 			}
 		}
 		break;

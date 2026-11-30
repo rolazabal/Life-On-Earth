@@ -1,0 +1,11 @@
+{
+	"greet": [
+		["Hello.^ I have been traveling this desert and have found some interesting items.", 2, 2],
+		["Care to take a look?", 2, 2]
+	],
+	"bye": [
+		["See ya!", 2, 2],
+	],
+	"trade-done": [["Thanks,^ stranger.", 2, 2]],
+	"trade-deny": [["Not enough cash!", 2, 1]],
+}

@@ -1,0 +1,28 @@
+{
+	"greetings": [
+		["Hey,^ what can I help you with?", 2, 0],
+		["How's it going?", 2, 0],
+		["What're you in here for?", 2, 0],
+		["What can I start you with?", 2, 0]
+	],
+	"goodbyes": [
+		[["See ya 'round!", 2, 0]],
+		[["Thanks for visiting!", 2, 0]],
+		[["Your support is everything.", 2, 0]]
+	],
+	"trade-done": ["Thank you!^ Hope you enjoy it.", 2, 0],
+	"trade-deny": ["Looks like you're short on materials.", 2, 0],
+	"build": [["Thanks! ^It'll be ready tomorrow!", 2, 0]],
+	"build-deny": [["Looks like you're short on materials.", 2, 0]],
+	"move": [["Which panel do you want to move?", 2, 0]],
+	"move-deny" : [["You don't have any movable panels,^ actually.", 2, 0]],
+	"repair": [["Which panel do you want to repair?", 2, 0]],
+	"repair-deny1": [["You don't have any repairable panels,^ actually.", 2, 0]],
+	"repair-deny2": [["You lack the resources for this repair.", 2, 0]],
+	"repair-deny3": [["This panel is doing fine right now,^ no need to repair it!", 2, 0]],
+	"repair-done": [["Great!^ All fixed!" , 2, 0]],
+	"upgrade": [["Which panel do you want to upgrade?", 2, 0]],
+	"upgrade-deny1": [["You don't have any upgradable panels,^ actually.", 2, 0]],
+	"upgrade-deny2": [["You lack the resources for this upgrade.", 2, 0]],
+	"upgrade-done": [["Great!^ It'll be ready tomorrow!", 2, 0]],
+}

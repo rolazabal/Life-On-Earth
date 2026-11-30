@@ -1,0 +1,4 @@
+{
+	"found": [["Treasure located successfully.", 2, 0]],
+	"not-found": [["No treasure located.", 2, 0]],
+}

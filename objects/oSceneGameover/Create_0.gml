@@ -3,11 +3,14 @@ event_inherited();
 
 priority = PRIORITY.HIGH;
 
+FILE_DIAG = "SCENE_GAMEOVER";
+
 fade_steps = 60;
 d_box = noone;
 
 function initialize() {
-	oPlayer.deactivate();
+	deac(global.SCENE_UNWANTED_OBJECTS);
+	
 	oPlayer.anim_state = oPlayer.AnimStates.HURT;
 	
 	fade_out(fade_steps);

@@ -1,6 +1,7 @@
 Dialogue = {};
 
 FILE_EXT = ".txt";
+CHAR_REPLACE = "#";
 
 function load_diag(key) {
 	var filename = working_directory + key + FILE_EXT;
@@ -11,6 +12,7 @@ function load_diag(key) {
 	}
 	
 	// open
+	/*
 	var json_string = "";
 	
 	var file = file_text_open_read(filename);
@@ -19,9 +21,9 @@ function load_diag(key) {
 		json_string += file_text_readln(file);
 	}
 	
-	file_text_close(file);
+	file_text_close(file);*/
 	
-	var data = json_parse(json_string);
+	var data = scr_read_json_data(filename);//json_parse(json_string);
 	
 	// copy object data into new object
 	var keys = variable_struct_get_names(data);
@@ -52,8 +54,24 @@ function flush_diag(key) {
 }
 
 function get_diag(key, subkey) {
-	// return value as array [string, speed, effect]
+	// load if not loaded, be careful with flushing after use though
+	if (!diag_is_loaded(key)) {
+		load_diag(key);
+	}
+	
 	return Dialogue[$ key][$ subkey];
+}
+
+function get_diag_replace(key, subkey, str) {
+	var diag = get_diag(key, subkey);
+	
+	var len = array_length(diag);
+	
+	for (var i = 0; i < len; i ++) {
+		diag[i][0] = string_replace_all(diag[i][0], CHAR_REPLACE, str);	
+	}
+	
+	return diag;
 }
 
 function diag_is_loaded(key) {

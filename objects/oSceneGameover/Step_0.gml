@@ -6,7 +6,7 @@ switch(seq) {
 	case 0:
 		if (effect_time == -1) {
 			instance_deactivate_layer("Instances");
-			d_box = scr_dialogue([["You died!", 1, 0]], false);
+			d_box = scr_dialogue(fetch_diag("line1"), false);
 			
 			seq ++;	
 		}

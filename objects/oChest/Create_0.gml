@@ -3,36 +3,38 @@ event_inherited();
 loot = [];
 l_len = 0;
 
-function add_loot(item, probability) {
-	var prob_item = {
-		item: item,
-		weight: probability
-	}
-	array_push(loot, prob_item);
-}
-
 function open() {
 	var state = get_state();
+	
 	if (state) {
-		scene_dialogue([["It's an empty chest...", 2, 2]], noone);
+		scene_dialogue(global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "chest-opened"), noone);
+		
 		return;
 	}
+	
 	set_state(true);
+	
 	image_index = !state;
 	// roll for loot
 	var r = random_range(0, 1);
+	
 	var w_pct = 0;
+	
 	var i = 0;
+	
 	while (i < l_len) {
 		w_pct += loot[i].weight;
+		
 		if (r <= w_pct) {
 			break;
 		}
+		
 		i ++;
 	}
+	
 	var prob_item = loot[i];
 	// chest cutscene
-	scene_chest(prob_item.item);
+	scene_chest(global.Items[$ scr_find_item(prob_item.item)]);
 }
 
 function default_state() {
@@ -53,7 +55,7 @@ function initialize() {
 			return;
 		}
 		
-		add_loot(global.Items.batteries, 1);
+		array_push(loot, {item: "batteries", weight: 1});
 		
 		l_len ++;
 	}

@@ -1,1 +1,0 @@
-dialogue = [["{gThanks to you, ... act ... service of this world.", 2, 0]];

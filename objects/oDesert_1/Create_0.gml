@@ -141,7 +141,6 @@ r_width = 0;
 r_height = 0;
 
 function generate() {
-	
 	var diff = global.data.Time.days_passed - day;
 	recreate = diff < lifespan;
 	
@@ -184,18 +183,19 @@ function generate() {
 	}
 	
 	// make this a priority queue with area
-	
 	structs = ds_priority_create();
 	var min_area = structure_get_area(base_structures[0]);
 	while (alloted_area > min_area) {
-		var s_i = scr_random_index(probability);
-		var s = dict_get_structure(struct_dict[s_i]);
+		var r = scr_random_index(probability);
+		var s = dict_get_structure(struct_dict[r]);
+		
+		
 		var area = structure_get_area(s);
 		//array_push(structs, s);
 		ds_priority_add(structs, s, area);
 		alloted_area -= area;
 		if (s.singleton) {
-			probability[s_i] = 0;
+			probability[r] = 0;
 		}
 	}
 	

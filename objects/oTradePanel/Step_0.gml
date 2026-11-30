@@ -39,12 +39,18 @@ if (c_box.active) {
 			scr_play_sfx(sfxPositive);
 			
 			ds_queue_enqueue(parent.basura, t_box);
-			t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, trade_text, 2, 0, false, true);
+			
+			var diag = parent.fetch_diag("trade-done");
+			
+			t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, diag[0], diag[1], diag[2], false, true);
 		} else {
 			scr_play_sfx(sfxNegative);
 			
 			ds_queue_enqueue(parent.basura, t_box);
-			t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, deny_text, 2, 0, false, true);		
+			
+			var diag = parent.fetch_diag("trade-deny");
+			
+			t_box = scr_text(x1, t_box_y, x2 - cost_box_width, y2, diag[0], diag[1], diag[2], false, true);		
 		}
 	}
 } else if (t_box.terminated) {

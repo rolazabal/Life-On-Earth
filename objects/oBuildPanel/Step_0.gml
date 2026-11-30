@@ -21,7 +21,7 @@ switch(state) {
 				state = States.Transition;
 			} else {
 				scr_play_sfx(sfxNegative);
-				t_box = scr_text(c_x1, c_y2, c_x2, global.gHeight, deny_text, 2, 0, false, true);	
+				t_box = scr_dialogue(oShopMenu.fetch_diag("build-deny"), false);
 			}
 		}
 		break;
@@ -42,7 +42,7 @@ switch(state) {
 				
 				global.Interface.Hud.display_hp();
 				
-				t_box = scr_dialogue([[build_text, 2, 0]], false);
+				t_box = scr_dialogue(oShopMenu.fetch_diag("build"), false);
 				
 				state = States.End;
 			} else {

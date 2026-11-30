@@ -20,13 +20,12 @@ c_dist = 0;
 
 diag = noone;
 
-DIAG_FOUND = [["Treasure located successfully.", 2, 0]];
-DIAG_NOT_FOUND = [["No treasure located.", 2, 0]];
+FILE_DIAG = "SCENE_TREASURE_LOCATOR";
 
 WAIT_STEPS = 120;
 
 function initialize() {
-	deac(UNWANTED);
+	deac(global.SCENE_UNWANTED_OBJECTS);
 	
 	fade_out(fade_steps);
 	

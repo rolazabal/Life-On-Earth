@@ -9,9 +9,5 @@ with (oResource) {
 		hit(get_hp());
 	}
 }
-
-//oPlayer.activate();
-			
-//reac(unwanted);
 			
 end_cutscene();

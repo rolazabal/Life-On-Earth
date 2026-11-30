@@ -11,11 +11,6 @@ state = States.Select;
 var lingo = global.control_lingo;
 select_tip = lingo.b_button + ": back, " + lingo.a_button + ": upgrade";
 
-error_text = "You don't have any upgradable panels,^ actually.";
-question_text = "Which panel do you want to upgrade?";
-transaction_fail_text = "You lack the resources for this upgrade.";
-transaction_text = "Great!^ It'll be ready tomorrow!";
-
 panels = [];
 panel_index = 0;
 
@@ -75,10 +70,10 @@ function select_next_panel(isNext) {
 len = fetch_valid_panels();
 if (len < 1) {
 	state = States.Error;
-	t_box = scr_dialogue([[error_text, 2, 0]], false);
+	t_box = scr_dialogue(oShopMenu.fetch_diag("upgrade-deny1"), false);
 } else {
 	state = States.Question;
 	var panel = global.data.Cluster.panels[panels[panel_index]];
 	cost = global.panel_types[panel.type].upgrade_cost;
-	t_box = scr_dialogue([[question_text, 2, 0]], false);
+	t_box = scr_dialogue(oShopMenu.fetch_diag("upgrade"), false);
 }

@@ -9,9 +9,6 @@ y1 = TITLE_HEIGHT;
 x2 = global.gWidth;
 y2 = global.gHeight;
 
-trade_text = "Thank you!^ Hope you enjoy it.";
-deny_text = "Looks like you're short on materials.";
-
 draw_set_font(fText);
 line_height = string_height("A");
 

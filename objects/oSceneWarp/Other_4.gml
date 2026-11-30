@@ -19,6 +19,8 @@ global.Interface.Camera.find_target();
 
 player.dir = warp_obj.target_dir;
 
+deac(global.SCENE_UNWANTED_OBJECTS);
+
 fade_in(fade_steps);
 
 seq ++;

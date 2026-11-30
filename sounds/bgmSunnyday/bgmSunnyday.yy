@@ -8,7 +8,7 @@
   "bitDepth":1,
   "channelFormat":1,
   "compression":3,
-  "compressionQuality":4,
+  "compressionQuality":0,
   "conversionMode":0,
   "duration":88.888885,
   "exportDir":"",

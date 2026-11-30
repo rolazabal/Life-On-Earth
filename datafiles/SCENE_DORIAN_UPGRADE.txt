@@ -1,0 +1,12 @@
+{
+	"line1": [
+		["{gYou show Dorian #.", 2, 0],
+	],
+	"line2": [
+		["I've made a new solar panel upgrade available!", 2, 0],
+		["I've also updated my inventory of items.", 2, 0]
+	],
+	"upgrade1": [["Wow!^ Advancement 1.", 2, 0]],
+	"upgrade2": [["Wow!^ Advancement 2.", 2, 0]],
+	"upgrade3": [["Wow!^ Advancement 3.", 2, 0]],
+}

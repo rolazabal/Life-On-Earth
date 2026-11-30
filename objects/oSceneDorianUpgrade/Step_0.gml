@@ -28,7 +28,7 @@ switch(seq) {
 		break;
 	case 3:
 		if (dorian.distance == 0) {
-			diag = scr_dialogue(DIAG2, false);
+			diag = scr_dialogue(fetch_diag("line2"), false);
 			
 			seq ++;
 		}

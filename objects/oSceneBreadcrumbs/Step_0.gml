@@ -33,7 +33,7 @@ switch(seq) {
 		break;
 	case 3:
 		if (effect_time == -1) {
-			reac(unwanted);
+			reac(global.SCENE_UNWANTED_OBJECTS);
 			
 			end_cutscene();
 		}

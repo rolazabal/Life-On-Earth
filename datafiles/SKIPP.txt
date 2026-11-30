@@ -1,0 +1,62 @@
+{
+	"unlock": ["You found a {ytreasure}?^ Let me see...", 2, 0],
+	"unlock-chain": ["Another {ytreasure}?!", 2, 2],
+	"treasure": [
+		[
+			["Incredible!^ I've only ever seen bits and pieces of one of these!", 2, 2],
+			["Before us robots came to inhabit Earth,^ {yother life forms} thrived here.^ They disappeared long long ago though.", 2, 0],
+			["It seems they highly valued containers like these.^ My theory: ^these must have served as stores of energy.", 2, 0]
+		],
+		[
+			["Did you notice this writing on the surface?^ It's typical of those creatures I was telling you about.", 2, 0],
+			["Our language is strikingly similar to theirs...^^ .^.^.^^ Hm.^.^.^^ Yeah.^.^.^^ This is some science-y stuff for sure!", 2, 0],
+			["I think Dorian would be interested in this.", 2, 0]
+		],
+		[
+			["Transmitter", 2, 0]
+		],
+		[
+			["upgrade 2", 2, 0],
+		],
+		[
+			["Sequencer. Maybe someone used this to become a robot, i dont really know...", 2, 0]
+		],
+		[
+			["upgrade 3", 2, 0],
+		],
+		[
+			["hair... it seems like you were manufactured by humans lol.", 2, 0]
+		]
+	],
+	"normal": [
+		[["Nothing has a fixed location in the desert.^ It's strong winds and shifting sands make sure of this.", 2, 0]],
+		[["It's easy to get lost in the desert if you're not careful.^ Try to keep track of the places you've been to.", 2, 0]],
+		[["The headquarters is always open for business!", 2, 0]],
+		[["If you are attacked,^ do not be afraid to fight back!^ Swing your sword-axe with all your might!!", 2, 2]]
+	],
+	"desert-not-generated": [
+		[["My view of the desert is too blurry to see any structures.^ Come back later.", 2, 0]],
+		[["Hey,^ could you step out into the desert for me?^ I can't seem to make anything out right now.", 2, 0]]
+	],
+	"desert-no-treasure": [
+		[["Looks like the desert is clear of any structures today.", 2, 0]],
+		[["I'm not seeing anything of note out there.^ I'll let you know if I spot something.", 2, 0]]
+	],
+	"desert-treasure-left": [
+		[
+			[["Thanks for exploring that structure.^ I think that's all for now.", 2, 0]],
+			[["I'll let you know if I spot any other structures of interest.^ I'm not seeing any more at the moment.", 2, 0]]
+		],
+		[
+			[["There's still another structure I'd like you to explore out there!", 2, 0]],
+		]
+	],
+	"desert-treasure": [
+		[
+			[["I spotted a structure in the desert!^ If you find anything interesting inside bring it back to me!", 2, 0]],
+		],
+		[
+			[["I see two structures in the desert right now worth exploring!^ How exciting!", 2, 2]],
+		]
+	],	
+}

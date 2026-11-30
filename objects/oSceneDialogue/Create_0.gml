@@ -6,11 +6,10 @@ target_npc = noone;
 
 priority = PRIORITY.MEDIUM;
 
-unwanted = [oSentry, oMaterialMetal, oMaterialPlastic, oMaterialRock, oFlame];
-
 function initialize() {
 	
-	oPlayer.deactivate();
+	deac(global.SCENE_UNWANTED_OBJECTS);
+	
 	// deactive target npc if set by caller of scene_dialogue
 	with (target_npc) {
 		deactivate();
@@ -20,8 +19,6 @@ function initialize() {
 	}
 	
 	d_box = scr_dialogue(dialogue, false);
-	
-	deac(unwanted);
 	
 	active = true;
 }

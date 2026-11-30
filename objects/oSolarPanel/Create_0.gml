@@ -50,29 +50,23 @@ function clock_update() {
 }
 
 function talk() {
-	var dialogue = [["{ySolar panel ", 2, 2]];
+	var dialogue;
 	
 	var panel = global.data.Cluster.panels[index];
 	
 	if (!panel.active) {
-		dialogue = [["{gCaution!^ Please watch your step around this zone.^ Solar panel ",2,0]];	
+		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel-work");
 	}
-	
-	var type_str = "";
 	
 	if (panel.type > 3) {
-		type_str = "V";
+		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel4");
 	} else if (panel.type > 2) {
-		type_str = "IV";
+		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel3");
 	} else if (panel.type > 1) {
-		type_str = "III";
-	} else if (panel.type > 0) {
-		type_str = "II";
+		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel2");
 	} else {
-		type_str = "I";
+		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel1");
 	}
-	
-	dialogue[0][0] += type_str;
 	
 	scene_dialogue(dialogue, noone);
 }

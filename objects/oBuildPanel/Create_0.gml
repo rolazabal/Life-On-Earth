@@ -44,12 +44,8 @@ function choice_update() {
 	selected_type = c_box.cursor;
 }
 
-build_text = "Thanks! ^It'll be ready tomorrow!";
-
 var lingo = global.control_lingo;
 place_tip = lingo.b_button + ": back, " + lingo.a_button + ": build";
-
-deny_text = "Looks like you're short on materials.";
 
 t_x1 = global.textbox_x1;
 t_y1 = global.textbox_y1;

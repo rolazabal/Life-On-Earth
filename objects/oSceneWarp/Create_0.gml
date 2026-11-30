@@ -6,10 +6,8 @@ warp_obj = noone;
 
 fade_steps = 30;
 
-unwanted = [oPlayer, oSentry, oFlame, oDrill];
-
 function initialize() {
-	deac(unwanted);
+	deac(global.SCENE_UNWANTED_OBJECTS);
 	
 	if (warp_obj.object_index == oDoor) {
 		scr_play_sfx(sfxDoor);

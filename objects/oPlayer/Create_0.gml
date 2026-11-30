@@ -157,10 +157,9 @@ AnimStates = {
 	ATTACK2: 3,
 	HURT: 4
 }
-
 anim_state = AnimStates.IDLE;
 
-// hitbox
+// attack hitbox
 Hit = {
 	width: 14,
 	height: 14,
@@ -168,6 +167,7 @@ Hit = {
 	y_off: 0,
 };
 
+// special attack hitbox
 S_Hit = [
 	{
 		width: 32, //s

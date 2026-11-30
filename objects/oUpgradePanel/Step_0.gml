@@ -16,11 +16,11 @@ switch(state) {
 				state = States.Success;
 				scr_play_sfx(sfxUpgrade);
 				oGame.upgrade_solar_panel(panels[panel_index]);
-				t_box = scr_dialogue([[transaction_text, 2, 0]], false);
+				t_box = scr_dialogue(oShopMenu.fetch_diag("upgrade-done"), false);
 			} else {
 				state = States.Fail;
 				scr_play_sfx(sfxNegative);
-				t_box = scr_dialogue([[transaction_fail_text, 2, 0]], false);
+				t_box = scr_dialogue(oShopMenu.fetch_diag("upgrade-deny2"), false);
 			}
 		}
 		break;

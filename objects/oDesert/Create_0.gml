@@ -45,40 +45,40 @@ struct_range = [.4, .5];
 
 // structures
 base_structures = [
-	{index: oStructOil, weight: 2, singleton: false, safe: false},
-	{index: oStructOasis1, weight: .25, singleton: false, safe: false},
-	{index: oStructOasis2, weight: 3, singleton: false, safe: false},
-	{index: oStructOasis3, weight: .25, singleton: false, safe: false},
-	{index: oStructOasis4, weight: 3, singleton: false, safe: false},
-	{index: oStructOasis5, weight: 2, singleton: false, safe: false},
-	{index: oStructOasis6, weight: 2, singleton: false, safe: false},
+	{weight: 2, singleton: false, file: "struct_oil1"},
+	{weight: .25, singleton: false, file: "struct_oasis1"},
+	{weight: 3, singleton: false, file: "struct_oasis2"},
+	{weight: .25, singleton: false, file: "struct_oasis3"},
+	{weight: 3, singleton: false, file: "struct_oasis4"},
+	{weight: 2, singleton: false, file: "struct_oasis5"},
+	{weight: 2, singleton: false, file: "struct_oasis6"},
 ];
 b_len = array_length(base_structures);
 
 other_structures = [
-	{index: oStructTown, weight: 1, singleton: true, safe: false},
-	{index: oStructFarm1, weight: 1, singleton: true, safe: false},
-	{index: oStructHold1, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm2, weight: 1, singleton: true, safe: false},
-	{index: oStructHold2, weight: 1, singleton: true, safe: true},
-	{index: oStructFarm3, weight: .5, singleton: true, safe: false},
-	{index: oStructHold3, weight: 1, singleton: true, safe: true},
-	{index: oStructPost1, weight: 2, singleton: false, safe: true},
-	{index: oStructPost2, weight: 1.25, singleton: false, safe: true},
-	{index: oStructPost3, weight: 1.25, singleton: false, safe: true},
-	{index: oStructNomad, weight: .25, singleton: true, safe: true},
-	{index: oStructShrine1, weight: 2, singleton: false, safe: false},
-	{index: oStructShrine2, weight: 2, singleton: false, safe: false},
-	{index: oStructShrine3, weight: 2, singleton: false, safe: false},
-	{index: oStructShrine4, weight: 2, singleton: false, safe: false},
-	{index: oStructShrine5, weight: 3, singleton: false, safe: false},
-	{index: oStructShrine6, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine1, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine2, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine3, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine4, weight: 1, singleton: false, safe: false},
-	{index: oStructShrine5, weight: 2, singleton: false, safe: false},
-	{index: oStructShrine6, weight: .5, singleton: false, safe: false},
+	{weight: 1, singleton: true, file: "struct_ruins"},
+	{weight: 1, singleton: true, file: "struct_farm1"},
+	{weight: 1, singleton: true, file: "struct_hold1"},
+	{weight: 1, singleton: true, file: "struct_farm2"},
+	{weight: 1, singleton: true, file: "struct_hold2"},
+	{weight: .5, singleton: true, file: "struct_farm3"},
+	{weight: 1, singleton: true, file: "struct_hold3"},
+	{weight: 2, singleton: false, file: "struct_post1"},
+	{weight: 1.25, singleton: false, file: "struct_post2"},
+	{weight: 1.25, singleton: false, file: "struct_post3"},
+	{weight: .25, singleton: true, file: "struct_desert_trader"},
+	{weight: 2, singleton: false, file: "struct_shrine1"},
+	{weight: 2, singleton: false, file: "struct_shrine2"},
+	{weight: 2, singleton: false, file: "struct_shrine3"},
+	{weight: 2, singleton: false, file: "struct_shrine4"},
+	{weight: 3, singleton: false, file: "struct_shrine5"},
+	{weight: 1, singleton: false, file: "struct_shrine6"},
+	{weight: 1, singleton: false, file: "struct_shrine1"},
+	{weight: 1, singleton: false, file: "struct_shrine2"},
+	{weight: 1, singleton: false, file: "struct_shrine3"},
+	{weight: 1, singleton: false, file: "struct_shrine4"},
+	{weight: 2, singleton: false, file: "struct_shrine5"},
+	{weight: .5, singleton: false, file: "struct_shrine6"},
 ];
 o_len = array_length(other_structures);
 
@@ -106,12 +106,6 @@ function dict_get_structure(_ind) {
 		return base_structures[index];
 	}
 	return other_structures[index - b_len];
-}
-
-function structure_get_area(struct) {
-	var sprite = object_get_sprite(struct.index);
-	var area = (sprite_get_width(sprite) / 32) * (sprite_get_height(sprite) / 32);
-	return area;
 }
 
 function clear() {
@@ -145,8 +139,8 @@ function process_structures() {
 	_spawn[16] = true;
 	
 	if (prog.treasure[0] == 2|| debug_states[0]) {
-			_spawn[0] = false;
-			_spawn[1] = true;
+		_spawn[0] = false;
+		_spawn[1] = true;
 	}
 	
 	if (prog.treasure[1] == 2 || debug_states[1]) {
@@ -215,6 +209,11 @@ function is_valid() {
 	return (global.data.Time.days_passed - day) < lifespan;
 }
 
+function load_struct_data(file) {
+	var filename = working_directory + file + ".txt";
+	return scr_read_json_data(filename);
+}
+
 function generate() {
 	var recreate = is_valid();
 	
@@ -258,39 +257,64 @@ function generate() {
 	}
 	
 	// decide structures
-	var structs = ds_priority_create();
+	var struct_queue = ds_priority_create();
+	var data_map = ds_map_create();
 	
 	// add first treasure struct if it exists in the pool
 	for (var i = b_len; i < struct_len; i ++) {
 		var index = struct_dict[i];
 		
 		if (index == b_len) {
-			var s = dict_get_structure(index);
-			var area = structure_get_area(s);
+			var structure = dict_get_structure(index);
+			
+			var data = ds_map_find_value(data_map, structure.file);
+			
+			if (data == undefined) {
+				data = load_struct_data(structure.file);
+				
+				ds_map_add(data_map, structure.file, data);
+			}
+			
+			var area = (data.width / 32) * (data.height / 32);
 		
-			ds_priority_add(structs, s, area);
+			ds_priority_add(struct_queue, structure, area);
+			
 			alloted_area -= area;
+			
 			probability[index] = 0;
 		}
 	}
 	
 	var p_len = struct_len;
 	
-	var min_area = 1;
-	while (alloted_area > min_area) {
-		var s_i = scr_random_index(probability);
-		var s = dict_get_structure(s_i);
-		var area = structure_get_area(s);
-		ds_priority_add(structs, s, area);
+	//var min_area = 1;
+	while (alloted_area > 0) {// min_area) {
+		var r = scr_random_index(probability);
+		
+		var structure = dict_get_structure(r);
+		
+		var data = ds_map_find_value(data_map, structure.file);
+			
+		if (data == undefined) {
+			data = load_struct_data(structure.file);
+				
+			ds_map_add(data_map, structure.file, data);
+		}
+			
+		var area = (data.width / 32) * (data.height / 32);
+		
+		ds_priority_add(struct_queue, structure, area);
+			
 		alloted_area -= area;
-		if (s.singleton) {
+		
+		if (structure.singleton) {
 			struct_len --; // i think this is safe to manipulate here
 			
-			var dist = probability[s_i] / struct_len;
+			var dist = probability[r] / struct_len;
 			
 			// redistribute probabilities
 			for (var i = 0; i < p_len; i ++) {
-				if (i == s_i) {
+				if (i == r) {
 					probability[i] = 0;
 					
 					continue;
@@ -307,33 +331,40 @@ function generate() {
 	}
 	
 	// add back remainder
-	w_area += alloted_area;
+	w_area += clamp(alloted_area, 0, abs(alloted_area));
 	
 	// place structures
 	struct_state_index = -1;
-	while(!ds_priority_empty(structs)) {
-		//var type = array_pop(structs);
-		var type = ds_priority_delete_max(structs);
-		var inst = instance_create_layer(100, 100, "Instances", type.index);
+	while(!ds_priority_empty(struct_queue)) {
+		//var type = array_pop(struct_queue);
+		var cur = ds_priority_delete_max(struct_queue);
+		
+		var inst = instance_create_layer(100, 100, "Instances", oStructureBuilder);
+		
+		inst.data = ds_map_find_value(data_map, cur.file);
+		
 		with(inst) {
-			var width = sprite_get_width(sprite_index);
-			var height = sprite_get_height(sprite_index);
 			var s_x = random_range(0, r_width);
 			var s_y = random_range(0, r_height);
+			
 			var tries = 10;
-			while(tries > 0 && collision_rectangle(s_x, s_y, s_x + width, s_y + height, oCollisionBox, false, false) != noone) {
+			
+			while(tries > 0 && collision_rectangle(s_x, s_y, s_x + data.width, s_y + data.height, oCollisionBox, false, false) != noone) {
 				s_x = random_range(0, r_width);
 				s_y = random_range(0, r_height);
+				
 				tries --;
 			}
+			
 			x = round(s_x);
 			y = round(s_y);
 		}
-		inst.safe = type.safe;
+		
 		inst.initialize(recreate);
 	}
 	
-	ds_priority_destroy(structs);
+	ds_priority_destroy(struct_queue);
+	ds_map_destroy(data_map);
 	
 	// place resources
 	var d_len = array_length(res_dict);

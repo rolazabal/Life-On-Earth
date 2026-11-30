@@ -1,14 +1,12 @@
-//dialogue = [["Hello!^ My name is Linn,^ pleasure to make your aquaintance.", 2, 2]];
-
 // facing
 dir = global.Directions.S;
 
-items = [
+ITEMS = [
 	global.Items.locator,
 	global.Items.bomb,
 	global.Items.attruff_juice
 ];
-item = items[round(random_range(0, array_length(items) - 1))];
+item = ITEMS[round(random_range(0, array_length(ITEMS) - 1))];
 
 function deactivate() {
 	
@@ -19,6 +17,6 @@ function activate() {
 }
 
 function talk() {
-	var inst = scene_generic(oSceneWanderTrade);
+	var inst = scene_generic(oSceneDesertTrader);
 	inst.item = item;
 }
