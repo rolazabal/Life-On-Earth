@@ -16,6 +16,16 @@ panels = [
 	noone
 ];
 
+if (global.DEMO) {
+	options = [
+		"Items",
+		"Treasure",
+		"Settings",
+		"End demo",
+		"Close"
+	];
+}
+
 last = array_length(options) - 1;
 
 c_x1 = 0;

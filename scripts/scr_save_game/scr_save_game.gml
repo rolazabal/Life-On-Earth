@@ -1,4 +1,8 @@
 function scr_save_game() {
+	if (global.DEMO) {
+		return;	
+	}
+	
 	show_debug_message("Save to " + SAVE_FILE);
 	
 	file_delete(SAVE_FILE);

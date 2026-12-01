@@ -22,7 +22,7 @@ y_subspd = 0;
 
 ALARMS = {
 	Move: {index: 0, steps: 0},
-	Hop: {index: 1, steps: 10},
+	Hop: {index: 1, steps: 15},
 };
 
 // movement patterns
@@ -80,6 +80,8 @@ function hop() {
 	var mid = ALARMS.Hop.steps / 2;
 	
 	hop_factor = parabola(mid) / HOP_HEIGHT;
+	
+	scr_play_sfx(sfxHop);
 }
 
 function parabola(_x) {

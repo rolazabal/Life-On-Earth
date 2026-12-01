@@ -1,0 +1,8 @@
+{
+	"line1": [
+		["You're struggling to find the structure?", 2, 0],
+		["Hm...^ Okay,^ I've only found one of these^ but I think its appropriate.", 2, 0],
+		["Try using this item in the desert.", 2, 0],
+		["{gSkipp gave you the {ytreasure locator}!", 2, 0]
+	],
+}

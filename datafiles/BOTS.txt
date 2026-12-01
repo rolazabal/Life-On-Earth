@@ -79,4 +79,8 @@
 	"reserve-plastic": [["I found this!", 2, 0], ["{gYou got # plastic(s).", 2, 0]],
 	"reserve-rock": [["I found this!", 2, 0], ["{gYou got # rock(s).", 2, 0]],
 	"reserve-metal": [["I found this!", 2, 0], ["{gYou got # metal(s).", 2, 0]],
+	"move-in": [
+		[["hi im #", 2, 0]],
+		[["hello im #", 2, 0]],
+	],
 }

@@ -3,7 +3,7 @@
 #macro SETTINGS_FILE "settings.ini"
 #macro SIGNS_FILE_DIAG "SIGNS"
 #macro MAX_POPULATION 20
-#macro VER_STR "beta 3"
+#macro VER_STR "demo"//"beta 3"
 	
 #macro FISHING_DAY 0 // sunday
 
@@ -89,13 +89,14 @@ function init_globals() {
 			accumulation: 0,
 		},
 		Progress: {
-			treasure: [0, 0, 0, 0, 0, 0, 0],
-			has_sword: false,
+			treasure: [1, 0, 0, 0, 0, 0, 0],
+			has_sword: true,
 			dorian_intro: false,
 			bad_end: false,
 			dorian_upgrades: 0,
 			fish_count: 0,
 			linn_intro: true,
+			skipp_help: true,
 		}
 	};
 	
@@ -253,7 +254,17 @@ function init_globals() {
 	global.LINN_LEVEL_NO = 2;
 	
 	// objects to deactivate during cutscenes
-	global.SCENE_UNWANTED_OBJECTS = [oPlayer, oSentry, oFlame, oDrill, oMaterialMetal, oMaterialPlastic, oMaterialRock];
+	global.SCENE_UNWANTED_OBJECTS = [oPlayer, oSentry, oFlame, oDrill, oMaterialMetal, oMaterialPlastic, oMaterialRock, oFlame2];
+
+	global.has_entered_desert = false;
+	
+	global.DEMO = true;
+	
+	global.DEMO_TIMER_0 = 30 * 60 * 60;
+	global.DEMO_TIMER_1 = 15 * 60 * 60;
+	global.DEMO_TIMER_2 = 5 * 60 * 60;
+	
+	global.demo_stage = 0;
 }
 
 function linn_get_level() {
@@ -375,6 +386,11 @@ function create_solar_panel(_x, _y, type) {
 		params: [global.data.Cluster.next_panel_index - 1]
 	};
 	ds_priority_add(global.data.Milestones, milestone, global.data.Time.days_passed + 1);
+	
+	//DEMO
+	if (global.DEMO && global.demo_stage == 1) {
+		alarm[1] = 1;
+	}
 }
 
 function upgrade_solar_panel(index) {
@@ -425,6 +441,10 @@ function start_session() {
 		//scr_save_game();
 		
 		scene_generic(oSceneContinue);
+	}
+	
+	if (global.DEMO) {
+		alarm[1] = global.DEMO_TIMER_0;	
 	}
 }
 

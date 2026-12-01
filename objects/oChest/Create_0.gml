@@ -34,7 +34,7 @@ function open() {
 	
 	var prob_item = loot[i];
 	// chest cutscene
-	scene_chest(global.Items[$ scr_find_item(prob_item.item)]);
+	scene_chest(global.Items[$ prob_item.item]);
 }
 
 function default_state() {

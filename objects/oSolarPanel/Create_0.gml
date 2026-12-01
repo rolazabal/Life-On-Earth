@@ -56,9 +56,7 @@ function talk() {
 	
 	if (!panel.active) {
 		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel-work");
-	}
-	
-	if (panel.type > 3) {
+	} else if (panel.type > 3) {
 		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel4");
 	} else if (panel.type > 2) {
 		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel3");

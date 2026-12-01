@@ -1,1 +1,1 @@
-{"safe":false,"loot":[{"weight":0.59999999999999998,"item":"batteries"},{"weight":0.40000000000000002,"item":"hot juice"}],"width":448.0,"height":448.0,"map":[],"signs":[]}
+{"safe":false,"loot":[{"weight":0.59999999999999998,"item":"batteries"},{"weight":0.40000000000000002,"item":"hot_juice"}],"map":[],"height":448.0,"signs":[],"width":448.0}

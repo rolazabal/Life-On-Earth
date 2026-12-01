@@ -8,10 +8,6 @@ if (state == States.kb) {
 
 var img = round(((rows[row_len - 1].dir % 90) / 90) * ANIM_FRAMES);
 
-if (!clockwise) {
-	img = ANIM_FRAMES - img;
-}
-
 draw_sprite(sFlamethrower, img, x + x_off, y + y_off);
 
 for (var i = 0; i < row_len; i ++) {

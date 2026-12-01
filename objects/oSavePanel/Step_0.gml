@@ -6,7 +6,7 @@ switch(state) {
 			var index = c_box.cursor;
 			scr_save_game();
 			scr_play_sfx(sfxPositive);
-			if (index == 1) {
+			if (global.DEMO || index == 1) {
 				update_desc(quit_text);
 				state = States.Quit;
 			} else {

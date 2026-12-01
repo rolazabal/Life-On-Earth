@@ -1,4 +1,8 @@
 function scr_load_save(ts) {
+	if (global.DEMO) {
+		return noone;	
+	}
+	
 	show_debug_message("Load from " + SAVE_FILE);
 	// check save file
 	if (!file_exists(SAVE_FILE)) {

@@ -24,6 +24,12 @@ t_box = noone;
 continue_text = "Saved!";
 quit_text = "Saved, see you soon!";
 
+if (global.DEMO) {
+	STR_TITLE = "End demo"
+	options = ["Quit to title"]
+	quit_text = "Thanks for playing!";	
+}
+
 function _delete() {
 	ds_queue_enqueue(oMenu.basura, c_box);
 	ds_queue_enqueue(oMenu.basura, t_box);

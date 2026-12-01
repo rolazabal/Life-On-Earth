@@ -1,10 +1,14 @@
-new_game = !file_exists(SAVE_FILE);
+new_game = !file_exists(SAVE_FILE) || global.DEMO;
 
 options = (new_game ?
 	["New game", "Guide", "Settings", "Exit"]
 : 
 	["Continue", "Guide", "New game", "Settings", "Exit"]
 );
+
+if (global.DEMO) {
+	options = ["Start demo", "Guide", "Settings"];//, "Exit"];
+}
 
 States = {
 	Select: 0,

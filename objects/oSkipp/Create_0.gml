@@ -42,6 +42,7 @@ function talk() {
 		switch(i) {
 			case 0:
 				global.data.Progress.dorian_intro = true;
+				global.data.Progress.skipp_help = false;
 				break;
 			case 6:
 				scene_generic(oSceneCredits);
@@ -53,6 +54,15 @@ function talk() {
 	// check results
 	if (!check) {
 		// no locked treasures
+		if (global.data.Progress.skipp_help && global.has_entered_desert) {
+			global.data.Progress.skipp_help = false;
+			
+			var inst = scene_generic(oSceneSkippHelp);
+			inst.target_npc = id;
+			
+			return;
+		}
+		
 		var r = random_range(0, 1);
 		
 		if (r > TREASURE_DIAG_PCT) {

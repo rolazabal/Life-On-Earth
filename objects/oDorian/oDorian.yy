@@ -39,5 +39,5 @@
     "path":"sprites/sSign/sSign.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

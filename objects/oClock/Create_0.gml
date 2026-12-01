@@ -204,39 +204,68 @@ function sync_clock() {
 	
 	var diff = days_passed - global.data.Time.days_passed;
 	
-		for (i = 0; i < diff; i ++) {
-			if (i == 0) {
-				var minute_diff = day_mins - global.clock_vars.minutes;
-				process_energy(minute_diff);
+	for (i = 0; i < diff; i ++) {
+		if (i == 0) {
+			var minute_diff = day_mins - global.clock_vars.minutes;
+			process_energy(minute_diff);
 				
-				// set time and process events
-				global.clock_vars.minutes = day_mins;
+			// set time and process events
+			global.clock_vars.minutes = day_mins;
 				
-				process_events();
-				continue;
-			}
-			global.data.Time.days_passed ++;
-			global.Interface.Bots.death();
-			init_day(true);
-			process_energy(day_mins);
+			process_events();
+			continue;
 		}
+		global.data.Time.days_passed ++;
+		global.Interface.Bots.death();
+		init_day(true);
+		process_energy(day_mins);
+	}
 		
-		if (diff != 0) {
-			init_day(false);
-		}
+	if (diff != 0) {
+		init_day(false);
+	}
 		
-		// set time and process energy and events
-		global.week_day = date_get_weekday(current_ts);
-		global.clock_vars.minutes = get_ts_minutes(current_ts);
+	// set time and process energy and events
+	global.week_day = date_get_weekday(current_ts);
+	global.clock_vars.minutes = get_ts_minutes(current_ts);
 		
-		process_events();
+	process_events();
 
-		// update time display
-		update_time_display();
+	// update time display
+	update_time_display();
 		
-		var stepsecond_offset = date_get_second(current_ts) * 60; // seconds into current minute in steps
-		alarm[0] = minute_steps - stepsecond_offset;
+	var stepsecond_offset = date_get_second(current_ts) * 60; // seconds into current minute in steps
+	alarm[0] = minute_steps - stepsecond_offset;
 }
 
 add_listener(oSolarPanel);
 add_listener(oDorian); // kick player out of shop
+
+function init_minute() {
+	var new_day = (++ global.clock_vars.minutes > day_mins);
+
+	if (new_day) {
+		// process new day stuff
+		global.data.Time.days_passed ++;
+		global.week_day = ++global.week_day % week_days;
+		global.clock_vars.minutes = 0;
+	
+		global.Interface.Bots.death();
+	
+		init_day(false);
+	}
+
+	process_energy(1);
+
+	process_events();
+
+	update_time_display();
+
+	update_listeners(new_day);
+
+	if (room == rDesert && global.clock_vars.minutes % 60 == 0) {
+		oGame.play_hourly_bgm();	
+	}
+
+	alarm[0] = minute_steps;	
+}

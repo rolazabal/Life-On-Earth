@@ -1,1 +1,1 @@
-{"safe":true,"loot":[{"weight":0.59999999999999998,"item":"batteries"},{"weight":0.40000000000000002,"item":"hot juice"}],"width":160.0,"height":128.0,"map":[{"id":"oTrader","x":96.0,"y":96.0},{"id":"oTent","x":32.0,"y":32.0}],"signs":[]}
+{"safe":true,"loot":[{"weight":0.59999999999999998,"item":"batteries"},{"weight":0.40000000000000002,"item":"hot_juice"}],"map":[{"id":"oTrader","x":96.0,"y":96.0},{"id":"oTent","x":32.0,"y":32.0}],"height":128.0,"signs":[],"width":160.0}

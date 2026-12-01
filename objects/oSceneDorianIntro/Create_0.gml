@@ -36,4 +36,9 @@ function initialize() {
 	fade_out(fade_steps);
 	
 	active = true;
+	
+	if (global.DEMO) {	
+		global.demo_stage = 1;
+		global.Interface.Game.alarm[1] = global.DEMO_TIMER_1;
+	}
 }

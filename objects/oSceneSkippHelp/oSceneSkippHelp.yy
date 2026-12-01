@@ -1,21 +1,20 @@
 {
   "$GMObject":"",
-  "%Name":"oSceneMoveIn1",
+  "%Name":"oSceneSkippHelp",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":2,"eventType":2,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"oSceneMoveIn1",
+  "name":"oSceneSkippHelp",
   "overriddenProperties":[],
   "parent":{
-    "name":"Cutscenes",
-    "path":"folders/Objects/Cutscenes.yy",
+    "name":"Intro Tutorial",
+    "path":"folders/Objects/Cutscenes/Intro Tutorial.yy",
   },
   "parentObjectId":{
-    "name":"oSceneParent",
-    "path":"objects/oSceneParent/oSceneParent.yy",
+    "name":"oSceneDialogueParent",
+    "path":"objects/oSceneDialogueParent/oSceneDialogueParent.yy",
   },
   "persistent":true,
   "physicsAngularDamping":0.1,

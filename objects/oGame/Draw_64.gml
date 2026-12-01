@@ -1,3 +1,9 @@
+if (global.debug) {
+	draw_set_font(fText);
+	
+	draw_text(0, 20, "stage: " + string(global.demo_stage) + ", alarm: " + string(alarm[1]));
+}
+
 /*
 if (room == rTitle) {
 	exit;	
