@@ -1,5 +1,5 @@
-if (!closed || room != rWorkshop) {
-	return;	
+if (global.DEMO || !closed || room != rWorkshop) {
+	exit;	
 }
 
 with (oWarp) {

@@ -67,11 +67,21 @@ function get_diag_replace(key, subkey, str) {
 	
 	var len = array_length(diag);
 	
+	var copy = [];
+	
 	for (var i = 0; i < len; i ++) {
-		diag[i][0] = string_replace_all(diag[i][0], CHAR_REPLACE, str);	
+		var l_len = array_length(diag[i]);
+		
+		var cur_copy = [];
+		
+		array_copy(cur_copy, 0, diag[i], 0, l_len);
+		
+		cur_copy[0] = string_replace_all(cur_copy[0], CHAR_REPLACE, str);
+		
+		array_push(copy, cur_copy);
 	}
 	
-	return diag;
+	return copy;
 }
 
 function diag_is_loaded(key) {

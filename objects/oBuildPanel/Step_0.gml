@@ -21,7 +21,10 @@ switch(state) {
 				state = States.Transition;
 			} else {
 				scr_play_sfx(sfxNegative);
-				t_box = scr_dialogue(oShopMenu.fetch_diag("build-deny"), false);
+				
+				var diag = oShopMenu.fetch_diag("build-deny")[0];
+				
+				t_box = scr_text(c_x1, c_y2, c_x2, global.GUI_HEIGHT, diag[0], diag[1], diag[2], false, true);
 			}
 		}
 		break;

@@ -69,6 +69,9 @@
 					panel.menu = id;
 					panel.y1 = c_y1;
 					panel.y2 = c_box.y2;
+					if (global.DEMO) {
+						panel.y2 += c_box.y2 - c_y1;
+					}
 					panel.x2 = c_x1;
 					break; // settings
 				case 4:

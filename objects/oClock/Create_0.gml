@@ -198,6 +198,8 @@ function sync_clock() {
 		return;	
 	}
 	
+	show_debug_message("SYNC");
+	
 	var current_ts = date_current_datetime();
 	
 	var days_passed = date_day_span(date_date_of(global.data.Time.session_ts), date_date_of(current_ts));
@@ -223,6 +225,10 @@ function sync_clock() {
 		
 	if (diff != 0) {
 		init_day(false);
+		
+		update_listeners(true);
+	} else {
+		update_listeners(false);	
 	}
 		
 	// set time and process energy and events

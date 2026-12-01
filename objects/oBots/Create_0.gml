@@ -339,7 +339,7 @@ function init_random_bots() {
 function new_lost_item(name) {	
 	global.data.Cluster.lost_item = name;
 	
-	global.Items.lost_item.description = string_replace_all(global.Items.lost_item.special_description, "%", name);
+	global.Items.lost_item.description = string_replace_all(global.Items.lost_item.special_description, "#", name);
 }
 
 global.Interface.Clock.add_listener(object_index);
@@ -391,9 +391,10 @@ function get_dialogue(name) {
 			
 			var diag = fetch_diag("time");
 			
-			//diag = time_dialogue[clamp(i, 0, 3)];
 			diag = diag[clamp(i, 0, 3)];
+			
 			var len = array_length(diag);
+			
 			var r = round(random_range(0, len - 1));
 			
 			return diag[r];
@@ -405,17 +406,9 @@ function get_dialogue(name) {
 					global.data.Reserve[$ check[0]] -= check[1];
 					global.data.Resources[$ check[0]] += check[1];
 					
-					var diag = fetch_diag("reserve-" + check[0]);
-					var len = array_length(diag);
+					var diag = global.Interface.Dialogue.get_diag_replace(FILE_DIAG, "reserve-" + check[0], string(check[1]));
 					
-					var copy = array_concat([], diag);
-					
-					for (var i = 0 ; i < len; i ++) {
-						var line = copy[i];
-						line[0] = string_replace_all(line[0], "%", string(check[1]));
-					}
-					
-					return copy;
+					return diag;
 				}
 			}
 			

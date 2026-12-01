@@ -48,6 +48,7 @@ function do_timeskip() {
 		var len = array_length(global.data.Cluster.panels);
 		
 		for (var i = 0; i < len; i ++) {
+			global.data.Cluster.panels[i].type ++;
 			global.data.Cluster.panels[i].efficiency = 100;
 		}
 		
@@ -87,5 +88,7 @@ function do_timeskip() {
 		global.Interface.Desert.clear();
 		
 		sync_clock();
+		
+		global.week_day ++;
 	}
 }

@@ -1,4 +1,4 @@
-if (cur_room == rTown) {
+if (!active || cur_room == rTown) {
 	exit;
 }
 

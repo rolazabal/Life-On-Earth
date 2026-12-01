@@ -25,7 +25,7 @@ if (hopping) {
 	
 	y_off = sprite_get_height(sprite_index) - sprite_get_yoffset(sprite_index);
 	
-	draw_sprite(sShadow, 0, x + x_off, y + y_off);
+	draw_sprite_ext(sShadow, 0, x + x_off, y + y_off - 8, 1, 1, 0, c_white, .5);
 	
 	var _x = ALARMS.Hop.steps - alarm[ALARMS.Hop.index];
 	

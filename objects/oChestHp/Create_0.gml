@@ -13,6 +13,9 @@ function open() {
 	
 	// chest cutscene
 	scene_dialogue(global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "chest-hp"), noone);
+
+	// 
+	scr_play_sfx(sfxGetSword);
 }
 
 function default_state() {

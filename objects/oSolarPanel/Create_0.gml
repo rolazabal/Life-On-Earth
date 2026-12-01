@@ -60,7 +60,7 @@ function talk() {
 		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel4");
 	} else if (panel.type > 2) {
 		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel3");
-	} else if (panel.type > 1) {
+	} else if (panel.type > 0) {
 		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel2");
 	} else {
 		dialogue = global.Interface.Dialogue.get_diag(SIGNS_FILE_DIAG, "panel1");

@@ -72,7 +72,7 @@ function init_globals() {
 				{bot: global.Bots.Victor, active: false}*/
 			],
 			morale: 0,
-			battery: {charge: 749, max_charge: 10000},
+			battery: {charge: 10000, max_charge: 10000},
 			next_panel_index: 2,
 			panels: [
 				{type: 0, active: true, efficiency: 80, _x: 96, _y: 576, _id: noone},

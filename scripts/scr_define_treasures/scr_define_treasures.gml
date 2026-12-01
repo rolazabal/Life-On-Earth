@@ -14,8 +14,8 @@ function scr_define_treasures(){
 			slot: 1,
 		},
 		{
-			name: "Transmitter // BUNDLE OF HAIR",
-			description: "A piece of machinery destined for orbit around Earth. It's purpose is unkown.",
+			name: "Bundle of hair",
+			description: "A bundle of synthetic green hair. Originates from a human-operated manufacturing plant.",
 			//unlock: "unlock3",
 			slot: 2,
 		},
@@ -26,8 +26,8 @@ function scr_define_treasures(){
 			slot: 3,
 		},
 		{
-			name: "Sequencer // TRANSMITTER",
-			description: "A device presumably used to digitize genetic code. Wait, what the heck is a gene.",
+			name: "Cosmic transmitter",
+			description: "A piece of machinery destined for orbit around Earth. Its purpose is unkown.",
 			//unlock: "unlock5",
 			slot: 4,
 		},
@@ -38,8 +38,8 @@ function scr_define_treasures(){
 			slot: 5,
 		},
 		{
-			name: "Bundle of hair // SEQUENCER",
-			description: "A bundle of synthetic green hair. Originates from a human-operated manufacturing plant.",
+			name: "Sequencer",
+			description: "A device presumably used to digitize genetic code. Wait, what the heck is a gene.",
 			//unlock: "unlock7",
 			slot: 6,
 		}
