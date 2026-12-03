@@ -9,6 +9,8 @@ switch(seq) {
 			
 			dorian = instance_create_layer(DORIAN_X, DORIAN_Y, "Instances", oCharMovement);
 			
+			dorian.sprite_index = sMagic;
+			
 			dorian.dir = global.Directions.S;
 			
 			global.Interface.Camera.set_target(dorian);
@@ -177,8 +179,6 @@ switch(seq) {
 			scr_play_sfx(sfxDoor);
 			
 			instance_destroy(dorian);
-			
-			global.Interface.Hud.pull();
 			
 			global.Interface.Bots.show();
 			

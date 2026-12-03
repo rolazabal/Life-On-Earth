@@ -89,8 +89,8 @@ function init_globals() {
 			accumulation: 0,
 		},
 		Progress: {
-			treasure: [1, 0, 0, 0, 0, 0, 0],
-			has_sword: true,
+			treasure: [0, 0, 0, 0, 0, 0, 0],
+			has_sword: false,
 			dorian_intro: false,
 			bad_end: false,
 			dorian_upgrades: 0,
@@ -258,7 +258,7 @@ function init_globals() {
 
 	global.has_entered_desert = false;
 	
-	global.DEMO = true;
+	global.DEMO = false;
 	
 	global.DEMO_TIMER_0 = 30 * 60 * 60;
 	global.DEMO_TIMER_1 = 15 * 60 * 60;

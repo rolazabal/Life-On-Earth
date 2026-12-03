@@ -31,8 +31,6 @@ function initialize() {
 	
 	oPlayer.deactivate();
 	
-	global.Interface.Hud.push();
-	
 	fade_out(fade_steps);
 	
 	active = true;

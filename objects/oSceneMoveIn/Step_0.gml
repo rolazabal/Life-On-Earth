@@ -8,15 +8,16 @@ switch(seq) {
 			// hide bots
 			global.Interface.Bots.hide();
 			// move player
-			oPlayer.x = 272;
-			oPlayer.y = 880;
+			oPlayer.x = PLAYER_X;
+			oPlayer.y = PLAYER_Y;
 			oPlayer.dir = global.Directions.N;
 			global.Interface.Camera.find_target();
 			// spawn bot dummies
 			for (var i = 0; i < bot_len; i ++) {
-				var inst = instance_create_layer(x_pos[i], 805 + round(random_range(-16, 16)), "Instances", oBot);
-				inst.bot = scr_find_bot(bots[i]);
-				inst.deactivate();
+				var inst = instance_create_layer(x_pos[i], BOT_Y + round(random_range(-16, 16)), "Instances", oCharMovement);
+				inst.become(bots[i]);
+				//inst.bot = scr_find_bot(bots[i]);
+				//inst.deactivate();
 				inst.dir = global.Directions.S;
 				array_push(dummies, inst);
 			}
@@ -29,19 +30,40 @@ switch(seq) {
 		break;
 	case 2:
 		if (effect_time < 0) {
-			var dialogue = [];
-			for (var i = 0; i < bot_len; i ++) {
-				var line = "Hi!^ I am " + bots[i] + ",^ nice to meet you!";
-				array_push(dialogue, [line, 2, 0]);
-			}
-			d_box = scr_dialogue(dialogue, false);
 			seq ++;
 		}
 		break;
 	case 3:
 		if (!instance_exists(d_box)) {
-			fade_out(fade_steps);
-			seq ++;	
+			if (bot_index >= bot_len) {
+				fade_out(fade_steps);
+				seq ++;
+				exit;
+			}
+			
+			var diag = dialogue[round(random_range(0, diag_len - 1))];
+			
+			var len = array_length(diag);
+			
+			var copy = [];
+			
+			for (var i = 0; i < len; i ++) {
+				var cur = [];
+				
+				array_copy(cur, 0, diag[i], 0, array_length(diag[i]));
+				
+				cur[0] = string_replace_all(diag[i][0], "#", bots[bot_index]);
+				
+				array_push(copy, cur);
+			}
+			
+			d_box = scr_dialogue(diag, false);
+			
+			repeat(round(random_range(1, 2))) {
+				dummies[bot_index].hop();
+			}
+			
+			bot_index ++;
 		}
 		break;
 	case 4:

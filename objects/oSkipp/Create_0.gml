@@ -80,7 +80,7 @@ function talk() {
 }
 
 function get_desert_dialogue() {
-	if (global.Interface.Desert.res_dict == []) {
+	if (array_equals(global.Interface.Desert.res_dict, [])) {
 		var diag = fetch_diag("desert-not-generated");
 		var len = array_length(diag);
 		return diag[round(random_range(0, len - 1))];

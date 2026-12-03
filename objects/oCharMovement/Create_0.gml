@@ -88,7 +88,6 @@ function parabola(_x) {
 	return _x * (_x - ALARMS.Hop.steps);
 }
 
-
 function become(bot_name) {
 	var bot = scr_find_bot(bot_name);
 	
