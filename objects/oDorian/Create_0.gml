@@ -18,7 +18,9 @@ function talk() {
 	if (prog.dorian_shop_tutorial) {
 		prog.dorian_shop_tutorial = false;
 			
-		scene_dialogue(fetch_diag("tutorial"), noone);	
+		var diag = global.Interface.Dialogue.get_diag("DORIAN", "tutorial");	
+		
+		scene_dialogue(diag, noone);	
 	}
 	
 	switch(prog.dorian_upgrades) {

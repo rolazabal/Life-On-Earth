@@ -5,7 +5,7 @@
 #macro MAX_POPULATION 20
 #macro VER_STR "demo"//"beta 3"
 	
-#macro FISHING_DAY 0 // sunday
+#macro FISHING_DAY 4 // sunday
 
 function init_globals() {
 	// TODO: change variables that dont change to be immutable macros

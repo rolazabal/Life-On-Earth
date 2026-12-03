@@ -1,0 +1,1 @@
+global.Interface.Dialogue.flush_diag("DORIAN");

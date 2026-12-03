@@ -8,7 +8,7 @@ dialogue = [
 	[["Fishing is my passion.", 2, 0]],
 	[["Fishing is a way of life.", 2, 0]],
 	[["I'm just here for the free food.", 2, 0]],
-	[["Fishing with another bot is a really intimate experience.^ I've gotten to know more about # from the way they cast their rod,^ for example.", 2, 0]]
+	[["Doo do doo~", 2, 2]]
 ];
 
 bot_locations = [
