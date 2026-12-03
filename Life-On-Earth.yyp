@@ -206,6 +206,7 @@
     {"id":{"name":"oSceneReloadRoom","path":"objects/oSceneReloadRoom/oSceneReloadRoom.yy",},},
     {"id":{"name":"oSceneShop","path":"objects/oSceneShop/oSceneShop.yy",},},
     {"id":{"name":"oSceneSkippHelp","path":"objects/oSceneSkippHelp/oSceneSkippHelp.yy",},},
+    {"id":{"name":"oSceneSplash","path":"objects/oSceneSplash/oSceneSplash.yy",},},
     {"id":{"name":"oSceneTreasureLocator","path":"objects/oSceneTreasureLocator/oSceneTreasureLocator.yy",},},
     {"id":{"name":"oSceneTutorial_old","path":"objects/oSceneTutorial_old/oSceneTutorial_old.yy",},},
     {"id":{"name":"oSceneWarp","path":"objects/oSceneWarp/oSceneWarp.yy",},},

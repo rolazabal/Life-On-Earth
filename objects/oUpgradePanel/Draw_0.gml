@@ -15,7 +15,7 @@ var header_height = string_height(header_str);
 
 var box_width = string_width(header_str);
 var box_height = 80;
-var box_y = panel.y - box_height;
+var box_y = panel.y - box_height + 4;
 var box_x = panel.x + ((panel_width - box_width) / 2);
 
 draw_set_color(c_black);

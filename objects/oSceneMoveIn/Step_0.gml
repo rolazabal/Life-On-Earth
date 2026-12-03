@@ -57,7 +57,7 @@ switch(seq) {
 				array_push(copy, cur);
 			}
 			
-			d_box = scr_dialogue(diag, false);
+			d_box = scr_dialogue(copy, false);
 			
 			repeat(round(random_range(1, 2))) {
 				dummies[bot_index].hop();

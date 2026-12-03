@@ -1,1 +1,1 @@
-{"width":320.0,"safe":false,"loot":[{"weight":0.59999999999999998,"item":"batteries"},{"weight":0.40000000000000002,"item":"hot_juice"}],"height":256.0,"map":[{"id":"oChest","x":160.0,"y":80.0},{"id":"oOasis1","x":0.0,"y":0.0}],"signs":[]}
+{"map":[{"id":"oChest","x":160.0,"y":80.0},{"id":"oOasis1","x":0.0,"y":0.0}],"signs":[],"safe":false,"width":320.0,"loot":[{"weight":0.59999999999999998,"item":"batteries"},{"weight":0.40000000000000002,"item":"hot_juice"}],"height":256.0}

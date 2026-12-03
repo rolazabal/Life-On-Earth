@@ -1,4 +1,4 @@
-global.debug = !global.debug;
+//global.debug = !global.debug;
 
 if (!global.debug) {
 	exit;	

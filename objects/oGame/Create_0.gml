@@ -92,6 +92,7 @@ function init_globals() {
 			treasure: [0, 0, 0, 0, 0, 0, 0],
 			has_sword: false,
 			dorian_intro: false,
+			dorian_shop_tutorial: true,
 			bad_end: false,
 			dorian_upgrades: 0,
 			fish_count: 0,
@@ -258,7 +259,7 @@ function init_globals() {
 
 	global.has_entered_desert = false;
 	
-	global.DEMO = false;
+	global.DEMO = true;
 	
 	global.DEMO_TIMER_0 = 30 * 60 * 60;
 	global.DEMO_TIMER_1 = 15 * 60 * 60;

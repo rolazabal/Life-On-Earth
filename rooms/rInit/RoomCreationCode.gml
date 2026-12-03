@@ -1,1 +1,1 @@
-room_goto_next();
+scene_generic(oSceneSplash);

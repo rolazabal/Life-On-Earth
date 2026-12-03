@@ -344,7 +344,7 @@ function new_lost_item(name) {
 
 global.Interface.Clock.add_listener(object_index);
 
-TIME_THRES = [5, 9, 17, 24];
+TIME_THRES = [5, 9, 17];
 
 // called by bots in talk function, get dialogue line for this bot
 function get_dialogue(name) {
@@ -379,19 +379,19 @@ function get_dialogue(name) {
 		case 1:
 			var hour = floor(global.clock_vars.minutes / 60);
 			
-			var i = 0;
+			var i = 3;
 			
-			while (i < 4) {
-				if (hour < TIME_THRES[i]) {
-					break;	
-				}
-				
-				i ++;
+			if (hour <= TIME_THRES[0]) {
+				i = 0;
+			} else if (hour <= TIME_THRES[1]) {
+				i = 1;	
+			} else if (hour <= TIME_THRES[2]) {
+				i = 2;	
 			}
 			
 			var diag = fetch_diag("time");
 			
-			diag = diag[clamp(i, 0, 3)];
+			diag = diag[i];
 			
 			var len = array_length(diag);
 			
@@ -412,21 +412,31 @@ function get_dialogue(name) {
 				}
 			}
 			
-			var diag = fetch_diag("name");
+			var diag = global.Interface.Dialogue.get_diag(FILE_DIAG, "name");
 			
-			//var len = array_length(name_dialogue);
 			var len = array_length(diag);
+	
 			var r = round(random_range(0, len - 1));
-				
-			var dialogue = array_concat([], diag[r]);
 			
-			var d_len = array_length(dialogue);
-			for (var i = 0; i < d_len; i ++) {
-				var line = dialogue[i];
-				line[0] = string_replace_all(line[0], "%", bot.name);
+			len = array_length(diag[r]);
+			
+			var copy = [];
+				
+			for (var i = 0; i < len; i ++) {
+				var cur_copy = [];
+				
+				var cur = diag[r][i];
+				
+				var c_len = array_length(cur);
+
+				array_copy(cur_copy, 0, cur, 0, c_len);
+				
+				cur_copy[0] = string_replace_all(cur[0], "#", bot.name);
+				
+				array_push(copy, cur_copy);
 			}
 				
-			return dialogue;
+			return copy;
 	}
 }
 

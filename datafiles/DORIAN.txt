@@ -1,18 +1,24 @@
 {
+	"tutorial": [
+		["Here you are!^ From this workshop I like to make good use of materials for different things.", 2, 0],
+		["For you,^ I can turn materials into useful items.^ Also,^ you can give me materials to build new solar panels in the cluster,^ and for solar panel repairs.", 2, 0],
+		["That's it.^ Oh,^ and it takes me about a day to install solar panels.^ Trading and repairs are the only things I can do on the spot.", 2, 0],
+	],
 	"greetings": [
-		["Hey,^ what can I help you with?", 2, 0],
-		["How's it going?", 2, 0],
-		["What're you in here for?", 2, 0],
-		["What can I start you with?", 2, 0]
+		["What's up?", 2, 0],
+		["Hey its good to see you.", 2, 0],
+		["Oh what are we working on?", 2, 0],
+		["Make yourself at home.", 2, 0]
 	],
 	"goodbyes": [
-		[["See ya 'round!", 2, 0]],
-		[["Thanks for visiting!", 2, 0]],
-		[["Your support is everything.", 2, 0]]
+		[["Alright,^ be safe.", 2, 0]],
+		[["I'll be here.", 2, 0]],
+		[["Your support is appreciated.", 2, 0]],
+		[["See you around.", 2, 0]]
 	],
-	"trade-done": ["Thank you!^ Hope you enjoy it.", 2, 0],
-	"trade-deny": ["Looks like you're short on materials.", 2, 0],
-	"build": [["Thanks! ^It'll be ready tomorrow!", 2, 0]],
+	"trade-done": ["Thanks,^ it's all yours now.", 2, 0],
+	"trade-deny": ["You're short on materials unfortunately.", 2, 0],
+	"build": [["I'll get to work on that,^ check back tomorrow!", 2, 0]],
 	"build-deny": [["Looks like you're short on materials.", 2, 0]],
 	"move": [["Which panel do you want to move?", 2, 0]],
 	"move-deny" : [["You don't have any movable panels,^ actually.", 2, 0]],
@@ -20,7 +26,7 @@
 	"repair-deny1": [["You don't have any repairable panels,^ actually.", 2, 0]],
 	"repair-deny2": [["You lack the resources for this repair.", 2, 0]],
 	"repair-deny3": [["This panel is doing fine right now,^ no need to repair it!", 2, 0]],
-	"repair-done": [["Great!^ All fixed!" , 2, 0]],
+	"repair-done": [["Great!^ All fixed!", 2, 0]],
 	"upgrade": [["Which panel do you want to upgrade?", 2, 0]],
 	"upgrade-deny1": [["You don't have any upgradable panels,^ actually.", 2, 0]],
 	"upgrade-deny2": [["You lack the resources for this upgrade.", 2, 0]],

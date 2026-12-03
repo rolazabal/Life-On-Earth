@@ -129,6 +129,7 @@
     {"name":"oSceneReloadRoom","order":20,"path":"objects/oSceneReloadRoom/oSceneReloadRoom.yy",},
     {"name":"oSceneShop","order":3,"path":"objects/oSceneShop/oSceneShop.yy",},
     {"name":"oSceneSkippHelp","order":5,"path":"objects/oSceneSkippHelp/oSceneSkippHelp.yy",},
+    {"name":"oSceneSplash","order":8,"path":"objects/oSceneSplash/oSceneSplash.yy",},
     {"name":"oSceneTreasureLocator","order":21,"path":"objects/oSceneTreasureLocator/oSceneTreasureLocator.yy",},
     {"name":"oSceneTutorial_old","order":10,"path":"objects/oSceneTutorial_old/oSceneTutorial_old.yy",},
     {"name":"oSceneWarp","order":1,"path":"objects/oSceneWarp/oSceneWarp.yy",},

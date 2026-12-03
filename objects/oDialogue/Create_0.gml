@@ -19,6 +19,14 @@ function show_next_box() {
 	var t_x2 = global.textbox_x2;
 	var t_y2 = global.textbox_y2;
 	var line = lines[index];
+	
+	var l_len = array_length(line);
+	
+	if (l_len != 3) {
+		show_debug_message(string(l_len));
+		show_debug_message(lines[index][0]);
+	}
+	
 	t_box = scr_text(t_x1, t_y1, t_x2, t_y2, line[0], line[1], line[2], false, !auto);
 }
 

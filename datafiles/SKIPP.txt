@@ -16,7 +16,9 @@
 			["Transmitter", 2, 0]
 		],
 		[
-			["upgrade 2", 2, 0],
+			["More fascinating technology!^ These writings seem to be more recent than the ones you showed me before...", 2, 0],
+			["In fact,^ this seems to be expanding on those same findings...^ Wow..!", 2, 0],
+			["You need to show Dorian,^ they'll understand what to make of this.", 2, 0],
 		],
 		[
 			["Sequencer. Maybe someone used this to become a robot, i dont really know...", 2, 0]
@@ -29,10 +31,11 @@
 		]
 	],
 	"normal": [
-		[["Nothing has a fixed location in the desert.^ It's strong winds and shifting sands make sure of this.", 2, 0]],
-		[["It's easy to get lost in the desert if you're not careful.^ Try to keep track of the places you've been to.", 2, 0]],
-		[["The headquarters is always open for business!", 2, 0]],
-		[["If you are attacked,^ do not be afraid to fight back!^ Swing your sword-axe with all your might!!", 2, 2]]
+		[["The layout of the desert shifts over time,^ nothing has an ultimate resting point there.", 2, 0]],
+		[["If you're not careful,^ it's easy to get lost in the desert.^ I suggest you try finding landmarks to serve as points of reference.", 2, 0]],
+		[["I'm always here if you need anything.", 2, 0]],
+		[["If you are attacked,^ you can either fight back or run away.^ Both approaches are valid in my book.", 2, 0]],
+		[["Have you tried performing two consecutive swings,^ one after the other?^ I believe that makes something special happen.", 2, 2]],
 	],
 	"desert-not-generated": [
 		[["My view of the desert is too blurry to see any structures.^ Come back later.", 2, 0]],
@@ -40,23 +43,23 @@
 	],
 	"desert-no-treasure": [
 		[["Looks like the desert is clear of any structures today.", 2, 0]],
-		[["I'm not seeing anything of note out there.^ I'll let you know if I spot something.", 2, 0]]
+		[["I'm not sensing anything of note out there.^ But I'll let you know if I spot something.", 2, 0]]
 	],
 	"desert-treasure-left": [
 		[
-			[["Thanks for exploring that structure.^ I think that's all for now.", 2, 0]],
-			[["I'll let you know if I spot any other structures of interest.^ I'm not seeing any more at the moment.", 2, 0]]
+			[["Thanks for exploring that structure!^ I think that's all for now.", 2, 0]],
+			[["I'll let you know if I sense any other structures of interest.^ I'm not feeling any more at the moment.", 2, 0]]
 		],
 		[
-			[["There's still another structure I'd like you to explore out there!", 2, 0]],
+			[["Thanks!^ But there's still another structure I'd like you to explore out there!", 2, 0]],
 		]
 	],
 	"desert-treasure": [
 		[
-			[["I spotted a structure in the desert!^ If you find anything interesting inside bring it back to me!", 2, 0]],
+			[["I sense a structure in the desert!^ If you find anything interesting inside,^ please bring it back here!", 2, 0]],
 		],
 		[
-			[["I see two structures in the desert right now worth exploring!^ How exciting!", 2, 2]],
+			[["I clearly sense two structures in the desert right now worth exploring!^ How exciting!", 2, 2]],
 		]
 	],	
 }

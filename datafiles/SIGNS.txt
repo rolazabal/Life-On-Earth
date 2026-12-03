@@ -3,7 +3,7 @@
 	"town-sw": [["{gWest - Lagoon\n^South - Desert", 2, 0]],
 	"town-ne": [["{gNorth - Cemetery\n^East - Desert", 2, 0]],
 	"hq": [["{gTreasurehunters guild headquarters.", 2, 0]],
-	"workshop": [["{gMy workshop is open 8-22 on weekdays and 8-20 on weekends!^ Weekly sale on Monday's!^\n-Dorian", 2, 0]],
+	"workshop": [["{gWorkshop hours are 8-22 on weekdays and 8-20 on weekends.^ Don't miss the weekly sales on Monday's!^\n-Dorian", 2, 0]],
 	"desert": [["{gI'm not lost,^ you are!^\nSigned,^ a fellow wanderer.", 2, 0]],
 	"ruins1": [["{gThanks to you, ... act ... service of this world.", 2, 0]],
 	"ruins2": [["{g... accept ... allowance for passion.", 2, 0]],

@@ -1,19 +1,20 @@
 {
 	"line1": [
-		["Don't be so modest.^ You need it more than I do.", 2, 0],
+		["Huh?^ Oh,^ no need to be modest!^ You need them more than I do.", 2, 0],
 	],
 	"line2": [
-		["Better?^ Batteries of that kind are only found outside our cluster.", 2, 0],
-		["Im afraid if youll need more you will have to go on your own. I can only scout out locations from here.", 2, 0],
-		["Yeah btw this is the HQ. I am a treasure hunter. Follow me.", 2, 0],
+		["Better?^ Good!^ ...^ Except^ those batteries are obsolete and only found outside the cluster,^ in the ^desert.", 2, 0],
+		["I can't explore much out there,^ the heat is denser and I would sustain too much damage.^ In fact,^ I know that from experience...", 2, 0],
+		["I'm still impressed that you were able to come back from such a state...", 2, 0],
+		["There's something I want to show you,^ follow me.", 2, 0],
 	],
 	"line3": [
-		["Using this device, I look at the outside to spot interesting locations", 2, 0],
-		["Some times these locations contain treasure", 2, 0],
-		["... Aha! there! I see a large structure!", 2, 0],
-		["Now i must ask you what are your plans? will you stay with us or leave?", 2, 0],
-		["If you want to stay, I implore you to go outside and find this structure and report back if you find treasuew", 2, 0],
-		["Heres a sword! okay go.", 2, 0]
+		["The desert is peppered with ruins that come and go.^ From this spot,^ I can sort of ^sense nearby ruins with valuables inside?", 2, 0],
+		["Okay it sounds crazier when I say it out loud but ^I swear that it's true.", 2, 0],
+		["Like right now... Is that?^ ...^ Yes!^ I feel a treasure inside a nearby structure...", 2, 2],
+		["I guess what I'm asking is...^ If ^you're going to go for batteries in the desert,^ could you please look out for this treasure i'm sensing..?", 2, 0],
+		["...^^^ You'll do it?^ Thank you so much!", 2, 0],
+		["But^ wait^ before you go, take this.^ You might need something to defend yourself with.", 2, 0],
 	],
-	"line4": [["{gSkipp handed you the {ysword-axe}!", 2, 0]]
+	"line4": [["{gSkipp produced the {ysword-axe}{g!^ It is equal parts weapon and tool.", 2, 0]]
 }

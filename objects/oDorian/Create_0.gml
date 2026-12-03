@@ -8,12 +8,18 @@ function queue_upgrade_scene(index) {
 
 function talk() {
 	if (global.data.Progress.treasure[0] != 2) {
-		scr_play_sfx(sfxCursor);
+		scr_play_sfx(sfxPositive);
 		
 		return;	
 	}
 	
 	var prog = global.data.Progress;
+	
+	if (prog.dorian_shop_tutorial) {
+		prog.dorian_shop_tutorial = false;
+			
+		scene_dialogue(fetch_diag("tutorial"), noone);	
+	}
 	
 	switch(prog.dorian_upgrades) {
 		case 0:

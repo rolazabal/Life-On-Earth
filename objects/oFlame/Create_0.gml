@@ -3,7 +3,7 @@ event_inherited();
 active = true;
 
 var r = random_range(0, 1);
-clockwise = (r < 0.5);
+clockwise = global.DEMO || (r < 0.5);
 
 ANIM_FRAMES = 4;
 
