@@ -6,7 +6,7 @@ oMapper.safe = false;
 
 oMapper.loot = [
 	{item: global.Items.batteries, weight: .6},
-	{item: global.Items.hot_juice, weight: .4},
+	{item: global.Items.buff_juice, weight: .4},
 ];
 
 with (oChest) {

@@ -80,7 +80,7 @@ function do_timeskip() {
 		global.Interface.Game.inventory_add_item(global.Items.buff_juice, 5);
 		global.Interface.Game.inventory_add_item(global.Items.invisibility_juice, 2);
 		global.Interface.Game.inventory_add_item(global.Items.bread_crumbs, 3);
-		global.Interface.Game.inventory_add_item(global.Items.attract_juice, 2);
+		global.Interface.Game.inventory_add_item(global.Items.attract_juice, 3);
 				
 		global.data.Time.days_passed ++;
 		init_day(false);

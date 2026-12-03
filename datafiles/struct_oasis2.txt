@@ -1,1 +1,1 @@
-{"map":[{"id":"oOasis2","x":0.0,"y":0.0}],"signs":[],"safe":false,"width":192.0,"loot":[{"weight":0.59999999999999998,"item":"batteries"},{"weight":0.40000000000000002,"item":"hot_juice"}],"height":128.0}
+{"map":[{"id":"oOasis2","x":0.0,"y":0.0}],"signs":[],"safe":false,"width":192.0,"loot":[{"weight":0.59999999999999998,"item":"batteries"},{"weight":0.40000000000000002,"item":"buff_juice"}],"height":128.0}
