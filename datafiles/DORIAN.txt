@@ -1,7 +1,7 @@
 {
 	"tutorial": [
 		["Here you are!^ From this workshop I like to make good use of materials for different things.", 2, 0],
-		["For you,^ I can turn materials into useful items.^ Also,^ you can give me materials to build new solar panels in the cluster,^ and for solar panel repairs.", 2, 0],
+		["I can turn materials into useful items.^ Also,^ you can give me materials to build solar panels in the cluster,^ and for repairs.", 2, 0],
 		["That's it.^ Oh,^ and it takes me about a day to install solar panels.^ Trading and repairs are the only things I can do on the spot.", 2, 0],
 	],
 	"greetings": [
